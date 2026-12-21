@@ -1,0 +1,5 @@
+metric,label,free_delivery_mean,control_mean,abs_diff,ci95_low,ci95_high,p_value,implied_22pct_gm_diff_per_user
+refund_postings,Total refund postings/user (>=2026-09-28),0.1373,0.1346,0.0026,-0.0047,0.0096,0.477,
+night_refund_postings,Night-hour refund postings/user (>=2026-09-28),0.035,0.0357,-0.0007,-0.0044,0.0028,0.7209,
+refunded_gmv,Total refunded GMV/user (INR),45.8612,44.4176,1.4436,-1.5104,4.2189,0.3229,-0.3176
+night_refunded_gmv,Night-hour refunded GMV/user (INR),12.2744,12.3504,-0.076,-1.5607,1.3651,0.9201,0.0167

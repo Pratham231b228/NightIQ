@@ -1,0 +1,16 @@
+metric,category,is_primary,unit,method,free_delivery_value,control_value,abs_diff,ci95_low,ci95_high,pct_lift,pct_lift_ci95_low,pct_lift_ci95_high,test_name,p_value,significant_95,bootstrap_reps
+combined_var_cm_per_user,Economics (Primary),True,INR/user,Customer-level ITT,364.370626,371.835655,-7.46503,-14.010079,-1.212101,-2.0076,-3.7331,-0.3299,Welch t-test,0.020353,True,5000
+night_var_cm_per_user,Economics,False,INR/user,Customer-level ITT,27.821053,40.29844,-12.477387,-14.13675,-10.755742,-30.9625,-34.2836,-27.3884,Welch t-test,5.5028e-48,True,5000
+day_var_cm_per_user,Economics,False,INR/user,Customer-level ITT,336.549572,331.537216,5.012357,-1.230804,11.093551,1.5119,-0.3672,3.3797,Welch t-test,0.1062,False,5000
+night_net_rev_per_user,Economics,False,INR/user,Customer-level ITT,76.356933,82.556836,-6.199903,-9.721576,-2.670814,-7.5099,-11.5143,-3.3379,Welch t-test,0.00046131,True,5000
+combined_net_rev_per_user,Economics,False,INR/user,Customer-level ITT,557.323939,557.144095,0.179844,-9.188428,9.319735,0.0323,-1.6317,1.6901,Welch t-test,0.96912,False,5000
+night_conversion_rate,Conversion,False,share,Customer-level ITT,0.215281,0.21175,0.003531,-0.004459,0.011269,1.6675,-2.061,5.4335,Two-proportion z-test,0.37728,False,5000
+day_conversion_rate,Conversion,False,share,Customer-level ITT,0.865722,0.865324,0.000398,-0.006041,0.006876,0.046,-0.6946,0.7978,Two-proportion z-test,0.90485,False,5000
+total_conversion_rate,Conversion,False,share,Customer-level ITT,0.894966,0.894556,0.000411,-0.00531,0.006332,0.0459,-0.5912,0.7092,Two-proportion z-test,0.89089,False,5000
+night_orders_per_user,Frequency,False,orders/user,Customer-level ITT,0.746706,0.650129,0.096577,0.066982,0.12595,14.855,10.0634,19.862,Welch t-test,1.661e-10,True,5000
+day_orders_per_user,Frequency,False,orders/user,Customer-level ITT,3.453929,3.421299,0.03263,-0.028777,0.09163,0.9537,-0.8294,2.6911,Welch t-test,0.27517,False,5000
+total_orders_per_user,Frequency,False,orders/user,Customer-level ITT,4.200635,4.071429,0.129207,0.06188,0.196804,3.1735,1.5096,4.8631,Welch t-test,0.00011548,True,5000
+night_aov_gmv,Basket / Ratio,False,INR/order,Ratio-of-sums cluster bootstrap,475.535941,474.542722,0.993219,-4.028243,6.107984,0.2093,-0.8429,1.2913,Two-sided bootstrap,0.6948,False,5000
+day_aov_gmv,Basket / Ratio,False,INR/order,Ratio-of-sums cluster bootstrap,576.543275,574.034655,2.50862,-0.281287,5.268155,0.437,-0.0488,0.9196,Two-sided bootstrap,0.0812,False,5000
+total_aov_gmv,Basket / Ratio,False,INR/order,Ratio-of-sums cluster bootstrap,558.588188,558.147698,0.44049,-2.148733,2.950371,0.0789,-0.384,0.5309,Two-sided bootstrap,0.7536,False,5000
+night_var_cm_per_order,Basket / Ratio,False,INR/order,Ratio-of-sums cluster bootstrap,37.258384,61.985281,-24.726898,-25.827266,-23.615009,-39.8916,-41.3606,-38.3778,Two-sided bootstrap,0.0,True,5000

@@ -1,0 +1,11 @@
+feature,label,free_delivery_mean,control_mean,diff,smd,test_type,statistic,p_value,balanced_smd_lt_0_05
+pre_delivered_orders,Pre-experiment delivered orders/user,3.4076,3.4141,-0.0065,-0.0021,Welch t-test,-0.2202,0.8257,True
+pre_converted,Pre-experiment any-order rate,0.8682,0.8577,0.0105,0.0306,Welch t-test,3.1336,0.0017,True
+pre_gmv,Pre-experiment GMV/user (INR),1961.7794,1972.9106,-11.1312,-0.0061,Welch t-test,-0.6223,0.5337,True
+pre_discount,Pre-experiment discount/user (INR),40.2372,40.5344,-0.2972,-0.005,Welch t-test,-0.5111,0.6093,True
+pre_var_cm,Pre-experiment variable CM/user (INR),331.3982,333.5692,-2.171,-0.0068,Welch t-test,-0.6991,0.4845,True
+tenure_days_at_launch,Customer tenure at launch (days),253.6172,256.5688,-2.9516,-0.0255,Welch t-test,-2.618,0.0088,True
+city_bengaluru,City share: Bengaluru,0.3439,0.3406,0.0033,0.0069,Two-prop z-test,0.7088,0.4784,True
+city_gurugram,City share: Gurugram,0.1767,0.1817,-0.005,-0.0129,Two-prop z-test,-1.3247,0.1852,True
+city_hyderabad,City share: Hyderabad,0.1767,0.1785,-0.0018,-0.0048,Two-prop z-test,-0.4955,0.6203,True
+city_mumbai,City share: Mumbai,0.3027,0.2992,0.0035,0.0077,Two-prop z-test,0.7873,0.4311,True

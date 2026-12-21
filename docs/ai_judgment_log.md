@@ -104,3 +104,18 @@ Tracks actual AI assistance, human verification, decisions, and errors across th
 - Separated refund postings from delivered order hours and reported 56-day vs trailing `2026-11-23` sensitivities without claiming posting timestamps identify original fulfillment hours.
 - Compared on-time delivery under both promised SLAs (15m vs 10m) and common thresholds (10m, 12m, 15m).
 - Framed all non-randomized comparisons as observational associations; formal RCT inference reserved for Day 3.
+
+## Day 3 — Session 1: Rigorous A/B Experiment Analysis
+
+### AI assistance
+- Created `src/nightiq/experiment_analysis.py`, `notebooks/04_experiment_analysis.ipynb`, `tests/test_experiments.py`, `reports/sql/experiment_analysis.sql`, and `reports/experiment_methodology.md`.
+- Implemented customer-level ITT inference across all 42,000 assigned users (`LEFT JOIN` preserving zero-order users), 5,000 reproducible multinomial bootstrap iterations (`seed=42`), ratio-of-sums cluster bootstrap for AOV & CM/order, SRM/balance/compliance checks, refund sensitivity, city heterogeneity, and Plotly forest plots.
+
+### Human verification
+- Executed `04_experiment_analysis.ipynb` end-to-end and verified **29/29 pytest tests passed in 28.04s**.
+- Reconciled Q12 lift (`+14.8550%`) and night variable CM/user (`₹27.82` vs `₹40.30`).
+- Flagged nuance that `pre_converted` (`p=0.0017`, `SMD=+0.0306`) and `tenure_days_at_launch` (`p=0.0088`, `SMD=-0.0255`) pass practical balance (`|SMD|<0.05`) despite small p-values at `N=42,000`.
+
+### Decisions
+- Used `combined_var_cm_per_user` (day + night) as the primary economic outcome while keeping fixed night-store costs (`₹20,60,800`) separate.
+- Documented shared-store/rider interference (SUTVA), binary-fee scope, and unlinked refund-posting limitations.

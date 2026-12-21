@@ -1,0 +1,6 @@
+check_name,free_delivery,control,statistic,p_value,passed,detail
+assignment_integrity_unique_customers,21098,20902,42000.0,,True,"total=42000, unique=42000, distinct_assigned_at=1, zero_post_orders=4420, zero_night_orders=33032"
+srm_50_50_chisquare,21098,20902,0.9147,0.3389,True,"share_free_delivery=50.2333%, binom_p=0.3413"
+city_assignment_independence_chisquare,21098,20902,2.4062,0.4925,True,dof=3; no imbalance across 4 cities at alpha=0.01
+fee_compliance_delivered_night_orders,15754,13589,0.0,,True,"violations=0/29343 (free_delivery=Rs0, control=Rs25)"
+fee_compliance_cancelled_night_orders,697,556,0.0,,True,violations=0/1253
