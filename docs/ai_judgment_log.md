@@ -119,3 +119,16 @@ Tracks actual AI assistance, human verification, decisions, and errors across th
 ### Decisions
 - Used `combined_var_cm_per_user` (day + night) as the primary economic outcome while keeping fixed night-store costs (`₹20,60,800`) separate.
 - Documented shared-store/rider interference (SUTVA), binary-fee scope, and unlinked refund-posting limitations.
+
+## Day 3 — Dataset Version Verification (`v1` vs `v1.1`)
+
+### AI assistance
+- Downloaded `zippto_night_owl_v1.1.zip` separately into `data/raw/zippto_night_owl_v1.1/` without overwriting `v1`.
+- Computed SHA-256 checksums, byte sizes, row counts, and schemas across all files, copied `questions.md` and `README.md` into `docs/`, and wrote `reports/dataset_version_comparison.csv` and `reports/dataset_version_comparison_v1_vs_v1_1.md`.
+
+### Human verification
+- Confirmed all 7 underlying data & cost files are **byte-for-byte identical** (`v1 == v1.1` SHA-256).
+- Flagged wording discrepancy in `v1.1 questions.md` (*"linked by `order_id`"*): verified empirically that `REFUNDED` rows have standalone `order_id`s and never share an `order_id` with a `DELIVERED` row.
+
+### Decisions
+- Preserved all prior Day 1–3 results and test outcomes without redundant reruns; documented exact checksum parity and wording nuance.
