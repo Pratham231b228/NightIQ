@@ -1,0 +1,5 @@
+city,night_delivered_orders,enabled_stores,launch_nights,night_store_cost,cm_before_store_cost,cm_per_night_order
+Hyderabad,5061,4,56,515200.0,49.65,-52.14
+Gurugram,5239,4,56,515200.0,47.68,-50.65
+Mumbai,8973,4,56,515200.0,48.01,-9.41
+Bengaluru,10070,4,56,515200.0,49.39,-1.77

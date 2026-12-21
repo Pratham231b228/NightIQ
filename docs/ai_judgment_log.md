@@ -74,3 +74,17 @@ Tracks actual AI assistance, human verification, decisions, and errors across th
 ### Errors and limitations
 - Caught a timestamp display quirk in `boundary_days` where pandas `.df()` rendered DuckDB `TIMESTAMPTZ` values as naive UTC next to `*_ist` column names; fixed by formatting explicitly with `strftime(created_at_utc AT TIME ZONE 'Asia/Kolkata', '%Y-%m-%d %H:%M:%S+05:30')`.
 - Problem statement and official 12 business questions remain pending from the competition portal.
+
+## Day 2 — Official 12 Business Questions (Answer Table & SQL Verification)
+
+### AI assistance
+- Saved official brief and 12 questions in `docs/problem_statement_12_questions.md`.
+- Implemented `src/nightiq/business_questions.py` and `tests/test_business_questions.py` to execute all 12 canonical DuckDB SQL queries and export `reports/answer_table.csv`, `reports/answer_table.md`, `reports/net_gmv_by_city.csv`, and `reports/city_night_unit_economics.csv`.
+
+### Human verification
+- Verified boundary rules: 0 rows exist at exact `04:00:00 IST`; 56 active launch delivery dates (`2026-09-28` to `2026-11-22`) yield `16 × 56 × ₹2,300 = ₹20,60,800` fixed night store cost; 100% delivery-fee compliance verified on delivered night orders (`free_delivery = ₹0`, `control = ₹25`).
+- Pending human review of Day 2 answer table sensitivities (`2026-11-23` refund-only day impact on Q2 and Q9; strict `<` vs `<=` SLA definition on Q5).
+
+### Decisions
+- Reported Q2 and Q9 on `order_date_ist >= '2026-09-28'` per brief wording ("on or after 28 September 2026, 00:00 IST") and documented the `<= '2026-11-22'` sensitivity.
+- Used `delivered_minutes <= promised_minutes` for "within the promised minutes" (Q5).
