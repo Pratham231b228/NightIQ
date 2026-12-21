@@ -88,3 +88,19 @@ Tracks actual AI assistance, human verification, decisions, and errors across th
 ### Decisions
 - Reported Q2 and Q9 on `order_date_ist >= '2026-09-28'` per brief wording ("on or after 28 September 2026, 00:00 IST") and documented the `<= '2026-11-22'` sensitivity.
 - Used `delivered_minutes <= promised_minutes` for "within the promised minutes" (Q5).
+
+## Day 2 — Session 2: Root-Cause Profitability Investigation & Canonical Financial Layer
+
+### AI assistance
+- Created canonical DuckDB SQL financial layer (`src/nightiq/financials.py`, `reports/sql/canonical_financial_layer.sql`) with shared views (`v_order_financials`, `v_store_night_ledger`, `v_q6_canonical`, `v_q7_canonical`, `v_store_night_economics`, `v_hourly_economics`, `v_weekly_economics`).
+- Built reusable configurable profitability simulator (`src/nightiq/simulator.py`) distinguishing avoidable store-night cost savings from allocated fixed costs.
+- Exported 15 safe aggregate CSV reports, 5 interactive Plotly HTML charts (`reports/figures/`), `reports/root_cause_profitability_report.md`, and `tests/test_financials.py`.
+
+### Human verification
+- Reconciled canonical Q6/Q7 views to official `business_questions.py` answers with **0 variance**; verified 896-row store-night ledger reconciles to exact **₹20,60,800.00** and 29,343 night delivered orders.
+- Full `pytest -v` suite passed **24/24 tests in 12.87s**.
+
+### Decisions
+- Separated refund postings from delivered order hours and reported 56-day vs trailing `2026-11-23` sensitivities without claiming posting timestamps identify original fulfillment hours.
+- Compared on-time delivery under both promised SLAs (15m vs 10m) and common thresholds (10m, 12m, 15m).
+- Framed all non-randomized comparisons as observational associations; formal RCT inference reserved for Day 3.

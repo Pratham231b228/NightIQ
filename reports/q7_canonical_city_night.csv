@@ -1,0 +1,5 @@
+city,enabled_stores,store_nights,night_delivered_orders,orders_per_store_night,aov_gmv,avg_discount,avg_delivery_fee,total_variable_cm_inr,total_fixed_cost_inr,total_allocated_cm_inr,variable_cm_per_order,allocated_cm_per_order,breakeven_orders_per_store_night,extra_orders_needed_per_store_night,pct_positive_variable_cm_orders
+Hyderabad,4,224,5061.0,22.59,478.21,11.08,11.89,251303.83,515200.0,-263896.17,49.65,-52.14,46.32,23.73,85.85
+Gurugram,4,224,5239.0,23.39,471.39,10.92,11.38,249820.05,515200.0,-265379.95,47.68,-50.65,48.23,24.85,86.33
+Mumbai,4,224,8973.0,40.06,472.94,10.77,11.33,430778.42,515200.0,-84421.58,48.01,-9.41,47.91,7.85,86.23
+Bengaluru,4,224,10070.0,44.96,477.32,10.74,11.75,497384.28,515200.0,-17815.72,49.39,-1.77,46.57,1.61,86.85

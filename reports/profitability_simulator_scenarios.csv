@@ -1,0 +1,13 @@
+scenario,city,baseline_stores,active_stores,closed_stores,nights,simulated_orders,orders_per_store_night,sim_variable_cm_per_order,total_variable_cm_inr,baseline_fixed_cost_inr,active_fixed_cost_inr,avoidable_fixed_cost_saved_inr,total_allocated_cm_inr,allocated_cm_per_order,breakeven_orders_per_store_night,delta_profit_vs_baseline_inr,is_profitable
+Baseline (actual 16 stores),ALL,16,16,0,56,29343.0,32.75,48.71,1429286.58,2060800.0,2060800.0,0.0,-631513.42,-21.52,47.22,0.0,False
+Flat Rs25 fee (no demand loss - upper bound),ALL,16,16,0,56,29343.0,32.75,62.13,1823079.88,2060800.0,2060800.0,0.0,-237720.12,-8.1,37.02,393793.3,False
+"Flat Rs25 fee (-12.9% demand, RCT-calibrated)",ALL,16,16,0,56,27445.4,30.63,62.13,1705184.05,2060800.0,2060800.0,0.0,-355615.95,-12.96,37.02,275897.47,False
+Consolidate 16->8 stores (0% demand transfer),ALL,16,8,8,56,14671.5,32.75,48.71,714643.29,2060800.0,1030400.0,1030400.0,-315756.71,-21.52,47.22,315756.71,False
+Consolidate 16->8 stores (60% demand transfer),ALL,16,8,8,56,23474.4,52.4,48.71,1143429.26,2060800.0,1030400.0,1030400.0,113029.26,4.82,47.22,744542.68,True
+"Combine: Rs25 fee + 12 stores (50% transfer, -6.5% demand)",ALL,16,12,4,56,24014.8,35.74,62.13,1492036.04,2060800.0,1545600.0,515200.0,-53563.96,-2.23,37.02,577949.46,False
+"Store cost cut (-25% to Rs1,725/night) + +20% demand",ALL,16,16,0,56,35211.6,39.3,48.71,1715143.9,1545600.0,1545600.0,0.0,169543.9,4.82,35.41,285857.32,True
+AOV +Rs100 (+Rs22 variable CM/order) at current volume,ALL,16,16,0,56,29343.0,32.75,70.71,2074832.58,2060800.0,2060800.0,0.0,14032.58,0.48,32.53,645546.0,True
+Hyderabad: 4->2 stores (50% demand transfer),Hyderabad,4,2,2,56,3795.8,33.89,49.65,188458.99,515200.0,257600.0,257600.0,-69141.01,-18.22,46.32,194780.34,False
+Gurugram: 4->2 stores (50% demand transfer),Gurugram,4,2,2,56,3929.2,35.08,47.68,187346.64,515200.0,257600.0,257600.0,-70253.36,-17.88,48.24,195151.12,False
+Mumbai: 4->2 stores (50% demand transfer),Mumbai,4,2,2,56,6729.8,60.09,48.01,323095.3,515200.0,257600.0,257600.0,65495.3,9.73,47.91,149901.57,True
+Bengaluru: 4->2 stores (50% demand transfer),Bengaluru,4,2,2,56,7552.5,67.43,49.39,373017.97,515200.0,257600.0,257600.0,115417.97,15.28,46.57,133260.67,True

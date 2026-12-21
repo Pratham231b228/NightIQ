@@ -1,0 +1,3 @@
+segment,delivered_orders,delivered_gmv_inr,ref_count_56,ref_gmv_56_inr,ref_rate_56_pct,ref_count_incl_trail,ref_gmv_incl_trail_inr,ref_rate_incl_trail_pct,gm_impact_per_delivered_order_inr
+night,29343,13940154.26,1455,505869.25,3.6289,1485,517112.52,3.7095,3.88
+day,144383,83063651.18,4219,1377071.02,1.6579,4225,1378884.67,1.66,2.1
