@@ -1,0 +1,7 @@
+table,rows,columns,memory_mb
+zippto_night_owl_v1\cost_rider_by_hour.csv,24,2,0.0
+zippto_night_owl_v1\customers.csv,42000,3,1.96
+zippto_night_owl_v1\experiment_assignment.csv,42000,3,2.04
+zippto_night_owl_v1\orders.csv,340249,15,69.28
+zippto_night_owl_v1\riders.csv,240,2,0.01
+zippto_night_owl_v1\stores.csv,28,3,0.0

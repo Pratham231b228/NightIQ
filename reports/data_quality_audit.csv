@@ -1,0 +1,15 @@
+stage,table,issue_id,metric_or_issue,rows_before,rows_affected,rows_removed,rows_after,notes
+01_raw_ingest,orders,RAW,Raw orders loaded as string with 1-based source_row_num,340249,340249,0,340249,Original orders.csv preserved untouched; keep_default_na=False used.
+02_standardize_city,orders,DQ02,Non-canonical city spellings or whitespace normalized to 4 cities,340249,102359,0,340249,Mapped 13 raw variants -> 4 canonical cities; city_raw preserved.
+03_normalize_timestamps,orders,DQ03,Converted legacy_pos UTC ('Z') and localized app naive timestamps to IST,340249,102224,0,340249,"legacy_pos UTC->IST: 102224 rows (offset converted); app localized as IST: 238025 rows; created_at_raw, created_at_utc, created_at_ist preserved."
+04_type_casting_and_nulls,orders,DQ06,Typed numerics/bools; preserved structural nulls in promo_code and delivered_minutes,340249,282509,0,340249,promo_code NA=280899 (discount==0); delivered_minutes NA=18921 (non-delivered). No zero-filling.
+05_deduplicate_orders,orders,DQ01,Deduplicated duplicate order_id pairs after substantive column agreement check,340249,7404,3702,336547,"Exact raw full-row extra dups=1133; non-exact cross-format/spelling pairs=2569; total pairs=3702; kept source counts={'app': 3392, 'legacy_pos': 310}."
+06_remove_test_orders,orders,DQ05,"Removed unique verified QA test orders (is_test=True, C_TEST_QA, T-prefix)",336547,900,900,335647,"All 900 removed rows verified gmv=1.0, C_TEST_QA, T-prefix after deduplication."
+07_preserve_refunds_and_flags,orders,DQ04,Preserved all REFUNDED negative-GMV rows and added status indicators,335647,10005,0,335647,REFUNDED=10005 (negative gmv=10005); DELIVERED=316981; CANCELLED=8661. No original-order links fabricated.
+08_derive_ist_time_features,orders,TIME,"Derived IST date, hour, hour_band, night flag, and week columns",335647,335647,0,335647,Range 2026-08-03 06:00:31+05:30 to 2026-11-23 05:03:47+05:30 (113 dates). Night orders (00:00-03:59 IST)=33542. No boundary rows dropped.
+09_validate_dimensions,customers,DIM,"Validated canonical cities, signup_date type, and customer_id uniqueness",42000,0,0,42000,Unique customer_id=42000; 0 nulls.
+09_validate_dimensions,stores,DIM,"Validated canonical cities, night_enabled bool, and store_id uniqueness",28,0,0,28,night_enabled=True stores=16/28.
+09_validate_dimensions,riders,DIM,Validated canonical cities and rider_id uniqueness,240,0,0,240,Unique rider_id=240; 60 per city.
+10_validate_experiment,experiment_assignment,DQ08,"Validated assignment uniqueness, arms, and retained all 42,000 customers",42000,0,0,42000,"free_delivery=21098, control=20902; assigned_at=['2026-09-28']; assigned customers with 0 clean orders=1598."
+09_validate_dimensions,cost_rider_by_hour,COST,Validated 24 hourly rider cost rows and assigned hour_band_ist,24,0,0,24,"Hours 0-23 complete; rates: 00-03=58.0, 04-05/22-23=42.0, 06-21=34.0 INR."
+11_validate_foreign_keys,orders,DQ07,"Validated customer_id, store_id, and rider_id foreign keys after cleaning",335647,0,0,335647,"Orphans after test removal: customer=0, store=0, rider=0."

@@ -1,0 +1,10 @@
+table,column,total_rows,unique_ids,missing_ids,rows_with_repeated_ids,is_unique_non_null
+zippto_night_owl_v1\cost_rider_by_hour.csv,rider_cost_per_order,24,3,0,24,False
+zippto_night_owl_v1\customers.csv,customer_id,42000,42000,0,0,True
+zippto_night_owl_v1\experiment_assignment.csv,customer_id,42000,42000,0,0,True
+zippto_night_owl_v1\orders.csv,order_id,340249,336547,0,7404,False
+zippto_night_owl_v1\orders.csv,customer_id,340249,40403,0,337732,False
+zippto_night_owl_v1\orders.csv,store_id,340249,28,0,340249,False
+zippto_night_owl_v1\orders.csv,rider_id,340249,240,0,340249,False
+zippto_night_owl_v1\riders.csv,rider_id,240,240,0,0,True
+zippto_night_owl_v1\stores.csv,store_id,28,28,0,0,True

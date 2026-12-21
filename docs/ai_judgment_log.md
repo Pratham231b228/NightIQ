@@ -34,3 +34,22 @@ Tracks actual AI assistance, human verification, decisions, and errors across th
 
 ### Errors and limitations
 - Raw dataset files are not yet present in `data/raw/`, so notebook execution against actual competition data is pending.
+
+## Day 1 — Session 3: Production-Quality Data Cleaning
+
+### AI assistance
+- Implemented reproducible cleaning and validation modules (`src/nightiq/data_cleaning.py`, `src/nightiq/data_validation.py`), `notebooks/02_data_cleaning.ipynb`, and `tests/test_data_quality.py`.
+- Recorded SHA-256 checksums for raw files, enforced substantive column equality inside duplicate `order_id` groups, normalized city spellings/whitespace and UTC/IST timestamps prior to deduplication, removed 900 unique verified QA test orders after deduplication, preserved 10,005 negative refunds and structural nulls, and exported Parquet tables to gitignored `data/processed/`.
+- Generated `reports/data_quality_audit.csv`, `reports/raw_file_checksums.csv`, `reports/cleaning_diagnostics.json`, and `reports/cleaning_decisions.md`.
+
+### Human verification
+- Automated validation suite passed (`validate_cleaned_tables(strict=True)`) and `pytest -v` passed **9/9 tests** in 3.72s.
+- Pending human review: confirm official 12 business questions, night-store launch date, refund/cancellation cost rules, 1,251 night orders on `night_enabled=False` stores, and partial boundary days (`2026-08-03`, `2026-11-23`) before Day 2 financial analysis.
+
+### Decisions
+- Preserved raw files untouched and kept both `data/raw/` and `data/processed/` excluded from Git.
+- Did not drop partial boundary days or fabricate original-order links for refunds.
+
+### Errors and limitations
+- No execution errors in `02_data_cleaning.ipynb` or `pytest`.
+- Problem statement and 12 business questions are still missing from `zippto_night_owl_v1.zip`.

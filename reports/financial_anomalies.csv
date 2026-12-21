@@ -1,0 +1,5 @@
+table,column,numeric_count,non_numeric_nonblank_count,negative_count,zero_count,positive_count,min_value,max_value
+zippto_night_owl_v1\cost_rider_by_hour.csv,rider_cost_per_order,24,0,0,0,24,34.0,58.0
+zippto_night_owl_v1\orders.csv,gmv,340249,0,10128,0,330121,-3166.67,4088.4
+zippto_night_owl_v1\orders.csv,discount,340249,0,0,280899,59350,0.0,75.0
+zippto_night_owl_v1\orders.csv,delivery_fee,340249,0,0,26806,313443,0.0,25.0

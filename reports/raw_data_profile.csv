@@ -1,0 +1,29 @@
+table,column,loaded_dtype,total_rows,null_count,blank_count,missing_token_count,observed_count,unique_observed,missing_or_blank_pct,sample_values
+zippto_night_owl_v1\cost_rider_by_hour.csv,hour,string,24,0,0,0,24,24,0.0,0 | 1 | 2 | 3 | 4
+zippto_night_owl_v1\cost_rider_by_hour.csv,rider_cost_per_order,string,24,0,0,0,24,3,0.0,58.0 | 42.0 | 34.0
+zippto_night_owl_v1\customers.csv,customer_id,string,42000,0,0,0,42000,42000,0.0,C000000 | C000001 | C000002 | C000003 | C000004
+zippto_night_owl_v1\customers.csv,city,string,42000,0,0,0,42000,4,0.0,Bengaluru | Mumbai | Gurugram | Hyderabad
+zippto_night_owl_v1\customers.csv,signup_date,string,42000,0,0,0,42000,400,0.0,2026-04-28 | 2026-02-14 | 2026-07-30 | 2026-06-20 | 2025-09-30
+zippto_night_owl_v1\experiment_assignment.csv,customer_id,string,42000,0,0,0,42000,42000,0.0,C000000 | C000001 | C000002 | C000003 | C000004
+zippto_night_owl_v1\experiment_assignment.csv,experiment_group,string,42000,0,0,0,42000,2,0.0,control | free_delivery
+zippto_night_owl_v1\experiment_assignment.csv,assigned_at,string,42000,0,0,0,42000,1,0.0,2026-09-28
+zippto_night_owl_v1\orders.csv,order_id,string,340249,0,0,0,340249,336547,0.0,O0070731 | O0281663 | O0129039 | O0012332 | O0007271
+zippto_night_owl_v1\orders.csv,customer_id,string,340249,0,0,0,340249,40403,0.0,C035633 | C000552 | C001505 | C028320 | C016718
+zippto_night_owl_v1\orders.csv,store_id,string,340249,0,0,0,340249,28,0.0,SGUR06 | SMUM04 | SBEN04 | SBEN02 | SBEN00
+zippto_night_owl_v1\orders.csv,rider_id,string,340249,0,0,0,340249,240,0.0,RGUR039 | RMUM037 | RBEN045 | RBEN015 | RBEN038
+zippto_night_owl_v1\orders.csv,city,string,340249,0,0,0,340249,13,0.0,Gurugram | mumbai | Bengaluru | bengaluru | Mumbai
+zippto_night_owl_v1\orders.csv,created_at,string,340249,0,0,0,340249,333070,0.0,2026-08-24T13:17:47Z | 2026-11-10 18:02:19 | 2026-09-22 07:25:16 | 2026-08-04 12:01:43 | 2026-08-09 14:55:58
+zippto_night_owl_v1\orders.csv,source_system,string,340249,0,0,0,340249,2,0.0,legacy_pos | app
+zippto_night_owl_v1\orders.csv,status,string,340249,0,0,0,340249,3,0.0,DELIVERED | REFUNDED | CANCELLED
+zippto_night_owl_v1\orders.csv,gmv,string,340249,0,0,0,340249,105242,0.0,675.72 | 491.49 | 953.03 | 881.92 | 668.43
+zippto_night_owl_v1\orders.csv,discount,string,340249,0,0,0,340249,5120,0.0,0.0 | 66.98 | 37.76 | 75.0 | 55.77
+zippto_night_owl_v1\orders.csv,delivery_fee,string,340249,0,0,0,340249,3,0.0,15.0 | 25.0 | 0.0
+zippto_night_owl_v1\orders.csv,promo_code,string,340249,0,280899,0,59350,2,82.56,SAVE15 | NIGHT15
+zippto_night_owl_v1\orders.csv,promised_minutes,string,340249,0,0,0,340249,2,0.0,10 | 15
+zippto_night_owl_v1\orders.csv,delivered_minutes,string,340249,0,18921,0,321328,24,5.56,13.0 | 9.0 | 10.0 | 7.0 | 6.0
+zippto_night_owl_v1\orders.csv,is_test,string,340249,0,0,0,340249,2,0.0,False | True
+zippto_night_owl_v1\riders.csv,rider_id,string,240,0,0,0,240,240,0.0,RBEN000 | RBEN001 | RBEN002 | RBEN003 | RBEN004
+zippto_night_owl_v1\riders.csv,city,string,240,0,0,0,240,4,0.0,Bengaluru | Mumbai | Gurugram | Hyderabad
+zippto_night_owl_v1\stores.csv,store_id,string,28,0,0,0,28,28,0.0,SBEN00 | SBEN01 | SBEN02 | SBEN03 | SBEN04
+zippto_night_owl_v1\stores.csv,city,string,28,0,0,0,28,4,0.0,Bengaluru | Mumbai | Gurugram | Hyderabad
+zippto_night_owl_v1\stores.csv,night_enabled,string,28,0,0,0,28,2,0.0,True | False

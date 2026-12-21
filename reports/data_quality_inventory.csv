@@ -1,9 +1,9 @@
-issue_id,data_quality_issue,affected_table,rows_affected,status,proposed_fix
-DQ01,Full-row duplicates,TBD (inspect actual tables),TBD,Pending dataset,Verify and deduplicate exact duplicate rows after profiling
-DQ02,Inconsistent city names,TBD (inspect actual tables),TBD,Pending dataset,Build verified city mapping cross-checked against store/customer tables
-DQ03,Mixed timestamp formats (UTC/IST),TBD (inspect actual tables),TBD,Pending dataset,Confirm timezone convention from docs/evidence and normalize to IST
-DQ04,Negative refunds / financial values,TBD (inspect actual tables),TBD,Pending dataset,Reconcile refund transactions against original orders without double-counting
-DQ05,Test orders / synthetic records,TBD (inspect actual tables),TBD,Pending dataset,Verify official metric definitions before excluding flagged records
-DQ06,Missing values & suspicious tokens,TBD (inspect actual tables),TBD,Pending dataset,Apply column-specific handling after checking meaning of tokens (e.g. unknown)
-DQ07,Invalid foreign keys (orphans),TBD (inspect actual tables),TBD,Pending dataset,Investigate orphan keys across child/parent relationships
-DQ08,Experiment assignment inconsistencies,TBD (inspect actual tables),TBD,Pending dataset,Validate duplicates cross-group assignments and missing assignments
+issue_id,data_quality_issue,affected_table,rows_affected,rows_removed,status,proposed_fix
+DQ01,Duplicate order_id pairs (1133 raw exact + 2569 cross-format/spelling),orders.csv,7404,3702,Resolved,Normalized city & timestamp first verified substantive equality kept app deterministically
+DQ02,Inconsistent city names & trailing whitespace (13 variants -> 4 cities),orders.csv,102359,0,Resolved,Stripped lowercased and mapped to canonical cities; city_raw preserved
+DQ03,Mixed UTC (legacy_pos) and naive IST (app) timestamps,orders.csv,102224,0,Resolved,Converted legacy_pos UTC to IST and localized app to IST; raw UTC IST preserved
+DQ04,Negative GMV refund transactions (REFUNDED status),orders.csv,10005,0,Preserved,Retained all legitimate negative-GMV refund rows with boolean indicators
+DQ05,QA test orders (is_test=True C_TEST_QA T-prefix gmv=1.0),orders.csv,900,900,Resolved,Removed 900 unique verified QA test orders after deduplication
+DQ06,Structural blanks in promo_code & delivered_minutes,orders.csv,282509,0,Preserved,Converted to nullable NA without zero-filling; exact match to discount=0 and non-delivered
+DQ07,Foreign key orphans (pre-clean 917 C_TEST_QA; post-clean 0),orders.csv,0,0,Resolved,Zero orphans across customer store rider and experiment keys after test removal
+DQ08,Experiment assignment validation & retention,experiment_assignment.csv,0,0,Verified,All 42000 unique customers retained (1598 with 0 clean orders)

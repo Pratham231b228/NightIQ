@@ -1,0 +1,7 @@
+table,total_rows,duplicate_rows_affected,extra_duplicate_rows,extra_duplicate_pct
+zippto_night_owl_v1\cost_rider_by_hour.csv,24,0,0,0.0
+zippto_night_owl_v1\customers.csv,42000,0,0,0.0
+zippto_night_owl_v1\experiment_assignment.csv,42000,0,0,0.0
+zippto_night_owl_v1\orders.csv,340249,2266,1133,0.33
+zippto_night_owl_v1\riders.csv,240,0,0,0.0
+zippto_night_owl_v1\stores.csv,28,0,0,0.0

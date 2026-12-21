@@ -1,0 +1,39 @@
+{
+  "dedup_stats": {
+    "rows_before": 340249,
+    "rows_after": 336547,
+    "rows_removed": 3702,
+    "dup_groups": 3702,
+    "rows_affected_in_dup_groups": 7404,
+    "group_size_distribution": {
+      "2": 3702
+    },
+    "groups_differing_in_city_raw": 1794,
+    "groups_differing_in_created_at_raw": 1547,
+    "groups_differing_in_source_system": 1547,
+    "kept_source_in_dup_groups": {
+      "app": 3392,
+      "legacy_pos": 310
+    }
+  },
+  "raw_full_dups_extra": 1133,
+  "test_rows_removed": 900,
+  "min_created_at_ist": "2026-08-03 06:00:31+05:30",
+  "max_created_at_ist": "2026-11-23 05:03:47+05:30",
+  "n_order_dates": 113,
+  "first_date_ist": "2026-08-03",
+  "first_date_orders": 2601,
+  "last_date_ist": "2026-11-23",
+  "last_date_orders": 36,
+  "median_daily_orders": 2810.0,
+  "first_night_order_date_ist": "2026-08-04",
+  "last_night_order_date_ist": "2026-11-23",
+  "night_orders_count": 33542,
+  "promo_code_counts": {
+    "SAVE15": 53004,
+    "NIGHT15": 5568
+  },
+  "refund_count": 10005,
+  "delivered_count": 316981,
+  "cancelled_count": 8661
+}

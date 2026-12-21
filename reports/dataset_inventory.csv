@@ -1,0 +1,9 @@
+filename,relative_path,extension,size_mb
+cost_rider_by_hour.csv,zippto_night_owl_v1\cost_rider_by_hour.csv,.csv,0.0002
+cost_sheet.json,zippto_night_owl_v1\cost_sheet.json,.json,0.0003
+customers.csv,zippto_night_owl_v1\customers.csv,.csv,1.1183
+experiment_assignment.csv,zippto_night_owl_v1\experiment_assignment.csv,.csv,1.2022
+orders.csv,zippto_night_owl_v1\orders.csv,.csv,35.2117
+riders.csv,zippto_night_owl_v1\riders.csv,.csv,0.0039
+stores.csv,zippto_night_owl_v1\stores.csv,.csv,0.0006
+zippto_night_owl_v1.zip,zippto_night_owl_v1.zip,.zip,8.4027
