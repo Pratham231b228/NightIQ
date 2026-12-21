@@ -1,0 +1,10 @@
+window,metric,label,unit,n_free_delivery,n_control,free_delivery_mean,control_mean,abs_diff,ci95_low,ci95_high,pct_lift,p_value,significant_95,causal_status
+Full 8 Weeks (W1-W8),day_orders,Day orders / assigned user,orders/user,21098,20902,3.4539,3.4213,0.0326,-0.026,0.0912,0.95,0.2752,False,CAUSAL_ITT_ALL_42000
+Full 8 Weeks (W1-W8),day_converted,Day conversion rate,share,21098,20902,0.8657,0.8653,0.0004,-0.0061,0.0069,0.05,0.9049,False,CAUSAL_ITT_ALL_42000
+Full 8 Weeks (W1-W8),day_var_cm,Day variable CM / assigned user,INR/user,21098,20902,336.5496,331.5372,5.0124,-1.0687,11.0934,1.51,0.1062,False,CAUSAL_ITT_ALL_42000
+Early Launch (W1-W2),day_orders,Day orders / assigned user,orders/user,21098,20902,0.8608,0.8607,0.0001,-0.0212,0.0214,0.01,0.992,False,CAUSAL_ITT_ALL_42000
+Early Launch (W1-W2),day_converted,Day conversion rate,share,21098,20902,0.5114,0.5101,0.0012,-0.0083,0.0108,0.24,0.8005,False,CAUSAL_ITT_ALL_42000
+Early Launch (W1-W2),day_var_cm,Day variable CM / assigned user,INR/user,21098,20902,84.1549,83.4447,0.7102,-1.6185,3.039,0.85,0.55,False,CAUSAL_ITT_ALL_42000
+Late Launch (W7-W8),day_orders,Day orders / assigned user,orders/user,21098,20902,0.8628,0.8475,0.0153,-0.0059,0.0365,1.81,0.1569,False,CAUSAL_ITT_ALL_42000
+Late Launch (W7-W8),day_converted,Day conversion rate,share,21098,20902,0.5095,0.5078,0.0017,-0.0078,0.0113,0.34,0.7231,False,CAUSAL_ITT_ALL_42000
+Late Launch (W7-W8),day_var_cm,Day variable CM / assigned user,INR/user,21098,20902,84.1264,82.7837,1.3426,-0.9931,3.6784,1.62,0.2599,False,CAUSAL_ITT_ALL_42000

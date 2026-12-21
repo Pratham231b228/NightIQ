@@ -1,0 +1,5 @@
+night_frequency_tier,customers,pct_of_all_42k,avg_night_orders,avg_day_orders,pct_also_day_buyer,avg_combined_gmv_inr,avg_combined_var_cm_inr
+0_No_night_orders,33032,78.65,0.0,3.44,86.62,1978.02,334.1
+1_One_night_order,1281,3.05,1.0,3.43,85.79,2433.43,382.05
+2_Two_to_three_night,4116,9.8,2.5,3.45,86.95,3166.24,459.43
+3_Four_plus_night,3571,8.5,4.98,3.43,85.75,4345.1,572.14

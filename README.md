@@ -53,7 +53,20 @@ python -m nightiq.database
 
 # 5. Run full automated verification suite
 pytest -v
+
+# 6. Launch the 6-tab Streamlit Executive Dashboard
+streamlit run app.py
 ```
+
+### Dashboard Tabs
+1. **Executive Overview** — 6 mandatory KPIs, fixed-cost ledger reconciliation, city profitability, weekly trend, waterfall, demand vs break-even.
+2. **Profitability Intelligence** — store loss ranking (pre/post fixed cost), break-even gaps, hourly heatmap, basket economics, SLA comparison, refund-posting sensitivity.
+3. **Experiment Lab** — full 42,000-user RCT scope (unaffected by order-only filters), SRM, baseline SMD, forest plots/CIs, weekly novelty decay, exploratory HTE.
+4. **Customer Intelligence** — causal ITT daytime spillover (all 42,000 users) vs observational W1–2 fixed-landmark cohort retention & repeat cross-shop profile.
+5. **Data Quality** — raw-to-clean reconciliation funnel, cleaning audit, DQ01–DQ08, DuckDB validations (`22/22`), `v1` vs `v1.1` checksum parity.
+6. **12 Business Questions** — fixed official `v1.1` answers with expandable DuckDB SQL.
+
+*(CFO Decision Simulator reserved for Day 4 Session 3; Forecasting & GenAI Copilot reserved for Day 5.)*
 
 Copy `.env.example` to `.env` and add `OPENAI_API_KEY` before running GenAI copilot features.
 

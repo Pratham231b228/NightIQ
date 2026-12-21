@@ -161,3 +161,14 @@ Tracks actual AI assistance, human verification, decisions, and errors across th
 ### Decisions
 - Placed `app/` on `sys.path` inside `app.py` to avoid import shadowing between root `app.py` and the `app/` package directory.
 - Kept raw data, DuckDB file, and secrets excluded from Git.
+
+## Day 4 — Session 2: 6-Tab Executive Dashboard & Customer Habit/Spillover Bonus
+
+### AI assistance
+- Created `src/nightiq/customer_intelligence.py` and `tests/test_customer_intelligence.py` implementing the missing Day 3 bonus: fixed-landmark cohort (`W1–2` night buyers followed `W3–W8` with 95% Wilson CIs and baseline selection check, labeled **OBSERVATIONAL**) plus randomized daytime spillover (**pure causal ITT** across all 42,000 assigned users).
+- Expanded `app.py` via `app/components/tabs.py` into 6 tabs: Executive Overview, Profitability Intelligence, Experiment Lab, Customer Intelligence, Data Quality, and 12 Business Questions — preserving canonical financial SQL, dark navy theme, filters, caching, and 6 mandatory KPIs.
+- Added `tests/test_app_tabs.py` covering all 6 tabs, filter reactivity, empty states, and scope isolation (42,000 RCT denominator unaffected by order-only filters).
+
+### Human verification
+- Fixed two real issues caught by the combined pytest run: (1) added unique `key=` arguments to all Plotly charts in `tabs.py` to prevent `StreamlitDuplicateElementId` across tabs; (2) added `reinstall_views=False` option in `financials.py` / `test_financials.py` so DuckDB read-only connections in `AppTest` never collide with a read-write handle in the same pytest process.
+- Updated `README.md` with dashboard launch command and tab overview.

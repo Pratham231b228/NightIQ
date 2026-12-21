@@ -23,7 +23,8 @@ from nightiq.simulator import SimulationParams, simulate_night_profitability
 
 @pytest.fixture(scope="module")
 def fin_out() -> dict:
-    return run_root_cause_investigation(PROJECT_ROOT)
+    # Read canonical views without opening a read-write handle alongside AppTest's cached read-only connection
+    return run_root_cause_investigation(PROJECT_ROOT, reinstall_views=False)
 
 
 def test_store_night_ledger_exact_reconciliation(fin_out: dict) -> None:

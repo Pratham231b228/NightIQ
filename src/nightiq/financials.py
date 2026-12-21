@@ -336,10 +336,14 @@ def _md_table(df: pd.DataFrame) -> str:
     return "\n".join(lines)
 
 
-def run_root_cause_investigation(project_root: Path | None = None) -> dict[str, Any]:
-    """Install canonical views, export aggregate tables, charts, sensitivities, and report."""
+def run_root_cause_investigation(
+    project_root: Path | None = None,
+    reinstall_views: bool = True,
+) -> dict[str, Any]:
+    """Install canonical views (optional if read-only), export tables, charts, and sensitivities."""
     paths = PipelinePaths.from_root(project_root)
-    install_financial_views(paths.project_root)
+    if reinstall_views:
+        install_financial_views(paths.project_root)
     db_path = paths.processed_dir / DB_FILENAME
     fig_dir = paths.reports_dir / "figures"
     fig_dir.mkdir(parents=True, exist_ok=True)

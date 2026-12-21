@@ -1,4 +1,4 @@
-"""NightIQ — Executive Analytics Dashboard (Streamlit entry point).
+"""NightIQ — Executive Analytics Dashboard (Streamlit entry point, Day 4 Session 2).
 
 Run locally:
     streamlit run app.py
@@ -20,15 +20,16 @@ for p in (str(SRC_DIR), str(APP_DIR)):
     if p not in sys.path:
         sys.path.insert(0, p)
 
-from components.charts import (
-    chart_breakeven_vs_demand,
-    chart_city_profitability,
-    chart_day_night_waterfall,
-    chart_hourly_heatmap,
-    chart_weekly_trends,
-)
 from components.filters import render_sidebar_filters
-from components.metrics import fmt_inr, fmt_inr_compact, render_kpi_strip
+from components.metrics import fmt_inr, fmt_inr_compact
+from components.tabs import (
+    render_business_questions_tab,
+    render_customer_intelligence,
+    render_data_quality_tab,
+    render_executive_overview,
+    render_experiment_lab,
+    render_profitability_tab,
+)
 from nightiq.dashboard_queries import (
     DashboardFilters,
     get_filter_options,
@@ -69,6 +70,10 @@ st.markdown(
     .niq-callout {
         background: #121C2E; border-left: 4px solid #3B82F6; border-radius: 6px;
         padding: 12px 16px; margin: 12px 0; color: #E6EDF7; font-size: 0.9rem;
+    }
+    .niq-scope {
+        background: #121C2E; border: 1px solid #1F2E47; border-radius: 6px;
+        padding: 9px 14px; margin-bottom: 12px; color: #CBD5E1; font-size: 0.84rem;
     }
     </style>
     """,
@@ -167,7 +172,10 @@ def _build_dynamic_recommendation(kpis: dict, city_df: pd.DataFrame) -> str:
 
 def main() -> None:
     if not (ROOT / "data" / "processed" / "nightiq.duckdb").is_file():
-        st.error("Canonical DuckDB database (`data/processed/nightiq.duckdb`) not found. Run `python -m nightiq.data_cleaning && python -m nightiq.database`.")
+        st.error(
+            "Canonical DuckDB database (`data/processed/nightiq.duckdb`) not found. "
+            "Run `python -m nightiq.data_cleaning && python -m nightiq.database && python -m nightiq.financials`."
+        )
         st.stop()
 
     options = load_options()
@@ -186,115 +194,44 @@ def main() -> None:
         unsafe_allow_html=True,
     )
 
-    tab_exec, tab_exp, tab_dq, tab_bq = st.tabs(
-        ["Executive Overview", "Experiments & Novelty", "Data Quality Audit", "12 Business Questions"]
+    kpis = load_kpis(filters)
+    city_df = load_city(filters)
+    weekly_df = load_weekly(filters)
+    heat_df = load_heatmap(filters)
+    bridge_df = load_bridge(filters)
+    store_df = load_stores(filters)
+    be_df = load_breakeven(filters)
+
+    tab_exec, tab_prof, tab_exp, tab_cust, tab_dq, tab_bq = st.tabs(
+        [
+            "Executive Overview",
+            "Profitability Intelligence",
+            "Experiment Lab",
+            "Customer Intelligence",
+            "Data Quality",
+            "12 Business Questions",
+        ]
     )
 
     with tab_exec:
-        kpis = load_kpis(filters)
-        city_df = load_city(filters)
-        weekly_df = load_weekly(filters)
-        heat_df = load_heatmap(filters)
-        bridge_df = load_bridge(filters)
-        store_df = load_stores(filters)
-        be_df = load_breakeven(filters)
-
-        render_kpi_strip(kpis)
-
-        # Fixed-cost reconciliation note (explicitly distinguishes zero-order store-nights & experiment filter rule)
-        if kpis["fixed_cost_applicable"]:
-            st.caption(
-                f"Fixed night-store ledger reconciliation: **{kpis['store_nights']}** store-nights × ₹2,300 = "
-                f"**{fmt_inr_compact(kpis['fixed_cost_inr'])}** "
-                f"(including **{kpis['zero_order_store_nights']}** zero-order store-nights = "
-                f"**{fmt_inr_compact(kpis['zero_order_fixed_cost_inr'])}**)."
-            )
-        else:
-            st.info(kpis["fixed_cost_reason"])
-
-        st.markdown(
-            f'<div class="niq-callout"><strong>Executive Insight &amp; Recommendation:</strong> '
-            f'{_build_dynamic_recommendation(kpis, city_df)}</div>',
-            unsafe_allow_html=True,
+        render_executive_overview(
+            kpis, city_df, weekly_df, bridge_df, be_df, _build_dynamic_recommendation(kpis, city_df)
         )
 
-        # Row 1: City profitability + Weekly trends
-        c1, c2 = st.columns(2)
-        with c1:
-            st.plotly_chart(chart_city_profitability(city_df, kpis["fixed_cost_applicable"]), width="stretch")
-        with c2:
-            st.plotly_chart(chart_weekly_trends(weekly_df), width="stretch")
-
-        # Row 2: Waterfall bridge + Hourly heatmap
-        c3, c4 = st.columns(2)
-        with c3:
-            st.plotly_chart(chart_day_night_waterfall(bridge_df), width="stretch")
-        with c4:
-            st.plotly_chart(chart_hourly_heatmap(heat_df), width="stretch")
-
-        # Row 3: Demand vs break-even
-        st.plotly_chart(chart_breakeven_vs_demand(be_df), width="stretch")
-
-        # Row 4: Store-level performance table
-        st.subheader("Store-Level Performance")
-        if store_df.empty:
-            st.info("No store rows match the current filters.")
-        else:
-            disp = store_df.copy()
-            fmt_cols = [
-                "store_id", "city", "night_enabled", "delivered_orders", "orders_per_store_night",
-                "breakeven_orders_per_sn", "aov", "variable_cm_per_order", "allocated_cm_per_order",
-                "total_allocated_cm", "on_time_pct", "repeat_rate_pct", "zero_order_sn",
-            ]
-            disp = disp[[c for c in fmt_cols if c in disp.columns]]
-            st.dataframe(
-                disp.style.format(
-                    {
-                        "delivered_orders": "{:,.0f}",
-                        "orders_per_store_night": "{:.2f}",
-                        "breakeven_orders_per_sn": "{:.2f}",
-                        "aov": "₹{:,.2f}",
-                        "variable_cm_per_order": "₹{:,.2f}",
-                        "allocated_cm_per_order": "₹{:,.2f}",
-                        "total_allocated_cm": "₹{:,.2f}",
-                        "on_time_pct": "{:.2f}%",
-                        "repeat_rate_pct": "{:.2f}%",
-                    },
-                    na_rep="—",
-                ),
-                width="stretch",
-                hide_index=True,
-            )
-
-        st.caption(
-            "Source: Verified Zippto Night Owl v1.1 dataset via read-only DuckDB (`data/processed/nightiq.duckdb`). "
-            "Refund postings are separated because posting timestamps do not identify original fulfillment hours. "
-            "Non-randomized city/hour/store differences are observational associations, not causal claims."
-        )
+    with tab_prof:
+        render_profitability_tab(kpis, city_df, heat_df, bridge_df, store_df, be_df, load_report_csv)
 
     with tab_exp:
-        st.subheader("A/B Experiment Summary (All 42,000 Assigned Users, 5,000 Bootstrap Reps)")
-        st.dataframe(load_report_csv("experiment_effects.csv"), width="stretch", hide_index=True)
-        st.subheader("Novelty Effect Tests (Weeks 1–2 vs 7–8 & Customer-Clustered OLS)")
-        st.dataframe(load_report_csv("novelty_effect_test.csv"), width="stretch", hide_index=True)
-        st.subheader("Exploratory Pre-Treatment Segment Interaction Tests (HC3 + BH-FDR)")
-        st.dataframe(load_report_csv("segment_interaction_tests.csv"), width="stretch", hide_index=True)
+        render_experiment_lab(load_report_csv)
+
+    with tab_cust:
+        render_customer_intelligence(load_report_csv)
 
     with tab_dq:
-        st.subheader("Stage-by-Stage Data Cleaning Audit")
-        st.dataframe(load_report_csv("data_quality_audit.csv"), width="stretch", hide_index=True)
-        st.subheader("DuckDB Database Validation Results")
-        st.dataframe(load_report_csv("database_validation.csv"), width="stretch", hide_index=True)
+        render_data_quality_tab(load_report_csv)
 
     with tab_bq:
-        st.subheader("Official 12 Business Questions & Verified DuckDB SQL")
-        bq_df = load_report_csv("answer_table.csv")
-        if not bq_df.empty:
-            st.dataframe(bq_df[["question_num", "question", "answer", "notes"]], width="stretch", hide_index=True)
-            with st.expander("View Exact DuckDB SQL Queries"):
-                for _, row in bq_df.iterrows():
-                    st.markdown(f"**Q{int(row['question_num'])} — {row['question']}**")
-                    st.code(str(row["sql_query"]), language="sql")
+        render_business_questions_tab(load_report_csv)
 
 
 if __name__ == "__main__":
