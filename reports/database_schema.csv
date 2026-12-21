@@ -1,0 +1,286 @@
+object_name,object_type,column_name,duckdb_type,nullable
+cost_parameters,BASE TABLE,gross_margin_on_goods,DOUBLE,NO
+cost_parameters,BASE TABLE,packaging_cost_per_order,DOUBLE,NO
+cost_parameters,BASE TABLE,night_store_cost_per_store_per_night_inr,DOUBLE,NO
+cost_parameters,BASE TABLE,notes,VARCHAR,NO
+cost_rider_by_hour,BASE TABLE,source_row_num,BIGINT,YES
+cost_rider_by_hour,BASE TABLE,hour,BIGINT,YES
+cost_rider_by_hour,BASE TABLE,hour_band_ist,VARCHAR,YES
+cost_rider_by_hour,BASE TABLE,rider_cost_per_order,DOUBLE,YES
+customers,BASE TABLE,source_row_num,BIGINT,YES
+customers,BASE TABLE,customer_id,VARCHAR,YES
+customers,BASE TABLE,city,VARCHAR,YES
+customers,BASE TABLE,city_raw,VARCHAR,YES
+customers,BASE TABLE,signup_date,TIMESTAMP,YES
+experiment_assignment,BASE TABLE,source_row_num,BIGINT,YES
+experiment_assignment,BASE TABLE,customer_id,VARCHAR,YES
+experiment_assignment,BASE TABLE,experiment_group,VARCHAR,YES
+experiment_assignment,BASE TABLE,assigned_at,TIMESTAMP,YES
+orders,BASE TABLE,source_row_num,BIGINT,YES
+orders,BASE TABLE,order_id,VARCHAR,YES
+orders,BASE TABLE,customer_id,VARCHAR,YES
+orders,BASE TABLE,store_id,VARCHAR,YES
+orders,BASE TABLE,rider_id,VARCHAR,YES
+orders,BASE TABLE,city,VARCHAR,YES
+orders,BASE TABLE,city_raw,VARCHAR,YES
+orders,BASE TABLE,source_system,VARCHAR,YES
+orders,BASE TABLE,created_at_raw,VARCHAR,YES
+orders,BASE TABLE,created_at_utc,TIMESTAMPTZ_NS,YES
+orders,BASE TABLE,created_at_ist,TIMESTAMPTZ_NS,YES
+orders,BASE TABLE,order_date_ist,VARCHAR,YES
+orders,BASE TABLE,order_hour_ist,TINYINT,YES
+orders,BASE TABLE,hour_band_ist,VARCHAR,YES
+orders,BASE TABLE,is_night_order,BOOLEAN,YES
+orders,BASE TABLE,order_week_start_ist,VARCHAR,YES
+orders,BASE TABLE,order_iso_week,VARCHAR,YES
+orders,BASE TABLE,status,VARCHAR,YES
+orders,BASE TABLE,is_delivered,BOOLEAN,YES
+orders,BASE TABLE,is_refunded,BOOLEAN,YES
+orders,BASE TABLE,is_cancelled,BOOLEAN,YES
+orders,BASE TABLE,gmv,DOUBLE,YES
+orders,BASE TABLE,discount,DOUBLE,YES
+orders,BASE TABLE,delivery_fee,DOUBLE,YES
+orders,BASE TABLE,promo_code,VARCHAR,YES
+orders,BASE TABLE,promised_minutes,BIGINT,YES
+orders,BASE TABLE,delivered_minutes,DOUBLE,YES
+orders,BASE TABLE,is_test,BOOLEAN,YES
+riders,BASE TABLE,source_row_num,BIGINT,YES
+riders,BASE TABLE,rider_id,VARCHAR,YES
+riders,BASE TABLE,city,VARCHAR,YES
+riders,BASE TABLE,city_raw,VARCHAR,YES
+stores,BASE TABLE,source_row_num,BIGINT,YES
+stores,BASE TABLE,store_id,VARCHAR,YES
+stores,BASE TABLE,city,VARCHAR,YES
+stores,BASE TABLE,city_raw,VARCHAR,YES
+stores,BASE TABLE,night_enabled,BOOLEAN,YES
+v_cancelled_orders,VIEW,source_row_num,BIGINT,YES
+v_cancelled_orders,VIEW,order_id,VARCHAR,YES
+v_cancelled_orders,VIEW,customer_id,VARCHAR,YES
+v_cancelled_orders,VIEW,store_id,VARCHAR,YES
+v_cancelled_orders,VIEW,rider_id,VARCHAR,YES
+v_cancelled_orders,VIEW,city,VARCHAR,YES
+v_cancelled_orders,VIEW,city_raw,VARCHAR,YES
+v_cancelled_orders,VIEW,source_system,VARCHAR,YES
+v_cancelled_orders,VIEW,created_at_raw,VARCHAR,YES
+v_cancelled_orders,VIEW,created_at_utc,TIMESTAMPTZ_NS,YES
+v_cancelled_orders,VIEW,created_at_ist,TIMESTAMPTZ_NS,YES
+v_cancelled_orders,VIEW,order_date_ist,VARCHAR,YES
+v_cancelled_orders,VIEW,order_hour_ist,TINYINT,YES
+v_cancelled_orders,VIEW,hour_band_ist,VARCHAR,YES
+v_cancelled_orders,VIEW,is_night_order,BOOLEAN,YES
+v_cancelled_orders,VIEW,order_week_start_ist,VARCHAR,YES
+v_cancelled_orders,VIEW,order_iso_week,VARCHAR,YES
+v_cancelled_orders,VIEW,status,VARCHAR,YES
+v_cancelled_orders,VIEW,is_delivered,BOOLEAN,YES
+v_cancelled_orders,VIEW,is_refunded,BOOLEAN,YES
+v_cancelled_orders,VIEW,is_cancelled,BOOLEAN,YES
+v_cancelled_orders,VIEW,gmv,DOUBLE,YES
+v_cancelled_orders,VIEW,discount,DOUBLE,YES
+v_cancelled_orders,VIEW,delivery_fee,DOUBLE,YES
+v_cancelled_orders,VIEW,promo_code,VARCHAR,YES
+v_cancelled_orders,VIEW,promised_minutes,BIGINT,YES
+v_cancelled_orders,VIEW,delivered_minutes,DOUBLE,YES
+v_cancelled_orders,VIEW,is_test,BOOLEAN,YES
+v_cancelled_orders,VIEW,customer_city,VARCHAR,YES
+v_cancelled_orders,VIEW,customer_signup_date,TIMESTAMP,YES
+v_cancelled_orders,VIEW,store_city,VARCHAR,YES
+v_cancelled_orders,VIEW,store_night_enabled,BOOLEAN,YES
+v_cancelled_orders,VIEW,rider_city,VARCHAR,YES
+v_cancelled_orders,VIEW,experiment_group,VARCHAR,YES
+v_cancelled_orders,VIEW,experiment_assigned_at,TIMESTAMP,YES
+v_cancelled_orders,VIEW,rider_cost_per_order,DOUBLE,YES
+v_day_orders,VIEW,source_row_num,BIGINT,YES
+v_day_orders,VIEW,order_id,VARCHAR,YES
+v_day_orders,VIEW,customer_id,VARCHAR,YES
+v_day_orders,VIEW,store_id,VARCHAR,YES
+v_day_orders,VIEW,rider_id,VARCHAR,YES
+v_day_orders,VIEW,city,VARCHAR,YES
+v_day_orders,VIEW,city_raw,VARCHAR,YES
+v_day_orders,VIEW,source_system,VARCHAR,YES
+v_day_orders,VIEW,created_at_raw,VARCHAR,YES
+v_day_orders,VIEW,created_at_utc,TIMESTAMPTZ_NS,YES
+v_day_orders,VIEW,created_at_ist,TIMESTAMPTZ_NS,YES
+v_day_orders,VIEW,order_date_ist,VARCHAR,YES
+v_day_orders,VIEW,order_hour_ist,TINYINT,YES
+v_day_orders,VIEW,hour_band_ist,VARCHAR,YES
+v_day_orders,VIEW,is_night_order,BOOLEAN,YES
+v_day_orders,VIEW,order_week_start_ist,VARCHAR,YES
+v_day_orders,VIEW,order_iso_week,VARCHAR,YES
+v_day_orders,VIEW,status,VARCHAR,YES
+v_day_orders,VIEW,is_delivered,BOOLEAN,YES
+v_day_orders,VIEW,is_refunded,BOOLEAN,YES
+v_day_orders,VIEW,is_cancelled,BOOLEAN,YES
+v_day_orders,VIEW,gmv,DOUBLE,YES
+v_day_orders,VIEW,discount,DOUBLE,YES
+v_day_orders,VIEW,delivery_fee,DOUBLE,YES
+v_day_orders,VIEW,promo_code,VARCHAR,YES
+v_day_orders,VIEW,promised_minutes,BIGINT,YES
+v_day_orders,VIEW,delivered_minutes,DOUBLE,YES
+v_day_orders,VIEW,is_test,BOOLEAN,YES
+v_day_orders,VIEW,customer_city,VARCHAR,YES
+v_day_orders,VIEW,customer_signup_date,TIMESTAMP,YES
+v_day_orders,VIEW,store_city,VARCHAR,YES
+v_day_orders,VIEW,store_night_enabled,BOOLEAN,YES
+v_day_orders,VIEW,rider_city,VARCHAR,YES
+v_day_orders,VIEW,experiment_group,VARCHAR,YES
+v_day_orders,VIEW,experiment_assigned_at,TIMESTAMP,YES
+v_day_orders,VIEW,rider_cost_per_order,DOUBLE,YES
+v_delivered_orders,VIEW,source_row_num,BIGINT,YES
+v_delivered_orders,VIEW,order_id,VARCHAR,YES
+v_delivered_orders,VIEW,customer_id,VARCHAR,YES
+v_delivered_orders,VIEW,store_id,VARCHAR,YES
+v_delivered_orders,VIEW,rider_id,VARCHAR,YES
+v_delivered_orders,VIEW,city,VARCHAR,YES
+v_delivered_orders,VIEW,city_raw,VARCHAR,YES
+v_delivered_orders,VIEW,source_system,VARCHAR,YES
+v_delivered_orders,VIEW,created_at_raw,VARCHAR,YES
+v_delivered_orders,VIEW,created_at_utc,TIMESTAMPTZ_NS,YES
+v_delivered_orders,VIEW,created_at_ist,TIMESTAMPTZ_NS,YES
+v_delivered_orders,VIEW,order_date_ist,VARCHAR,YES
+v_delivered_orders,VIEW,order_hour_ist,TINYINT,YES
+v_delivered_orders,VIEW,hour_band_ist,VARCHAR,YES
+v_delivered_orders,VIEW,is_night_order,BOOLEAN,YES
+v_delivered_orders,VIEW,order_week_start_ist,VARCHAR,YES
+v_delivered_orders,VIEW,order_iso_week,VARCHAR,YES
+v_delivered_orders,VIEW,status,VARCHAR,YES
+v_delivered_orders,VIEW,is_delivered,BOOLEAN,YES
+v_delivered_orders,VIEW,is_refunded,BOOLEAN,YES
+v_delivered_orders,VIEW,is_cancelled,BOOLEAN,YES
+v_delivered_orders,VIEW,gmv,DOUBLE,YES
+v_delivered_orders,VIEW,discount,DOUBLE,YES
+v_delivered_orders,VIEW,delivery_fee,DOUBLE,YES
+v_delivered_orders,VIEW,promo_code,VARCHAR,YES
+v_delivered_orders,VIEW,promised_minutes,BIGINT,YES
+v_delivered_orders,VIEW,delivered_minutes,DOUBLE,YES
+v_delivered_orders,VIEW,is_test,BOOLEAN,YES
+v_delivered_orders,VIEW,customer_city,VARCHAR,YES
+v_delivered_orders,VIEW,customer_signup_date,TIMESTAMP,YES
+v_delivered_orders,VIEW,store_city,VARCHAR,YES
+v_delivered_orders,VIEW,store_night_enabled,BOOLEAN,YES
+v_delivered_orders,VIEW,rider_city,VARCHAR,YES
+v_delivered_orders,VIEW,experiment_group,VARCHAR,YES
+v_delivered_orders,VIEW,experiment_assigned_at,TIMESTAMP,YES
+v_delivered_orders,VIEW,rider_cost_per_order,DOUBLE,YES
+v_experiment_customers,VIEW,customer_id,VARCHAR,YES
+v_experiment_customers,VIEW,experiment_group,VARCHAR,YES
+v_experiment_customers,VIEW,assigned_at,TIMESTAMP,YES
+v_experiment_customers,VIEW,city,VARCHAR,YES
+v_experiment_customers,VIEW,signup_date,TIMESTAMP,YES
+v_experiment_customers,VIEW,total_orders,BIGINT,YES
+v_experiment_customers,VIEW,delivered_orders,HUGEINT,YES
+v_experiment_customers,VIEW,refund_orders,HUGEINT,YES
+v_experiment_customers,VIEW,cancelled_orders,HUGEINT,YES
+v_experiment_customers,VIEW,night_orders,HUGEINT,YES
+v_experiment_customers,VIEW,orders_on_or_after_assign,HUGEINT,YES
+v_experiment_customers,VIEW,orders_before_assign,HUGEINT,YES
+v_experiment_customers,VIEW,has_any_order,BOOLEAN,YES
+v_experiment_customers,VIEW,first_order_at_ist,TIMESTAMPTZ_NS,YES
+v_experiment_customers,VIEW,last_order_at_ist,TIMESTAMPTZ_NS,YES
+v_night_orders,VIEW,source_row_num,BIGINT,YES
+v_night_orders,VIEW,order_id,VARCHAR,YES
+v_night_orders,VIEW,customer_id,VARCHAR,YES
+v_night_orders,VIEW,store_id,VARCHAR,YES
+v_night_orders,VIEW,rider_id,VARCHAR,YES
+v_night_orders,VIEW,city,VARCHAR,YES
+v_night_orders,VIEW,city_raw,VARCHAR,YES
+v_night_orders,VIEW,source_system,VARCHAR,YES
+v_night_orders,VIEW,created_at_raw,VARCHAR,YES
+v_night_orders,VIEW,created_at_utc,TIMESTAMPTZ_NS,YES
+v_night_orders,VIEW,created_at_ist,TIMESTAMPTZ_NS,YES
+v_night_orders,VIEW,order_date_ist,VARCHAR,YES
+v_night_orders,VIEW,order_hour_ist,TINYINT,YES
+v_night_orders,VIEW,hour_band_ist,VARCHAR,YES
+v_night_orders,VIEW,is_night_order,BOOLEAN,YES
+v_night_orders,VIEW,order_week_start_ist,VARCHAR,YES
+v_night_orders,VIEW,order_iso_week,VARCHAR,YES
+v_night_orders,VIEW,status,VARCHAR,YES
+v_night_orders,VIEW,is_delivered,BOOLEAN,YES
+v_night_orders,VIEW,is_refunded,BOOLEAN,YES
+v_night_orders,VIEW,is_cancelled,BOOLEAN,YES
+v_night_orders,VIEW,gmv,DOUBLE,YES
+v_night_orders,VIEW,discount,DOUBLE,YES
+v_night_orders,VIEW,delivery_fee,DOUBLE,YES
+v_night_orders,VIEW,promo_code,VARCHAR,YES
+v_night_orders,VIEW,promised_minutes,BIGINT,YES
+v_night_orders,VIEW,delivered_minutes,DOUBLE,YES
+v_night_orders,VIEW,is_test,BOOLEAN,YES
+v_night_orders,VIEW,customer_city,VARCHAR,YES
+v_night_orders,VIEW,customer_signup_date,TIMESTAMP,YES
+v_night_orders,VIEW,store_city,VARCHAR,YES
+v_night_orders,VIEW,store_night_enabled,BOOLEAN,YES
+v_night_orders,VIEW,rider_city,VARCHAR,YES
+v_night_orders,VIEW,experiment_group,VARCHAR,YES
+v_night_orders,VIEW,experiment_assigned_at,TIMESTAMP,YES
+v_night_orders,VIEW,rider_cost_per_order,DOUBLE,YES
+v_orders_enriched,VIEW,source_row_num,BIGINT,YES
+v_orders_enriched,VIEW,order_id,VARCHAR,YES
+v_orders_enriched,VIEW,customer_id,VARCHAR,YES
+v_orders_enriched,VIEW,store_id,VARCHAR,YES
+v_orders_enriched,VIEW,rider_id,VARCHAR,YES
+v_orders_enriched,VIEW,city,VARCHAR,YES
+v_orders_enriched,VIEW,city_raw,VARCHAR,YES
+v_orders_enriched,VIEW,source_system,VARCHAR,YES
+v_orders_enriched,VIEW,created_at_raw,VARCHAR,YES
+v_orders_enriched,VIEW,created_at_utc,TIMESTAMPTZ_NS,YES
+v_orders_enriched,VIEW,created_at_ist,TIMESTAMPTZ_NS,YES
+v_orders_enriched,VIEW,order_date_ist,VARCHAR,YES
+v_orders_enriched,VIEW,order_hour_ist,TINYINT,YES
+v_orders_enriched,VIEW,hour_band_ist,VARCHAR,YES
+v_orders_enriched,VIEW,is_night_order,BOOLEAN,YES
+v_orders_enriched,VIEW,order_week_start_ist,VARCHAR,YES
+v_orders_enriched,VIEW,order_iso_week,VARCHAR,YES
+v_orders_enriched,VIEW,status,VARCHAR,YES
+v_orders_enriched,VIEW,is_delivered,BOOLEAN,YES
+v_orders_enriched,VIEW,is_refunded,BOOLEAN,YES
+v_orders_enriched,VIEW,is_cancelled,BOOLEAN,YES
+v_orders_enriched,VIEW,gmv,DOUBLE,YES
+v_orders_enriched,VIEW,discount,DOUBLE,YES
+v_orders_enriched,VIEW,delivery_fee,DOUBLE,YES
+v_orders_enriched,VIEW,promo_code,VARCHAR,YES
+v_orders_enriched,VIEW,promised_minutes,BIGINT,YES
+v_orders_enriched,VIEW,delivered_minutes,DOUBLE,YES
+v_orders_enriched,VIEW,is_test,BOOLEAN,YES
+v_orders_enriched,VIEW,customer_city,VARCHAR,YES
+v_orders_enriched,VIEW,customer_signup_date,TIMESTAMP,YES
+v_orders_enriched,VIEW,store_city,VARCHAR,YES
+v_orders_enriched,VIEW,store_night_enabled,BOOLEAN,YES
+v_orders_enriched,VIEW,rider_city,VARCHAR,YES
+v_orders_enriched,VIEW,experiment_group,VARCHAR,YES
+v_orders_enriched,VIEW,experiment_assigned_at,TIMESTAMP,YES
+v_orders_enriched,VIEW,rider_cost_per_order,DOUBLE,YES
+v_refund_transactions,VIEW,source_row_num,BIGINT,YES
+v_refund_transactions,VIEW,order_id,VARCHAR,YES
+v_refund_transactions,VIEW,customer_id,VARCHAR,YES
+v_refund_transactions,VIEW,store_id,VARCHAR,YES
+v_refund_transactions,VIEW,rider_id,VARCHAR,YES
+v_refund_transactions,VIEW,city,VARCHAR,YES
+v_refund_transactions,VIEW,city_raw,VARCHAR,YES
+v_refund_transactions,VIEW,source_system,VARCHAR,YES
+v_refund_transactions,VIEW,created_at_raw,VARCHAR,YES
+v_refund_transactions,VIEW,created_at_utc,TIMESTAMPTZ_NS,YES
+v_refund_transactions,VIEW,created_at_ist,TIMESTAMPTZ_NS,YES
+v_refund_transactions,VIEW,order_date_ist,VARCHAR,YES
+v_refund_transactions,VIEW,order_hour_ist,TINYINT,YES
+v_refund_transactions,VIEW,hour_band_ist,VARCHAR,YES
+v_refund_transactions,VIEW,is_night_order,BOOLEAN,YES
+v_refund_transactions,VIEW,order_week_start_ist,VARCHAR,YES
+v_refund_transactions,VIEW,order_iso_week,VARCHAR,YES
+v_refund_transactions,VIEW,status,VARCHAR,YES
+v_refund_transactions,VIEW,is_delivered,BOOLEAN,YES
+v_refund_transactions,VIEW,is_refunded,BOOLEAN,YES
+v_refund_transactions,VIEW,is_cancelled,BOOLEAN,YES
+v_refund_transactions,VIEW,gmv,DOUBLE,YES
+v_refund_transactions,VIEW,discount,DOUBLE,YES
+v_refund_transactions,VIEW,delivery_fee,DOUBLE,YES
+v_refund_transactions,VIEW,promo_code,VARCHAR,YES
+v_refund_transactions,VIEW,promised_minutes,BIGINT,YES
+v_refund_transactions,VIEW,delivered_minutes,DOUBLE,YES
+v_refund_transactions,VIEW,is_test,BOOLEAN,YES
+v_refund_transactions,VIEW,customer_city,VARCHAR,YES
+v_refund_transactions,VIEW,customer_signup_date,TIMESTAMP,YES
+v_refund_transactions,VIEW,store_city,VARCHAR,YES
+v_refund_transactions,VIEW,store_night_enabled,BOOLEAN,YES
+v_refund_transactions,VIEW,rider_city,VARCHAR,YES
+v_refund_transactions,VIEW,experiment_group,VARCHAR,YES
+v_refund_transactions,VIEW,experiment_assigned_at,TIMESTAMP,YES
+v_refund_transactions,VIEW,rider_cost_per_order,DOUBLE,YES

@@ -53,3 +53,24 @@ Tracks actual AI assistance, human verification, decisions, and errors across th
 ### Errors and limitations
 - No execution errors in `02_data_cleaning.ipynb` or `pytest`.
 - Problem statement and 12 business questions are still missing from `zippto_night_owl_v1.zip`.
+
+## Day 1 — Session 4: DuckDB Analytical Database & Final Verification
+
+### AI assistance
+- Created `src/nightiq/database.py` to reproducibly build `data/processed/nightiq.duckdb` from cleaned Parquet tables and `cost_sheet.json` with ICU timezone set to `Asia/Kolkata`.
+- Built 7 base tables (`orders`, `customers`, `experiment_assignment`, `stores`, `riders`, `cost_rider_by_hour`, `cost_parameters`) and 7 analytical views (`v_orders_enriched`, `v_delivered_orders`, `v_refund_transactions`, `v_cancelled_orders`, `v_night_orders`, `v_day_orders`, `v_experiment_customers`) without embedding unresolved unit-economics assumptions.
+- Created `tests/test_database.py` and generated `reports/database_validation.csv`, `reports/database_schema.csv`, `reports/database_schema.md`, `reports/night_launch_daily_series.csv`, and `reports/boundary_and_anomaly_investigation.md`.
+- Completed `docs/data_dictionary.md` and updated `README.md` with reproducible build commands and a privacy-safe Streamlit deployment strategy.
+
+### Human verification
+- Executed `python -m nightiq.database`: **22/22 validation checks passed** (exact row counts, key uniqueness, 1:1 enriched grain, join completeness, DuckDB `Asia/Kolkata` timezone parity, financial totals & status counts matching Parquet exactly).
+- Executed `pytest -v`: **16/16 tests passed**.
+- Verified key forensic finding: **100%** of pre-`2026-09-28` night orders (1,461/1,461), night orders at `night_enabled=FALSE` stores (1,251/1,251), `early_04_05` zero-fee orders (899/899), and `2026-11-23` orders (36/36) are `REFUNDED` transactions. All 29,343 `DELIVERED` and 1,253 `CANCELLED` night orders fall strictly within `2026-09-28` to `2026-11-22` (56 nights × 16 night-enabled stores = 896 exact delivered store-nights).
+
+### Decisions
+- Preserved all anomalous/refund/boundary rows in DuckDB; deferred final P&L, refund/cancellation cost treatment, and night-store fixed-cost allocation until unresolved business definitions are confirmed.
+- Kept `data/raw/`, `data/processed/`, and `data/processed/nightiq.duckdb` excluded from Git.
+
+### Errors and limitations
+- Caught a timestamp display quirk in `boundary_days` where pandas `.df()` rendered DuckDB `TIMESTAMPTZ` values as naive UTC next to `*_ist` column names; fixed by formatting explicitly with `strftime(created_at_utc AT TIME ZONE 'Asia/Kolkata', '%Y-%m-%d %H:%M:%S+05:30')`.
+- Problem statement and official 12 business questions remain pending from the competition portal.

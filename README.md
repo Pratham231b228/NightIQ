@@ -7,7 +7,7 @@ India AI Open | 6-Day Roadmap (21–26 December) | Target: 130 points
 
 | Day | Focus | Associated Points |
 |-----|-------|-------------------|
-| Day 1 (Dec 21) | Data cleaning & audit | 12 |
+| Day 1 (Dec 21) | Data cleaning, audit & DuckDB database | 12 |
 | Day 2 (Dec 22) | Unit economics & 12 business questions | 38 |
 | Day 3 (Dec 23) | Experiment & customer intelligence | 20 |
 | Day 4 (Dec 24) | Dashboard & decision simulator | 12 |
@@ -20,26 +20,46 @@ India AI Open | 6-Day Roadmap (21–26 December) | Target: 130 points
 NightIQ/
 ├── app/                # Streamlit dashboard & decision simulator
 ├── data/
-│   ├── raw/            # Original dataset files (gitignored)
-│   └── processed/      # Cleaned tables & DuckDB outputs (gitignored)
-├── docs/               # Problem statement, cost sheet, 12 business questions
-├── notebooks/          # Exploration & audit notebooks
-├── reports/            # Figures, audit logs, final report
-├── src/nightiq/        # Reusable Python modules
-├── tests/              # pytest test suite
+│   ├── raw/            # Original dataset archive & CSVs (gitignored)
+│   └── processed/      # Cleaned Parquet tables & nightiq.duckdb (gitignored)
+├── docs/               # Cost sheet, data dictionary, AI judgment log
+├── notebooks/          # 01_data_exploration.ipynb, 02_data_cleaning.ipynb
+├── reports/            # Safe aggregate audit reports, schema & investigations
+├── src/nightiq/        # data_cleaning.py, data_validation.py, database.py
+├── tests/              # pytest suites (data quality + DuckDB verification)
 ├── .env.example        # Environment variable template
 ├── .gitignore
 ├── requirements.txt
 └── README.md
 ```
 
-## Setup
+## Reproducible Setup & Build
 
 ```powershell
+# 1. Environment
 python -m venv .venv
 .\.venv\Scripts\Activate.ps1
 pip install -r requirements.txt
+
+# 2. Place zippto_night_owl_v1.zip in data/raw/ and extract to data/raw/zippto_night_owl_v1/
+Expand-Archive -Path ".\data\raw\zippto_night_owl_v1.zip" -DestinationPath ".\data\raw\zippto_night_owl_v1"
+
+# 3. Run cleaning pipeline (exports cleaned Parquet files to data/processed/)
+$env:PYTHONPATH = "src"
+python -m nightiq.data_cleaning
+
+# 4. Build & validate DuckDB analytical database (data/processed/nightiq.duckdb)
+python -m nightiq.database
+
+# 5. Run full automated verification suite
+pytest -v
 ```
 
-Copy `.env.example` to `.env` and add your API key before running GenAI copilot features.
-Place the provided competition dataset in `data/raw/` and reference documents in `docs/`.
+Copy `.env.example` to `.env` and add `OPENAI_API_KEY` before running GenAI copilot features.
+
+## Future Streamlit Deployment Strategy (No Private Row-Level Data in Git)
+
+- **Do not commit** `data/raw/`, `data/processed/*.parquet`, or `data/processed/nightiq.duckdb`.
+- **Option A (Recommended for public demos):** Pre-compute **safe aggregate summary tables** (city/date/hour/store/experiment-arm KPIs with no customer-level IDs) into `reports/app_aggregates/` and load them in Streamlit.
+- **Option B (Authorized full-data runtime):** At startup or CI build, pull the authorized dataset from a private object store / GitHub Release URL via Streamlit Secrets (`st.secrets`), execute `nightiq.data_cleaning` + `nightiq.database` into ephemeral local storage, and cache the read-only DuckDB connection with `@st.cache_resource`.
+- Store API keys strictly in `.env` (local) or Streamlit Cloud Secrets (deployed).
