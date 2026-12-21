@@ -1,0 +1,52 @@
+# Environments & Secrets
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+.streamlit/secrets.toml
+secrets.json
+
+# Virtual Environments
+.venv/
+venv/
+env/
+ENV/
+
+# Raw & Unauthorized Data (exclude raw datasets unless redistribution is permitted)
+data/raw/*
+!data/raw/.gitkeep
+data/external/*
+!data/external/.gitkeep
+
+# Local Databases & Large Generated Artifacts
+*.duckdb
+*.duckdb.wal
+*.parquet
+*.db
+*.sqlite
+*.sqlite3
+data/processed/*
+!data/processed/.gitkeep
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+*.egg-info/
+dist/
+build/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# IDEs & OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
