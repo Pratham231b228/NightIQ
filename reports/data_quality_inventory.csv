@@ -1,0 +1,9 @@
+issue_id,data_quality_issue,affected_table,rows_affected,status,proposed_fix
+DQ01,Full-row duplicates,TBD (inspect actual tables),TBD,Pending dataset,Verify and deduplicate exact duplicate rows after profiling
+DQ02,Inconsistent city names,TBD (inspect actual tables),TBD,Pending dataset,Build verified city mapping cross-checked against store/customer tables
+DQ03,Mixed timestamp formats (UTC/IST),TBD (inspect actual tables),TBD,Pending dataset,Confirm timezone convention from docs/evidence and normalize to IST
+DQ04,Negative refunds / financial values,TBD (inspect actual tables),TBD,Pending dataset,Reconcile refund transactions against original orders without double-counting
+DQ05,Test orders / synthetic records,TBD (inspect actual tables),TBD,Pending dataset,Verify official metric definitions before excluding flagged records
+DQ06,Missing values & suspicious tokens,TBD (inspect actual tables),TBD,Pending dataset,Apply column-specific handling after checking meaning of tokens (e.g. unknown)
+DQ07,Invalid foreign keys (orphans),TBD (inspect actual tables),TBD,Pending dataset,Investigate orphan keys across child/parent relationships
+DQ08,Experiment assignment inconsistencies,TBD (inspect actual tables),TBD,Pending dataset,Validate duplicates cross-group assignments and missing assignments
