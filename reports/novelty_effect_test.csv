@@ -1,0 +1,7 @@
+metric,label,unit,early_w1_w2_itt,late_w7_w8_itt,did_late_minus_early,did_boot95_low,did_boot95_high,did_welch_p_value,linear_slope_per_week,linear_slope_se_cluster,linear_slope_p_value,omnibus_wald_chi2_7df,omnibus_wald_p_value,bootstrap_reps,evidence_summary
+night_orders,Night Orders / User,orders/user,0.025239,0.003044,-0.022195,-0.027858,-0.016466,0.0,-0.003375,0.000449,0.0,67.2623,0.0,2000,Significant time variation (both paired & slope)
+night_converted,Night Conversion Rate,share,0.016798,0.000893,-0.015905,-0.020107,-0.011579,0.0,-0.002419,0.000333,0.0,65.4144,0.0,2000,Significant time variation (both paired & slope)
+day_orders,Day Orders / User,orders/user,5.5e-05,0.007652,0.007598,-0.005067,0.020486,0.2332,0.000835,0.000983,0.3956,8.0771,0.3258,2000,No significant novelty / decay detected
+night_var_cm,Night Variable CM / User,INR/user,-0.972208,-2.000607,-1.028399,-1.424242,-0.617299,0.0,-0.153021,0.031739,0.0,30.0383,0.0001,2000,Significant time variation (both paired & slope)
+day_var_cm,Day Variable CM / User,INR/user,0.35512,0.671323,0.316203,-1.14004,1.766765,0.666,0.008571,0.112702,0.9394,5.7633,0.5676,2000,No significant novelty / decay detected
+combined_var_cm,Combined Variable CM / User,INR/user,-0.617088,-1.329284,-0.712196,-2.187036,0.678125,0.3489,-0.144449,0.117006,0.217,7.9826,0.3341,2000,No significant novelty / decay detected

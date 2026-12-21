@@ -1,0 +1,16 @@
+dimension,metric,dof,wald_chi2_hc3,p_value,analysis_status,q_value_bh,sig_bh_fdr_05
+city,night_orders,3,3.4983,0.32099,EXPLORATORY,0.370373,False
+city,night_var_cm,3,1.8497,0.60417,EXPLORATORY,0.60417,False
+city,combined_var_cm,3,7.4512,0.058827,EXPLORATORY,0.162178,False
+tenure_tertile,night_orders,2,4.9415,0.084521,EXPLORATORY,0.162178,False
+tenure_tertile,night_var_cm,2,6.1726,0.045672,EXPLORATORY,0.162178,False
+tenure_tertile,combined_var_cm,2,2.3515,0.30859,EXPLORATORY,0.370373,False
+pre_freq_segment,night_orders,3,6.8533,0.076723,EXPLORATORY,0.162178,False
+pre_freq_segment,night_var_cm,3,4.8992,0.17933,EXPLORATORY,0.244541,False
+pre_freq_segment,combined_var_cm,3,12.8283,0.0050229,EXPLORATORY,0.075344,False
+pre_activity_segment,night_orders,1,4.9052,0.026776,EXPLORATORY,0.162178,False
+pre_activity_segment,night_var_cm,1,4.2398,0.039487,EXPLORATORY,0.162178,False
+pre_activity_segment,combined_var_cm,1,0.4339,0.5101,EXPLORATORY,0.546536,False
+pre_cm_segment,night_orders,2,4.8953,0.086495,EXPLORATORY,0.162178,False
+pre_cm_segment,night_var_cm,2,4.2667,0.11844,EXPLORATORY,0.186675,False
+pre_cm_segment,combined_var_cm,2,4.1677,0.12445,EXPLORATORY,0.186675,False

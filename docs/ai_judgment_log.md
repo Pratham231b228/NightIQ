@@ -132,3 +132,17 @@ Tracks actual AI assistance, human verification, decisions, and errors across th
 
 ### Decisions
 - Preserved all prior Day 1–3 results and test outcomes without redundant reruns; documented exact checksum parity and wording nuance.
+
+## Day 3 — Session 2: Novelty Effect & Exploratory Customer Segmentation
+
+### AI assistance
+- Created `src/nightiq/novelty_analysis.py`, `src/nightiq/customer_segmentation.py`, `notebooks/05_novelty_and_segmentation.ipynb`, `tests/test_novelty.py`, and `reports/novelty_and_segmentation.md`.
+- Built complete balanced 42,000 × 8 weeks panel (336,000 rows, retaining zero-order weeks), tested novelty via paired W1–2 vs W7–8 DiD (2,000 reproducible customer-level bootstraps) and customer-clustered OLS linear/omnibus interactions, and ran exploratory pre-treatment HTE across 5 dimensions with HC3 Wald tests and BH-FDR correction.
+
+### Human verification
+- Fixed DuckDB `DATE + BIGINT` binder error by casting `((seq - 1) * 7)::INTEGER`.
+- Executed `05_novelty_and_segmentation.ipynb` cleanly and verified **34/34 pytest tests passed** (exact reconciliation of summed Weeks 1–8 to 8-week RCT totals, pre-treatment leakage check, reproducibility, and BH-FDR monotonicity).
+
+### Decisions
+- Formally established novelty decay on `night_orders`, `night_converted`, and `night_var_cm` (all `p <= 0.0001`), without relying on line charts alone.
+- Strictly labeled all segment targeting results as **EXPLORATORY**; noted no segment survives BH-FDR with positive night variable CM.
