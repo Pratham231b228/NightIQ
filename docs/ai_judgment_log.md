@@ -146,3 +146,18 @@ Tracks actual AI assistance, human verification, decisions, and errors across th
 ### Decisions
 - Formally established novelty decay on `night_orders`, `night_converted`, and `night_var_cm` (all `p <= 0.0001`), without relying on line charts alone.
 - Strictly labeled all segment targeting results as **EXPLORATORY**; noted no segment survives BH-FDR with positive night variable CM.
+
+## Day 4 — Session 1: Streamlit Executive Dashboard
+
+### AI assistance
+- Created `.streamlit/config.toml` (dark navy theme), `src/nightiq/dashboard_queries.py`, `app/components/{__init__,filters,metrics,charts}.py`, `app.py`, and `tests/test_dashboard_metrics.py`.
+- Recomputed all 6 mandatory KPIs directly from filtered DuckDB numerators/denominators, enforced caching (`@st.cache_resource` + `@st.cache_data`), handled empty filter states safely, and prevented arbitrary fixed night-store cost assignment to individual experiment arms.
+
+### Human verification
+- Passed `tests/test_dashboard_metrics.py` (**5/5** matching independent SQL across overall, city, week, single-arm, and empty filters).
+- Verified Streamlit execution via `AppTest.from_file('app.py')` (**0 exceptions**, 4 tabs, 7 dataframes, 6 sidebar filters).
+- Replaced deprecated `use_container_width=True` with `width="stretch"` and removed `enableCORS=false` after seeing Streamlit 1.68.0 warnings.
+
+### Decisions
+- Placed `app/` on `sys.path` inside `app.py` to avoid import shadowing between root `app.py` and the `app/` package directory.
+- Kept raw data, DuckDB file, and secrets excluded from Git.
