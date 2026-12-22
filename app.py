@@ -31,6 +31,7 @@ from components.tabs import (
     render_experiment_lab,
     render_profitability_tab,
 )
+from nightiq.bootstrap import ensure_database_ready
 from nightiq.dashboard_queries import (
     DashboardFilters,
     get_filter_options,
@@ -84,6 +85,7 @@ st.markdown(
 
 @st.cache_resource
 def get_db_connection():
+    ensure_database_ready(ROOT)
     return open_readonly_connection(ROOT)
 
 
@@ -172,12 +174,14 @@ def _build_dynamic_recommendation(kpis: dict, city_df: pd.DataFrame) -> str:
 
 
 def main() -> None:
-    if not (ROOT / "data" / "processed" / "nightiq.duckdb").is_file():
-        st.error(
-            "Canonical DuckDB database (`data/processed/nightiq.duckdb`) not found. "
-            "Run `python -m nightiq.data_cleaning && python -m nightiq.database && python -m nightiq.financials`."
-        )
-        st.stop()
+    db_file = ROOT / "data" / "processed" / "nightiq.duckdb"
+    if not db_file.is_file():
+        with st.spinner("Initializing verified Zippto Night Owl v1.1 dataset and DuckDB database (first boot only)..."):
+            try:
+                get_db_connection()
+            except Exception as exc:
+                st.error(f"Failed to initialize NightIQ database automatically: {exc}")
+                st.stop()
 
     options = load_options()
     filters, period_label = render_sidebar_filters(options)

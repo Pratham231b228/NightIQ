@@ -75,9 +75,13 @@ class PipelinePaths:
     @classmethod
     def from_root(cls, project_root: Path | None = None) -> "PipelinePaths":
         root = Path(project_root) if project_root is not None else Path(__file__).resolve().parents[2]
+        v11_dir = root / "data" / "raw" / "zippto_night_owl_v1.1"
+        v1_dir = root / "data" / "raw" / RAW_SUBDIR
+        # Prefer verified v1.1 directory if extracted, otherwise fall back to v1
+        raw_dir = v11_dir if (v11_dir / "orders.csv").is_file() else v1_dir
         return cls(
             project_root=root,
-            raw_dir=root / "data" / "raw" / RAW_SUBDIR,
+            raw_dir=raw_dir,
             processed_dir=root / "data" / "processed",
             reports_dir=root / "reports",
             docs_dir=root / "docs",
@@ -508,7 +512,7 @@ def clean_orders(raw_df: pd.DataFrame) -> tuple[pd.DataFrame, list[dict[str, Any
     df["is_night_order"] = ((df["order_hour_ist"] >= 0) & (df["order_hour_ist"] <= 3)).astype("bool")
     week_start = (
         df["created_at_ist"].dt.tz_convert(IST_TZ).dt.normalize()
-        - pd.to_timedelta(df["created_at_ist"].dt.dayofweek, unit="D")
+        - pd.to_timedelta(df["created_at_ist"].dt.day_of_week, unit="D")
     )
     df["order_week_start_ist"] = week_start.dt.date.astype("string")
     iso = df["created_at_ist"].dt.isocalendar()

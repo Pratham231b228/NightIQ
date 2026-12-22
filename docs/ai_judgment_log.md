@@ -182,3 +182,16 @@ Tracks actual AI assistance, human verification, decisions, and errors across th
 
 ### Decisions
 - Distinguished avoidable incremental night-store cost (`₹2,300/store/night`) from unmodeled daytime overhead and flagged intermediate fees/demand transfer as scenario assumptions rather than causal RCT estimates.
+
+## Day 4 — Session 4: Streamlit Community Cloud Deployment Prep
+
+### AI assistance
+- Audited `requirements.txt` and paths for Linux / Python 3.12 compatibility: found Windows-only `pywinpty==3.1.2` and dev/Jupyter bloat; moved full freeze to `requirements-dev.txt`, wrote lean Linux-safe runtime `requirements.txt`, and added `.python-version` (`3.12`).
+- Created `src/nightiq/bootstrap.py` for thread-safe, idempotent, SHA-256-verified cold-boot initialization from the official `v1.1` archive into `data/processed/nightiq.duckdb` using the existing cleaning, database, validation, and canonical financial view pipelines.
+- Wired `ensure_database_ready()` into `app.py` (`@st.cache_resource`) with no LLM API key required.
+- Added `tests/test_bootstrap.py` verifying archive SHA-256, corruption rejection, and fresh cold-boot metric parity (`316,981`, `29,343`, `₹475.08`, `−₹21.52`, `85.72%`).
+
+### Human verification
+- Passed **49/49 pytest tests** (no `OPENAI_API_KEY` set).
+- Fixed Pandas `dt.dayofweek` deprecation warning in `data_cleaning.py` (`dt.day_of_week`).
+- Confirmed zero hardcoded Windows paths and verified `data/` tracks only `.gitkeep` files.

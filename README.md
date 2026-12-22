@@ -71,9 +71,17 @@ streamlit run app.py
 
 Copy `.env.example` to `.env` and add `OPENAI_API_KEY` before running GenAI copilot features.
 
-## Future Streamlit Deployment Strategy (No Private Row-Level Data in Git)
+## Streamlit Community Cloud Deployment (No Private Row-Level Data in Git)
 
-- **Do not commit** `data/raw/`, `data/processed/*.parquet`, or `data/processed/nightiq.duckdb`.
-- **Option A (Recommended for public demos):** Pre-compute **safe aggregate summary tables** (city/date/hour/store/experiment-arm KPIs with no customer-level IDs) into `reports/app_aggregates/` and load them in Streamlit.
-- **Option B (Authorized full-data runtime):** At startup or CI build, pull the authorized dataset from a private object store / GitHub Release URL via Streamlit Secrets (`st.secrets`), execute `nightiq.data_cleaning` + `nightiq.database` into ephemeral local storage, and cache the read-only DuckDB connection with `@st.cache_resource`.
-- Store API keys strictly in `.env` (local) or Streamlit Cloud Secrets (deployed).
+- **Raw data, Parquet files, `nightiq.duckdb`, and secrets are strictly excluded from Git.**
+- On a fresh Linux / Python 3.12 container, `app.py` invokes `nightiq.bootstrap.ensure_database_ready()`, which:
+  1. Downloads the official `zippto_night_owl_v1.1.zip` release (override via `NIGHTIQ_DATASET_URL` env var if needed).
+  2. Verifies exact **SHA-256 checksums** for the archive and all 7 underlying data/cost files.
+  3. Runs the canonical cleaning pipeline (`data_cleaning.py`), DuckDB builder (`database.py`), validation (`22/22` checks), and financial SQL views (`financials.py`) inside a thread-safe cached initializer (`@st.cache_resource`).
+- **Deploy settings at https://share.streamlit.io/:**
+  - Repository: `Pratham231b228/NightIQ`
+  - Branch: `main`
+  - Main file path: `app.py`
+  - Python version: `3.12` (`.python-version`)
+  - No `OPENAI_API_KEY` or secrets required for the dashboard or CFO simulator.
+- Runtime dependencies are kept minimal and Linux-safe in `requirements.txt`; the full Windows development/notebook freeze is preserved in `requirements-dev.txt`.
