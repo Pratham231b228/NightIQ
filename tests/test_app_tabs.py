@@ -18,6 +18,7 @@ def test_all_six_tabs_render_without_exception() -> None:
     assert labels == [
         "Executive Overview",
         "Profitability Intelligence",
+        "CFO Simulator",
         "Experiment Lab",
         "Customer Intelligence",
         "Data Quality",
@@ -27,6 +28,9 @@ def test_all_six_tabs_render_without_exception() -> None:
     metric_map = {m.label: m.value for m in at.metric}
     assert metric_map.get("Assigned Users (SRM Check)") == "42,000"
     assert metric_map.get("Night Orders / User Lift (Q12)") == "+14.86%"
+    # CFO Simulator baseline matches canonical total CM & break-even
+    assert metric_map.get("Simulated Total CM") == "−₹6.32L"
+    assert metric_map.get("Break-Even Orders / SN") == "47.2"
 
 
 def test_sidebar_filter_preserves_experiment_denominator_and_handles_empty_state() -> None:

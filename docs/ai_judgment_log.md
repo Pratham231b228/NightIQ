@@ -172,3 +172,13 @@ Tracks actual AI assistance, human verification, decisions, and errors across th
 ### Human verification
 - Fixed two real issues caught by the combined pytest run: (1) added unique `key=` arguments to all Plotly charts in `tabs.py` to prevent `StreamlitDuplicateElementId` across tabs; (2) added `reinstall_views=False` option in `financials.py` / `test_financials.py` so DuckDB read-only connections in `AppTest` never collide with a read-write handle in the same pytest process.
 - Updated `README.md` with dashboard launch command and tab overview.
+
+## Day 4 — Session 3: Interactive CFO Decision Simulator
+
+### AI assistance
+- Added `app/components/simulator_tab.py` reusing `src/nightiq/simulator.py` directly (zero duplicated financial logic) and wired it as Tab 3 (**CFO Simulator**) inside `app.py`.
+- Implemented 5 one-click presets, market scope selector (`ALL` or per-city), sliders for active stores, demand transfer %, delivery fee, demand change %, variable CM delta, store-night cost, and horizon; live CM bridge waterfall, 2D store × fee break-even heatmap, canonical scenario matrix, and CSV scenario download.
+- Added `tests/test_cfo_simulator_tab.py` and extended `tests/test_app_tabs.py` for 7-tab verification and canonical baseline reconciliation (`−₹6.32L`, `47.2` BE).
+
+### Decisions
+- Distinguished avoidable incremental night-store cost (`₹2,300/store/night`) from unmodeled daytime overhead and flagged intermediate fees/demand transfer as scenario assumptions rather than causal RCT estimates.

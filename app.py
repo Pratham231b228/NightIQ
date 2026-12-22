@@ -22,6 +22,7 @@ for p in (str(SRC_DIR), str(APP_DIR)):
 
 from components.filters import render_sidebar_filters
 from components.metrics import fmt_inr, fmt_inr_compact
+from components.simulator_tab import render_cfo_simulator_tab
 from components.tabs import (
     render_business_questions_tab,
     render_customer_intelligence,
@@ -202,10 +203,11 @@ def main() -> None:
     store_df = load_stores(filters)
     be_df = load_breakeven(filters)
 
-    tab_exec, tab_prof, tab_exp, tab_cust, tab_dq, tab_bq = st.tabs(
+    tab_exec, tab_prof, tab_sim, tab_exp, tab_cust, tab_dq, tab_bq = st.tabs(
         [
             "Executive Overview",
             "Profitability Intelligence",
+            "CFO Simulator",
             "Experiment Lab",
             "Customer Intelligence",
             "Data Quality",
@@ -220,6 +222,9 @@ def main() -> None:
 
     with tab_prof:
         render_profitability_tab(kpis, city_df, heat_df, bridge_df, store_df, be_df, load_report_csv)
+
+    with tab_sim:
+        render_cfo_simulator_tab(load_report_csv)
 
     with tab_exp:
         render_experiment_lab(load_report_csv)
