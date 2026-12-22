@@ -283,3 +283,15 @@ Tracks actual AI assistance, human verification, decisions, and errors across th
   1. Full 1-page CFO Memo was standalone (`CFO_Memo.pdf`) but not yet embedded inside `NightIQ_Final_Report.pdf` → embedded verbatim as Page 2 (`14` pages total) and visually confirmed (`final_report_p02.png`, `final_report_p03.png`).
   2. `reports/raw_data_profile.csv` contained synthetic sample IDs (`C000000`, `O0070731`, etc.) in `sample_values` → redacted to `[REDACTED_SAMPLE_IDS]`.
 - Re-ran audit: **25/25 `PASS`** (max financial discrepancy `₹0.0043` rounding, SQL verbatim `12/12`, store-night cost `₹0.00`, RCT `diff=+0.0000`, secrets/PII `0 issues`) + **1 honest `NOT_TESTED`** (`Live OpenAI API`).
+
+## Day 6 — Session 3: Official Bonus Classification Correction & Final Checklist
+
+### AI assistance
+- Corrected official bonus classification across `src/nightiq/final_report.py`, `src/nightiq/final_audit.py`, `reports/NightIQ_Final_Report.pdf` / `.md`, `reports/final_independent_audit.csv` / `.md`, and created `reports/SUBMISSION_CHECKLIST.md`:
+  - **Bonus 1:** Customer Habits & Daytime Spillover
+  - **Bonus 2:** Four-Week Night Demand Forecast
+  - **Bonus 3:** Ask-the-Data Chatbot (`Offline Verified SQL` tested; `B02`/`B03` misses honestly reported; **Live OpenAI `NOT_TESTED`**)
+  - **M4 Mandatory (not bonus):** Novelty Decay & Pre-Treatment HTE
+  - **Additional Innovation (not bonus):** CFO Decision Simulator
+- Audited full Git history (`20` real commits, `2026-12-21` to `2026-12-22`): `0` OpenAI keys, `0` forbidden data/DB/parquet/`.env` files ever committed. Noted honestly that synthetic sample `C000000` existed in historical commit `3e9d7f5` (`raw_data_profile.csv`) and was redacted in `1bbd365`.
+- Prepared exact public links, checklist, and a verified `<600`-character 3-line submission description without auto-submitting or fabricating commit history.

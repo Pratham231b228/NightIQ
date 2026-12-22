@@ -914,7 +914,7 @@ def _build_full_report_html(d: dict[str, Any]) -> str:
       </div>
     </div>
     <div style="margin-top:10px; font-size:7.6pt; color:{MUTED};">
-      <strong>Contents:</strong> Executive Summary &amp; Coverage Map (M1–M7 + 3 Bonuses) · §1 Data Quality &amp; v1.1 Audit (M1) · §2 Official 12 Business Questions (M2) · §3 Unit Economics &amp; Store-Night Ledger (M3) · §4 Causal A/B Experiment, Novelty &amp; HTE (M4) · §5 Bonus 1: Customer Habit &amp; Spillover · §6 Bonus 2 &amp; Dashboard: CFO Simulator (M5) · §7 4-Week Demand Forecast &amp; Profitability Scenarios (M6) · §8 AI Analyst, Reliability Benchmark &amp; Judgment Log (M7) · Appendix A: Complete 12-Question Reproducible SQL
+      <strong>Contents:</strong> Embedded 1-Page CFO Memo · Executive Summary (M1–M7 + 3 Official Bonuses + Innovation) · §1 Data Quality (M1) · §2 Official 12 Business Questions (M2) · §3 Unit Economics &amp; Store-Night Ledger (M3) · §4 Causal A/B RCT, Novelty &amp; HTE (M4 mandatory) · §5 Bonus 1: Customer Habits &amp; Daytime Spillover · §6 Additional Innovation: CFO Simulator (M5) · §7 Bonus 2: 4-Week Night Demand Forecast (M6) · §8 Bonus 3: Ask-the-Data Chatbot &amp; Judgment Log (M7) · Appendix A: Complete 12-Question SQL
     </div>
   </div>
 </div>
@@ -925,7 +925,7 @@ def _build_full_report_html(d: dict[str, Any]) -> str:
 
 <!-- EXECUTIVE SUMMARY & RUBRIC COVERAGE -->
 <div class="pb"></div>
-<h1>Executive Summary &amp; Deliverable Coverage (M1–M7 + 3 Bonuses)</h1>
+<h1>Executive Summary &amp; Deliverable Coverage (M1–M7 + 3 Official Bonuses)</h1>
 <div class="callout red">
   <strong>Core Recommendation:</strong> End blanket free night delivery (restore ₹25 delivery fee) and consolidate low-density night-enabled stores in Hyderabad and Gurugram (4→2 pilot/sunset). Retain Bengaluru and Mumbai under ₹25 pricing. Blanket free delivery lifted 8-week night orders +14.86% on average, but the lift decayed to <strong>−0.03% in Week 8 (p=0.994)</strong> while destroying <strong>−₹7.47/user</strong> in combined day+night variable contribution (p=0.0204).
 </div>
@@ -935,13 +935,14 @@ def _build_full_report_html(d: dict[str, Any]) -> str:
     <tr><td><strong>M1</strong></td><td>Data Quality &amp; Audit</td><td>340,249 raw → 335,647 clean; 3,702 dups; 900 QA test; 102,224 UTC→IST; 22/22 DB checks; <code>v1==v1.1</code> SHA-256 parity.</td><td><span class="badge green">Verified</span></td></tr>
     <tr><td><strong>M2</strong></td><td>12 Business Questions</td><td>Exact official <code>v1.1</code> answers + reproducible DuckDB SQL in §2 and Appendix A.</td><td><span class="badge green">Verified</span></td></tr>
     <tr><td><strong>M3</strong></td><td>Unit Economics &amp; Ledger</td><td>896 store-nights (0 zero-order); ₹20,60,800 fixed cost; Night −₹21.52 vs Day +₹97.17; HYD+GUR = 83.81% of loss.</td><td><span class="badge green">Verified</span></td></tr>
-    <tr><td><strong>M4</strong></td><td>A/B RCT &amp; Novelty</td><td>42,000 users; SRM p=0.3389; Primary CM −₹7.47/user (p=0.0204); W1→W8 decay; 0/15 HTE survive BH-FDR.</td><td><span class="badge green">Verified</span></td></tr>
+    <tr><td><strong>M4</strong></td><td>A/B RCT &amp; Novelty (Mandatory)</td><td>42,000 users; SRM p=0.3389; Primary CM −₹7.47/user (p=0.0204); W1→W8 novelty decay (336k-row panel); 0/15 HTE survive BH-FDR.</td><td><span class="badge green">Verified</span></td></tr>
     <tr><td><strong>M5</strong></td><td>9-Tab Streamlit App</td><td>Dark-navy live BI dashboard (<a href="{STREAMLIT_URL}">nightiq-analytics.streamlit.app</a>); SHA-256 cold-boot; 0 secrets required.</td><td><span class="badge green">Code Verified*</span></td></tr>
-    <tr><td><strong>M6</strong></td><td>4-Week Night Forecast</td><td><code>ridge_weekday_lag</code>; 14,386.48 orders (2026-11-23..12-20); 7d WAPE 3.48%; 5 non-guaranteed profit scenarios.</td><td><span class="badge green">Verified</span></td></tr>
-    <tr><td><strong>M7</strong></td><td>GenAI Analyst &amp; Judgment</td><td>AST allowlist + locked DuckDB sandbox; 40-Q benchmark (92.9% num, 20/20 security); 4 real bugs fixed.</td><td><span class="badge amber">Live API Untested</span></td></tr>
-    <tr><td><strong>Bonus 1</strong></td><td>Customer Habit &amp; Spillover</td><td>All 42k ITT daytime spillover (p=0.2752; <em>not proof of zero effect</em>) + W1–2 observational landmark cohort (n=5,233).</td><td><span class="badge green">Verified</span></td></tr>
-    <tr><td><strong>Bonus 2</strong></td><td>CFO Decision Simulator</td><td>Interactive avoidable vs allocated cost simulator, 2D break-even heatmap, 5 presets, CSV export.</td><td><span class="badge green">Verified</span></td></tr>
-    <tr><td><strong>Bonus 3</strong></td><td>Novelty &amp; Pre-Treat HTE</td><td>Balanced 42,000×8wk panel (336,000 rows), paired DiD &amp; Wald tests, BH-FDR correction (all exploratory).</td><td><span class="badge green">Verified</span></td></tr>
+    <tr><td><strong>M6</strong></td><td>Forecasting (incl. Bonus 2)</td><td>See Official Bonus 2 below (<code>ridge_weekday_lag</code>, 14,386.48 orders, 5 non-guaranteed profit scenarios).</td><td><span class="badge green">Verified</span></td></tr>
+    <tr><td><strong>M7</strong></td><td>AI Judgment &amp; Chatbot</td><td>See Official Bonus 3 below (4 real bugs caught/fixed; <code>docs/ai_judgment_log.md</code>; <code>B02/B03</code> disclosed).</td><td><span class="badge amber">Live API Untested</span></td></tr>
+    <tr><td><strong>Bonus 1</strong></td><td>Customer Habits &amp; Spillover</td><td>All 42k ITT daytime spillover (p=0.2752; <em>not proof of zero effect</em>) + W1–2 observational landmark cohort (n=5,233).</td><td><span class="badge green">Verified</span></td></tr>
+    <tr><td><strong>Bonus 2</strong></td><td>4-Week Night Demand Forecast</td><td>28d forecast (2026-11-23..12-20); 7d WAPE 3.48%, 14d 3.07%, 28d 4.16% (1 fold); coverage 79.6%/90.8%.</td><td><span class="badge green">Verified</span></td></tr>
+    <tr><td><strong>Bonus 3</strong></td><td>Ask-the-Data Chatbot</td><td>Offline Verified SQL (92.9% num, <code>B02/B03</code> misses honest, 20/20 security); <strong>Live OpenAI NOT_TESTED</strong>.</td><td><span class="badge amber">Live API Untested</span></td></tr>
+    <tr><td><strong>Innovation</strong></td><td>CFO Decision Simulator</td><td><em>Additional innovation (not an official bonus):</em> avoidable vs allocated cost simulator, 2D heatmap, 5 presets, CSV export.</td><td><span class="badge green">Verified</span></td></tr>
   </tbody>
 </table>
 <p class="small">*Automated browser inspection (<code>chrome_devtools</code> MCP) is unavailable in this environment; all 9 tabs pass <code>AppTest</code> locally and Streamlit Cloud serves <code>Pratham231b228/NightIQ</code> branch <code>main</code>.</p>
@@ -1021,7 +1022,7 @@ def _build_full_report_html(d: dict[str, Any]) -> str:
 
 <!-- SECTION 4: M4 RCT, NOVELTY & HTE -->
 <div class="pb"></div>
-<h1>4. Causal A/B Experiment, Novelty Decay &amp; Exploratory HTE (M4 + Bonus 3)</h1>
+<h1>4. Causal A/B Experiment, Novelty Decay &amp; Exploratory HTE (M4 Mandatory)</h1>
 <p style="font-size:8.2pt; margin:3px 0 4px 0;">All <strong>42,000 randomized customers</strong> (<code>free_delivery = 21,098</code>, <code>control = 20,902</code>) are retained via <code>LEFT JOIN</code> from <code>experiment_assignment</code>, preserving zero-order users. Randomization checks pass: SRM χ²=0.9147 (<strong>p=0.3389</strong>), city independence (p=0.4925), delivery-fee compliance (<strong>0/29,343</strong> delivered violations; 0/1,253 cancelled violations), and all 10 baseline covariates pass practical balance (<strong>|SMD| &lt; 0.05</strong>; noting <code>pre_converted</code> p=0.0017 / SMD=+0.0306 and <code>tenure_days</code> p=0.0088 / SMD=−0.0255 are statistically detectable only due to N=42,000).</p>
 
 <h2 style="margin:6px 0 3px 0;">8-Week Intent-to-Treat Effects (5,000 Multinomial Cluster Bootstrap Reps, seed=42)</h2>
@@ -1069,8 +1070,8 @@ def _build_full_report_html(d: dict[str, Any]) -> str:
 </table>
 <p class="small">Official Q8 night repeat rate = <strong>{d['q8_pct']:.2f}% ({d['q8_repeat']:,} / {d['q8_buyers']:,})</strong>. Average daytime orders remain flat at 3.43–3.45 across tiers. In the observational W1–2 fixed-landmark cohort (<code>n=5,233</code>: 2,872 treatment / 2,361 control; baseline |SMD|&lt;0.05), W8 night retention is 31.20% (treatment) vs 33.29% (control) — showing no lasting habit premium from free delivery.</p>
 
-<!-- SECTION 6: M5 DASHBOARD & BONUS 2 CFO SIMULATOR -->
-<h1>6. Interactive 9-Tab Dashboard &amp; CFO Decision Simulator (M5 + Bonus 2)</h1>
+<!-- SECTION 6: M5 DASHBOARD & ADDITIONAL INNOVATION CFO SIMULATOR -->
+<h1>6. 9-Tab Dashboard &amp; CFO Simulator (M5 + Additional Innovation)</h1>
 <p style="font-size:8.2pt; margin:3px 0 4px 0;">NightIQ deploys as a single, zero-secret, dark-navy Streamlit application (<a href="{STREAMLIT_URL}">{STREAMLIT_URL}</a>) backed by SHA-256-verified cold-boot initialization (<code>src/nightiq/bootstrap.py</code>), Python 3.12 (<code>.python-version</code>), and lean Linux runtime dependencies. The 9 tabs cover: <em>Executive Overview</em>, <em>Profitability Intelligence</em>, <em>CFO Simulator</em>, <em>Experiment Lab</em>, <em>Customer Intelligence</em>, <em>Demand Forecast</em>, <em>AI Analyst</em>, <em>Data Quality</em>, and <em>12 Business Questions</em>.</p>
 
 <h2 style="margin:6px 0 3px 0;">Canonical CFO Simulator Scenarios (56 Launch Nights · Avoidable vs Allocated Cost)</h2>
@@ -1080,9 +1081,9 @@ def _build_full_report_html(d: dict[str, Any]) -> str:
 </table>
 <p class="small" style="font-size:7.1pt; margin:2px 0;"><em>Assumption note:</em> Avoidable cost savings equal closed stores × 56 nights × ₹2,300 (excluding any unmodeled daytime overhead). Intermediate delivery fees and store-consolidation demand-transfer rates are scenario parameters, not causal RCT estimates.</p>
 
-<!-- SECTION 7: M6 FORECASTING & PROFITABILITY SCENARIOS -->
+<!-- SECTION 7: M6 / BONUS 2 FORECASTING & PROFITABILITY SCENARIOS -->
 <div class="pb"></div>
-<h1>7. 4-Week Night Demand Forecast &amp; Profitability Scenarios (M6)</h1>
+<h1>7. Bonus 2: 4-Week Night Demand Forecast &amp; Scenarios (M6)</h1>
 <p>Trained strictly on the <strong>56 complete post-launch days</strong> (<code>2026-09-28..2026-11-22</code>; <strong>29,343 <code>DELIVERED</code> night orders</strong>; all refund postings excluded). Features use strictly past lags/rolling means with zero leakage. Selected model: <strong><code>ridge_weekday_lag</code></strong> (bottom-up reconciled so <code>ALL = exact sum of 4 cities</code>). <strong>Caveat:</strong> 28-day rolling-origin backtest has <strong>only 1 feasible fold</strong> (where <code>seasonal_naive_7d</code> scored 4.09% vs Ridge 4.16%), and empirical 95% PI coverage is <strong>90.8%</strong> (80% PI → 79.6%).</p>
 
 <div class="chart-box">{svg_forecast_daily(d['fc_daily'])}</div>
@@ -1100,9 +1101,9 @@ def _build_full_report_html(d: dict[str, Any]) -> str:
 </table>
 <p class="small"><code>pi10</code>/<code>pi90</code> sum city-level 80% bounds (conservative correlated bound vs network <code>ALL</code> p10=13,641.40 / p90=15,131.56). Under <code>revert_fee_constant_demand</code> (₹25 fee, 0% drop), Bengaluru flips <strong>+₹46,308.33</strong> and Mumbai <strong>+₹16,615.37</strong>; under <code>revert_fee_full_lift_drop</code> (−12.93%), Bengaluru remains <strong>+₹7,001.74</strong> while HYD (−₹1,22,303.53) and GUR (−₹1,19,979.24) stay deeply negative.</p>
 
-<!-- SECTION 8: M7 GENAI ANALYST, BENCHMARK & AI JUDGMENT LOG -->
+<!-- SECTION 8: M7 / BONUS 3 ASK-THE-DATA CHATBOT, BENCHMARK & AI JUDGMENT LOG -->
 <div class="pb"></div>
-<h1>8. GenAI SQL Analyst, Reliability Benchmark &amp; AI Judgment Log (M7)</h1>
+<h1>8. Bonus 3: Ask-the-Data Chatbot, Benchmark &amp; Judgment Log (M7)</h1>
 <p>NightIQ's Tab 7 AI Analyst enforces <strong>3-layer defense-in-depth</strong>: (1) input prompt-injection/PII guard (≤400 chars); (2) SQLGlot DuckDB AST positive allowlist (21 approved aggregate views, function allowlist, word-boundary keyword blocking, <code>LIMIT ≤ 200</code>); and (3) physically isolated in-memory DuckDB sandbox (<code>enable_external_access=false</code>, <code>lock_configuration=true</code>, <code>memory_limit='256MB'</code>, <code>threads=2</code>, zero raw rows or PII). Numerical answers synthesize strictly from returned rows.</p>
 
 <div class="callout warn">
@@ -1205,7 +1206,7 @@ def _build_markdown(d: dict[str, Any]) -> str:
         "",
         "---",
         "",
-        "## M4 + Bonus 3 — Causal A/B RCT, Novelty & Exploratory HTE",
+        "## M4 (Mandatory) — Causal A/B RCT, Novelty & Exploratory HTE",
         "",
         "- `N = 42,000` (`free_delivery=21,098`, `control=20,902`), SRM `p=0.3389`, 0 fee violations, all baseline `|SMD| < 0.05`.",
         f"- `night_orders_per_user`: `0.7467` vs `0.6501` (**`+14.86%`**, `p=1.66e-10`).",
@@ -1224,14 +1225,14 @@ def _build_markdown(d: dict[str, Any]) -> str:
         "",
         "---",
         "",
-        "## M5 + Bonus 2 — 9-Tab Streamlit App & CFO Simulator",
+        "## M5 + Additional Innovation — 9-Tab Streamlit App & CFO Simulator",
         "",
         f"- Deployed at {STREAMLIT_URL} with SHA-256 cold-boot initialization and zero required API secrets.",
         "- Full simulator scenario matrix: [profitability_simulator_scenarios.csv](profitability_simulator_scenarios.csv).",
         "",
         "---",
         "",
-        "## M6 — 4-Week Night Demand Forecast & Profitability Scenarios",
+        "## M6 / Official Bonus 2 — 4-Week Night Demand Forecast & Scenarios",
         "",
         "- Selected: `ridge_weekday_lag` (`7d ALL WAPE 3.48%`, `14d 3.07%`, `28d 4.16%` — 1 fold only). Empirical coverage: `80%→79.6%`, `95%→90.8%`.",
         "- Reconciled 28d total (`2026-11-23..2026-12-20`): **`14,386.48` orders** (`32.11/SN` vs `47.22` BE).",
@@ -1239,7 +1240,7 @@ def _build_markdown(d: dict[str, Any]) -> str:
         "",
         "---",
         "",
-        "## M7 — GenAI SQL Analyst, Benchmark & Bugs",
+        "## M7 / Official Bonus 3 — Ask-the-Data Chatbot, Benchmark & Bugs",
         "",
         f"- **40 held-out questions (`Offline Verified SQL`):** Intent `{float(ai_res['intent_correct'].mean()*100):.1f}%` · SQL Exec `{float(sql_sub['sql_executed'].mean()*100):.2f}%` · Numeric `{float(sql_sub['numeric_accurate'].astype(bool).mean()*100):.2f}%` · Refusal `100.0%` · Clarify `100.0%` · Security probes **`20/20` blocked** · Median `{float(ai_res['latency_ms'].median()):.1f} ms`.",
         "- **Live OpenAI mode:** **`NOT_TESTED`** (no `OPENAI_API_KEY` configured; mocked unit tests are NOT reported as live benchmarks).",

@@ -54,14 +54,23 @@
 | Forecast bottom-up reconciliation | `14,386.48` vs `14,386.48` | `14,386.48` | `-0.0000` | **PASS** | `forecast_daily_28d.csv` |
 | AI Benchmark (`Offline Verified SQL`) | `n=40, 92.86% (26/28)` | `n=40, 92.86%` | `0` | **PASS** | `evaluations/ai_benchmark_results.csv` |
 | **Live OpenAI API evaluation status** | **`NOT_TESTED`** | **`NOT_TESTED`** | `0 (honest)` | **`NOT_TESTED`** | No `OPENAI_API_KEY` configured |
-| All 3 official bonuses | `B1=True, B2=True, B3=True` | `3/3` complete | `0` | **PASS** | Spillover/Cohort, Simulator, Novelty/HTE |
+| All 3 official bonuses verified | `B1=True, B2=True, B3=True` | `3/3` complete (`B3` Live API `NOT_TESTED`) | `0` | **PASS** | B1: Habits/Spillover · B2: 4-Week Forecast · B3: Ask-the-Data Chatbot (`B02/B03` misses disclosed). Novelty = M4 mandatory; CFO Simulator = Additional Innovation. |
 | Full 1-page CFO Memo separate & embedded | `separate=1p, embedded=True, final=14p` | `1p & embedded` | `0` | **PASS** | `CFO_Memo.pdf` + Final PDF Page 2 |
 | Dashboard night KPIs match `v1.1` | `29,343`, `₹475.08`, `80.31%` | Exact match | `0` | **PASS** | `v_delivered_orders` post-launch night |
 | Repo secrets & row-level data audit | `issues=0` | `0 secrets, 0 row-level` | `0` | **PASS** | `git ls-files` scan across repo |
 
 ---
 
-## 4. Remaining Unresolved / External Items (Honest Disclosure)
+## 4. Full Git History & Secret/PII Scan
+
+- **Actual commit history (NOT fabricated):** `20` real commits from `2026-12-21` (`9c44d3b`) to `2026-12-22` (`1bbd365`).
+- **Forbidden files ever committed across entire history:** **`0`** (no `data/raw/*`, `data/processed/*`, `.duckdb`, `.parquet`, `.env`, or `.zip`).
+- **Real OpenAI API key patterns (`sk-...`) across entire history:** **`0`**.
+- **Historical synthetic sample IDs:** Commit `3e9d7f5` originally contained synthetic example strings (`C000000`, etc.) in `reports/raw_data_profile.csv`; redacted to `[REDACTED_SAMPLE_IDS]` in `1bbd365` (0 remaining in HEAD).
+
+---
+
+## 5. Remaining Unresolved / External Items (Honest Disclosure)
 
 1. **Live OpenAI API mode (`NOT_TESTED`):** No `OPENAI_API_KEY` is configured locally or in Git. Mocked unit tests verify fallback/error logging only. To activate Live AI on Streamlit Cloud, add `OPENAI_API_KEY = "YOUR_API_KEY"` under **App Settings → Secrets**.
 2. **Manual browser visual check of deployed Streamlit app:** Automated browser tooling (`chrome_devtools` MCP) is unavailable in this session; please open **https://nightiq-analytics.streamlit.app/** after pushing this commit to confirm live rendering of the 9 tabs including `Demand Forecast`, `AI Analyst`, and `AI Evaluation Scorecard`.

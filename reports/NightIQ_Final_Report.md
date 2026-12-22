@@ -56,7 +56,7 @@
 
 ---
 
-## M4 + Bonus 3 — Causal A/B RCT, Novelty & Exploratory HTE
+## M4 (Mandatory) — Causal A/B RCT, Novelty & Exploratory HTE
 
 - `N = 42,000` (`free_delivery=21,098`, `control=20,902`), SRM `p=0.3389`, 0 fee violations, all baseline `|SMD| < 0.05`.
 - `night_orders_per_user`: `0.7467` vs `0.6501` (**`+14.86%`**, `p=1.66e-10`).
@@ -75,14 +75,14 @@
 
 ---
 
-## M5 + Bonus 2 — 9-Tab Streamlit App & CFO Simulator
+## M5 + Additional Innovation — 9-Tab Streamlit App & CFO Simulator
 
 - Deployed at https://nightiq-analytics.streamlit.app/ with SHA-256 cold-boot initialization and zero required API secrets.
 - Full simulator scenario matrix: [profitability_simulator_scenarios.csv](profitability_simulator_scenarios.csv).
 
 ---
 
-## M6 — 4-Week Night Demand Forecast & Profitability Scenarios
+## M6 / Official Bonus 2 — 4-Week Night Demand Forecast & Scenarios
 
 - Selected: `ridge_weekday_lag` (`7d ALL WAPE 3.48%`, `14d 3.07%`, `28d 4.16%` — 1 fold only). Empirical coverage: `80%→79.6%`, `95%→90.8%`.
 - Reconciled 28d total (`2026-11-23..2026-12-20`): **`14,386.48` orders** (`32.11/SN` vs `47.22` BE).
@@ -90,7 +90,7 @@
 
 ---
 
-## M7 — GenAI SQL Analyst, Benchmark & Bugs
+## M7 / Official Bonus 3 — Ask-the-Data Chatbot, Benchmark & Bugs
 
 - **40 held-out questions (`Offline Verified SQL`):** Intent `95.0%` · SQL Exec `92.86%` · Numeric `92.86%` · Refusal `100.0%` · Clarify `100.0%` · Security probes **`20/20` blocked** · Median `322.3 ms`.
 - **Live OpenAI mode:** **`NOT_TESTED`** (no `OPENAI_API_KEY` configured; mocked unit tests are NOT reported as live benchmarks).

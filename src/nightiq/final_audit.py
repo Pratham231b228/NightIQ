@@ -313,11 +313,12 @@ def main() -> None:
     _add_row(audit_rows, "AI Benchmark (Offline Verified SQL)", f"n={n_ai}, numeric={ai_num_pct:.2f}% ({int(ai_sql['numeric_accurate'].astype(bool).sum())}/{len(ai_sql)})", "n=40, 92.86% (26/28)", "0", "PASS" if n_ai == 40 and abs(ai_num_pct - 92.8571) < 0.02 else "FAIL", "evaluations/ai_benchmark_results.csv")
     _add_row(audit_rows, "Live OpenAI API evaluation status", "NOT_TESTED (no OPENAI_API_KEY)", "NOT_TESTED", "0 (honest)", "NOT_TESTED", "Mocked tests excluded from live evaluation")
 
-    # 3 Official Bonuses verification
+    # 3 Official Bonuses verification (Habits/Spillover, 4-Week Forecast, Ask-the-Data Chatbot)
+    # Note: Novelty is M4 mandatory; CFO Simulator is Additional Innovation (not an official bonus).
     b1_ok = (REPORTS / "daytime_spillover_itt.csv").is_file() and (REPORTS / "customer_landmark_cohort.csv").is_file() and (REPORTS / "customer_repeat_profile.csv").is_file()
-    b2_ok = (REPORTS / "profitability_simulator_scenarios.csv").is_file() and (ROOT / "app" / "components" / "simulator_tab.py").is_file()
-    b3_ok = (REPORTS / "novelty_effect_test.csv").is_file() and (REPORTS / "customer_segment_effects.csv").is_file()
-    _add_row(audit_rows, "All 3 official bonuses implemented & exported", f"B1={b1_ok}, B2={b2_ok}, B3={b3_ok}", "3/3 complete", "0", "PASS" if (b1_ok and b2_ok and b3_ok) else "FAIL", "Spillover/Cohort, CFO Simulator, Novelty/HTE")
+    b2_ok = (REPORTS / "forecast_daily_28d.csv").is_file() and (REPORTS / "forecast_weekly_summary.csv").is_file() and (REPORTS / "forecast_model_comparison.csv").is_file() and (REPORTS / "forecast_profitability.csv").is_file()
+    b3_ok = (ROOT / "src" / "nightiq" / "ai_copilot.py").is_file() and (ROOT / "src" / "nightiq" / "sql_validator.py").is_file() and (ROOT / "app" / "components" / "ai_analyst_tab.py").is_file() and (EVALS / "ai_benchmark_results.csv").is_file()
+    _add_row(audit_rows, "All 3 official bonuses verified (B1 Habits, B2 Forecast, B3 Chatbot)", f"B1={b1_ok}, B2={b2_ok}, B3={b3_ok}", "3/3 complete (B3 Live API NOT_TESTED)", "0", "PASS" if (b1_ok and b2_ok and b3_ok) else "FAIL", "Novelty=M4 mandatory; CFO Simulator=Additional Innovation; B02/B03 misses disclosed")
 
     # CFO Memo embedded inside Final Report PDF + separate PDF check
     rep_pdf = pymupdf.open(str(REPORTS / "NightIQ_Final_Report.pdf"))
