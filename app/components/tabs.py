@@ -171,6 +171,7 @@ def render_profitability_tab(
                         marker_color=color,
                         text=[f"₹{v:.1f}" for v in sub["variable_cm_per_order"]],
                         textposition="outside",
+                        cliponaxis=False,
                     )
                 )
             fig_b.add_hline(y=0, line_dash="dash", line_color=RED)
@@ -291,6 +292,7 @@ def render_experiment_lab(load_csv: Callable[[str], pd.DataFrame]) -> None:
             rows=1,
             cols=3,
             subplot_titles=["Night Orders / User ITT", "Night Var CM / User ITT (₹)", "Combined Var CM / User ITT (₹)"],
+            horizontal_spacing=0.08,
         )
         for i, m in enumerate(["night_orders", "night_var_cm", "combined_var_cm"], start=1):
             sub = wk_df.loc[wk_df["metric"] == m].sort_values("launch_week")
@@ -317,11 +319,12 @@ def render_experiment_lab(load_csv: Callable[[str], pd.DataFrame]) -> None:
             paper_bgcolor=PAPER,
             plot_bgcolor=BG,
             font=dict(color=TEXT, size=11),
-            height=340,
-            margin=dict(l=40, r=20, t=48, b=40),
+            height=360,
+            margin=dict(l=48, r=24, t=56, b=54),
         )
-        fig_nov.update_xaxes(gridcolor=GRID)
-        fig_nov.update_yaxes(gridcolor=GRID)
+        fig_nov.update_annotations(font_size=12, yshift=8)
+        fig_nov.update_xaxes(gridcolor=GRID, automargin=True)
+        fig_nov.update_yaxes(gridcolor=GRID, automargin=True)
         st.plotly_chart(fig_nov, width="stretch", key="exp_novelty")
 
     if not nov_df.empty:
@@ -415,6 +418,7 @@ def render_data_quality_tab(load_csv: Callable[[str], pd.DataFrame]) -> None:
             marker_color=[SLATE, BLUE, BLUE, GREEN],
             text=["340,249", "336,547", "335,647", "316,981"],
             textposition="outside",
+            cliponaxis=False,
         )
     )
     fig_fun.update_yaxes(title_text="Order Rows", range=[290000, 355000])

@@ -16,18 +16,34 @@ BLUE = "#3B82F6"
 SLATE = "#94A3B8"
 
 
-def _apply_theme(fig: go.Figure, title: str, height: int = 360) -> go.Figure:
+def _apply_theme(fig: go.Figure, title: str, height: int = 380) -> go.Figure:
     fig.update_layout(
-        title=dict(text=title, font=dict(color=TEXT, size=14)),
+        title=dict(
+            text=title,
+            font=dict(color=TEXT, size=14),
+            x=0.0,
+            xanchor="left",
+            y=0.96,
+            yanchor="top",
+            pad=dict(b=12),
+        ),
         paper_bgcolor=PAPER,
         plot_bgcolor=BG,
         font=dict(color=TEXT, size=11),
         height=height,
-        margin=dict(l=40, r=20, t=48, b=40),
-        legend=dict(bgcolor="rgba(0,0,0,0)", orientation="h", yanchor="bottom", y=1.01, x=0),
+        margin=dict(l=52, r=24, t=64, b=82),
+        legend=dict(
+            bgcolor="rgba(0,0,0,0)",
+            orientation="h",
+            yanchor="top",
+            y=-0.24,
+            xanchor="center",
+            x=0.5,
+            font=dict(size=10),
+        ),
     )
-    fig.update_xaxes(gridcolor=GRID, zerolinecolor=GRID)
-    fig.update_yaxes(gridcolor=GRID, zerolinecolor=GRID)
+    fig.update_xaxes(gridcolor=GRID, zerolinecolor=GRID, automargin=True)
+    fig.update_yaxes(gridcolor=GRID, zerolinecolor=GRID, automargin=True)
     return fig
 
 
@@ -59,6 +75,7 @@ def chart_city_profitability(df: pd.DataFrame, fixed_applicable: bool) -> go.Fig
             marker_color=colors,
             text=[f"₹{v:,.2f}" for v in df[metric_col]],
             textposition="outside",
+            cliponaxis=False,
             hovertemplate="%{x}<br>" + label + ": ₹%{y:,.2f}<extra></extra>",
         )
     )
@@ -119,6 +136,7 @@ def chart_day_night_waterfall(df: pd.DataFrame) -> go.Figure:
             y=steps_y,
             text=[f"₹{v:+.2f}" if 0 < i < 6 else f"₹{v:.2f}" for i, v in enumerate(steps_y)],
             textposition="outside",
+            cliponaxis=False,
             increasing=dict(marker=dict(color=GREEN)),
             decreasing=dict(marker=dict(color=RED)),
             totals=dict(marker=dict(color=BLUE)),

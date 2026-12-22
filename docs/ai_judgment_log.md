@@ -195,3 +195,12 @@ Tracks actual AI assistance, human verification, decisions, and errors across th
 - Passed **49/49 pytest tests** (no `OPENAI_API_KEY` set).
 - Fixed Pandas `dt.dayofweek` deprecation warning in `data_cleaning.py` (`dt.day_of_week`).
 - Confirmed zero hardcoded Windows paths and verified `data/` tracks only `.gitkeep` files.
+
+## Day 4 — UI/UX Polish Fix
+
+### AI assistance
+- Fixed raw Markdown (`**` and backticks) leaking inside the raw HTML `.niq-callout` executive insight card in `app.py` by emitting escaped HTML (`<strong>`, `<code>`).
+- Fixed overlapping chart headings and legends in `app/components/charts.py` by increasing top/bottom margins, anchoring titles top-left, moving horizontal legends cleanly below the x-axis, and enabling `automargin=True` + `cliponaxis=False` for outside bar labels; improved `exp_novelty` subplot spacing in `app/components/tabs.py`.
+- Shortened `PERIOD_OPTIONS` and `HOUR_BAND_LABELS` in `src/nightiq/dashboard_queries.py`, widened sidebar (`min-width: 280px`), and enabled wrapping on multiselect tags to prevent label truncation.
+- Converted KPI strip in `app/components/metrics.py` from rigid `st.columns(6)` to a responsive CSS Grid (6 → 3 → 2 → 1 columns), added flex-wrapping header, and enabled horizontal scroll on the 7-tab bar.
+- Added explicit HTML-leak regression assertion to `tests/test_app_tabs.py`.

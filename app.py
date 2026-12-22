@@ -56,26 +56,57 @@ st.markdown(
     """
     <style>
     .stApp { background-color: #0B1220; color: #E6EDF7; }
+    [data-testid="stSidebar"] { min-width: 280px; }
+    [data-testid="stSidebar"] span[data-baseweb="tag"] {
+        max-width: 100% !important; white-space: normal !important; height: auto !important;
+        line-height: 1.25 !important; padding: 3px 8px !important;
+    }
+    [data-testid="stSidebar"] span[data-baseweb="tag"] span {
+        white-space: normal !important; overflow: visible !important; text-overflow: clip !important;
+    }
+    div[data-baseweb="tab-list"] {
+        overflow-x: auto; flex-wrap: nowrap; gap: 4px; padding-bottom: 2px;
+        scrollbar-width: thin;
+    }
+    div[data-baseweb="tab-list"] button { white-space: nowrap; flex-shrink: 0; }
     .niq-header {
-        display: flex; justify-content: space-between; align-items: baseline;
-        border-bottom: 1px solid #1F2E47; padding-bottom: 10px; margin-bottom: 14px;
+        display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline;
+        gap: 6px 16px; border-bottom: 1px solid #1F2E47; padding-bottom: 10px; margin-bottom: 14px;
     }
     .niq-title { font-size: 1.75rem; font-weight: 700; color: #E6EDF7; margin: 0; }
     .niq-subtitle { font-size: 0.9rem; color: #94A3B8; margin: 0; }
+    .niq-kpi-grid {
+        display: grid; grid-template-columns: repeat(6, minmax(0, 1fr));
+        gap: 12px; margin-bottom: 10px;
+    }
+    @media (max-width: 1320px) {
+        .niq-kpi-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
+    @media (max-width: 760px) {
+        .niq-kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 480px) {
+        .niq-kpi-grid { grid-template-columns: 1fr; }
+    }
     .niq-card {
         background: #121C2E; border: 1px solid #1F2E47; border-radius: 10px;
-        padding: 14px 16px; min-height: 112px;
+        padding: 14px 16px; min-height: 112px; display: flex; flex-direction: column;
+        justify-content: space-between; word-wrap: break-word; overflow-wrap: anywhere;
     }
-    .niq-label { font-size: 0.76rem; color: #94A3B8; text-transform: uppercase; letter-spacing: 0.04em; }
-    .niq-value { font-size: 1.55rem; font-weight: 700; margin: 6px 0 4px 0; }
-    .niq-sub { font-size: 0.75rem; color: #94A3B8; line-height: 1.3; }
+    .niq-label { font-size: 0.74rem; color: #94A3B8; text-transform: uppercase; letter-spacing: 0.04em; line-height: 1.25; }
+    .niq-value { font-size: 1.48rem; font-weight: 700; margin: 6px 0 4px 0; line-height: 1.15; }
+    .niq-sub { font-size: 0.74rem; color: #94A3B8; line-height: 1.3; }
     .niq-callout {
         background: #121C2E; border-left: 4px solid #3B82F6; border-radius: 6px;
-        padding: 12px 16px; margin: 12px 0; color: #E6EDF7; font-size: 0.9rem;
+        padding: 12px 16px; margin: 12px 0; color: #E6EDF7; font-size: 0.9rem; line-height: 1.5;
+    }
+    .niq-callout code {
+        background: rgba(59, 130, 246, 0.16); color: #BFDBFE;
+        padding: 1px 5px; border-radius: 4px; font-size: 0.85em;
     }
     .niq-scope {
         background: #121C2E; border: 1px solid #1F2E47; border-radius: 6px;
-        padding: 9px 14px; margin-bottom: 12px; color: #CBD5E1; font-size: 0.84rem;
+        padding: 9px 14px; margin-bottom: 12px; color: #CBD5E1; font-size: 0.84rem; line-height: 1.45;
     }
     </style>
     """,
@@ -136,20 +167,24 @@ def load_report_csv(name: str) -> pd.DataFrame:
 
 
 def _build_dynamic_recommendation(kpis: dict, city_df: pd.DataFrame) -> str:
+    """Return safe HTML (no raw Markdown syntax) for rendering inside .niq-callout."""
+    import html as _html
+
     if kpis["delivered_orders"] == 0:
         return "No orders match the current selection."
     parts: list[str] = []
     if kpis["fixed_cost_applicable"] and kpis["total_allocated_cm"] is not None:
         if kpis["total_allocated_cm"] < 0:
             parts.append(
-                f"Selected slice records **{fmt_inr_compact(kpis['total_allocated_cm'])}** operating contribution "
-                f"(variable CM **{fmt_inr(kpis['variable_cm_per_order'])}/order** minus **{fmt_inr_compact(kpis['fixed_cost_inr'])}** "
-                f"fixed night-store cost across **{kpis['store_nights']}** store-nights)."
+                f"Selected slice records <strong>{_html.escape(fmt_inr_compact(kpis['total_allocated_cm']))}</strong> "
+                f"operating contribution (variable CM <strong>{_html.escape(fmt_inr(kpis['variable_cm_per_order']))}/order</strong> "
+                f"minus <strong>{_html.escape(fmt_inr_compact(kpis['fixed_cost_inr']))}</strong> fixed night-store cost "
+                f"across <strong>{kpis['store_nights']}</strong> store-nights)."
             )
         else:
             parts.append(
-                f"Selected slice is contribution-positive at **{fmt_inr_compact(kpis['total_allocated_cm'])}** "
-                f"(**{fmt_inr(kpis['allocated_cm_per_order'])}/order** after fixed night-store costs)."
+                f"Selected slice is contribution-positive at <strong>{_html.escape(fmt_inr_compact(kpis['total_allocated_cm']))}</strong> "
+                f"(<strong>{_html.escape(fmt_inr(kpis['allocated_cm_per_order']))}/order</strong> after fixed night-store costs)."
             )
         if not city_df.empty and "total_allocated_cm" in city_df.columns and city_df["total_allocated_cm"].notna().any():
             worst = city_df.sort_values("allocated_cm_per_order", ascending=True).iloc[0]
@@ -157,18 +192,21 @@ def _build_dynamic_recommendation(kpis: dict, city_df: pd.DataFrame) -> str:
             if neg_sum < 0:
                 share = float(worst["total_allocated_cm"]) / neg_sum * 100.0
                 parts.append(
-                    f"Weakest unit economics: **{worst['city']}** (**{fmt_inr(worst['allocated_cm_per_order'])}/order**, "
+                    f"Weakest unit economics: <strong>{_html.escape(str(worst['city']))}</strong> "
+                    f"(<strong>{_html.escape(fmt_inr(worst['allocated_cm_per_order']))}/order</strong>, "
                     f"{share:.1f}% of negative city losses)."
                 )
     else:
         parts.append(
-            f"Showing variable contribution only (**{fmt_inr(kpis['variable_cm_per_order'])}/order**, "
-            f"total **{fmt_inr_compact(kpis['total_variable_cm'])}**). {kpis['fixed_cost_reason']}"
+            f"Showing variable contribution only (<strong>{_html.escape(fmt_inr(kpis['variable_cm_per_order']))}/order</strong>, "
+            f"total <strong>{_html.escape(fmt_inr_compact(kpis['total_variable_cm']))}</strong>). "
+            f"{_html.escape(str(kpis['fixed_cost_reason']))}"
         )
     parts.append(
-        "Validated RCT evidence (42,000 users, 8 weeks): blanket free night delivery lifted night orders **+14.86%** "
-        "on average (decaying to **−0.03%** in Week 8, `p=0.994`), while lowering combined day+night variable CM by "
-        "**−₹7.47/user** (`p=0.0204`). Revert blanket free delivery and focus night capacity on high-density cities."
+        "Validated RCT evidence (42,000 users, 8 weeks): blanket free night delivery lifted night orders "
+        "<strong>+14.86%</strong> on average (decaying to <strong>−0.03%</strong> in Week 8, <code>p=0.994</code>), "
+        "while lowering combined day+night variable CM by <strong>−₹7.47/user</strong> (<code>p=0.0204</code>). "
+        "Revert blanket free delivery and focus night capacity on high-density cities."
     )
     return " ".join(parts)
 

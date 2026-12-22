@@ -21,16 +21,16 @@ from nightiq.database import DB_FILENAME, _configure_timezone
 from nightiq.financials import LAUNCH_END, LAUNCH_START
 
 HOUR_BAND_LABELS: dict[str, str] = {
-    "night_00_03": "Night (00:00–03:59)",
-    "early_04_05": "Early (04:00–05:59)",
-    "day_06_21": "Day (06:00–21:59)",
-    "late_22_23": "Late (22:00–23:59)",
+    "night_00_03": "Night 00–03 IST",
+    "early_04_05": "Early 04–05 IST",
+    "day_06_21": "Day 06–21 IST",
+    "late_22_23": "Late 22–23 IST",
 }
 
 PERIOD_OPTIONS: dict[str, tuple[str, str]] = {
-    "Since launch (2026-09-28 to 2026-11-22)": (LAUNCH_START, LAUNCH_END),
-    "Pre-launch (2026-08-03 to 2026-09-27)": ("2026-08-03", "2026-09-27"),
-    "All delivered dates (2026-08-03 to 2026-11-22)": ("2026-08-03", LAUNCH_END),
+    "Since launch (Sep 28–Nov 22)": (LAUNCH_START, LAUNCH_END),
+    "Pre-launch (Aug 3–Sep 27)": ("2026-08-03", "2026-09-27"),
+    "All dates (Aug 3–Nov 22)": ("2026-08-03", LAUNCH_END),
 }
 
 

@@ -326,6 +326,7 @@ def render_cfo_simulator_tab(load_csv: Callable[[str], pd.DataFrame]) -> None:
                     fmt_inr_compact(sim_res["total_allocated_cm_inr"]),
                 ],
                 textposition="outside",
+                cliponaxis=False,
                 increasing=dict(marker=dict(color=GREEN)),
                 decreasing=dict(marker=dict(color=RED)),
                 totals=dict(marker=dict(color=BLUE)),

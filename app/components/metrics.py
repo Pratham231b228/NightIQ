@@ -55,7 +55,6 @@ def render_kpi_strip(kpis: dict[str, Any]) -> None:
     )
     cm_tone = "positive" if (cm_display_val or 0) >= 0 else "negative"
 
-    cols = st.columns(6)
     cards = [
         (
             "Delivered Orders",
@@ -100,5 +99,5 @@ def render_kpi_strip(kpis: dict[str, Any]) -> None:
             "Delivered within actual promised_minutes (15m night, 10m day). Common 10m threshold shown for fair comparison.",
         ),
     ]
-    for col, card in zip(cols, cards):
-        col.markdown(_card_html(*card), unsafe_allow_html=True)
+    cards_html = "".join(_card_html(*card) for card in cards)
+    st.markdown(f'<div class="niq-kpi-grid">{cards_html}</div>', unsafe_allow_html=True)

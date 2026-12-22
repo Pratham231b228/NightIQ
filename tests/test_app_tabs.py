@@ -39,7 +39,7 @@ def test_sidebar_filter_preserves_experiment_denominator_and_handles_empty_state
 
     # Select Pre-launch while Night hour band is selected -> 0 delivered orders (empty state!)
     period_box = at.sidebar.selectbox[0]
-    period_box.set_value("Pre-launch (2026-08-03 to 2026-09-27)").run()
+    period_box.set_value("Pre-launch (Aug 3–Sep 27)").run()
     assert not at.exception, f"Empty-state exception: {[e.value for e in at.exception]}"
     assert any("No delivered orders match" in w.value for w in at.warning)
 
@@ -55,7 +55,12 @@ def test_city_filter_updates_executive_view_without_exception() -> None:
     city_ms = at.sidebar.multiselect[0]
     city_ms.set_value(["Hyderabad"]).run()
     assert not at.exception, f"City-filter exception: {[e.value for e in at.exception]}"
-    # Confirm Hyderabad KPI & recommendation reflect filtered data
+    # Confirm Hyderabad KPI & recommendation reflect filtered data, with NO raw markdown in HTML callout
     all_md = " ".join(m.value for m in at.markdown)
     assert "5,061" in all_md
     assert "−₹52.14" in all_md
+    callout_blocks = [m.value for m in at.markdown if 'class="niq-callout"' in m.value]
+    assert len(callout_blocks) == 1
+    assert "**" not in callout_blocks[0], "Raw markdown ** found inside HTML callout!"
+    assert "`" not in callout_blocks[0], "Raw markdown backticks found inside HTML callout!"
+    assert "<strong>" in callout_blocks[0]
