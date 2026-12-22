@@ -82,7 +82,7 @@ def render_profitability_tab(
     st.markdown(
         '<div class="niq-scope"><strong>Scope:</strong> Drill-down charts and store table respond to sidebar filters. '
         'Basket economics and refund-posting sensitivity reflect the canonical post-launch 56-day baseline (<code>2026-09-28</code> to <code>2026-11-22</code>). '
-        'CFO scenario simulator is reserved for Day 4 Session 3.</div>',
+        'CFO scenario modeling is available in the <strong>CFO Simulator</strong> tab.</div>',
         unsafe_allow_html=True,
     )
     if kpis["delivered_orders"] == 0:

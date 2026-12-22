@@ -225,15 +225,13 @@ def main() -> None:
     filters, period_label = render_sidebar_filters(options)
 
     st.markdown(
-        f"""
-        <div class="niq-header">
-            <div>
-                <p class="niq-title">NightIQ</p>
-                <p class="niq-subtitle">Profitability &amp; Growth Intelligence · Quick Commerce (v1.1 Verified · Asia/Kolkata)</p>
-            </div>
-            <p class="niq-subtitle">Window: {period_label}</p>
-        </div>
-        """,
+        '<div class="niq-header">'
+        '<div>'
+        '<p class="niq-title">NightIQ</p>'
+        '<p class="niq-subtitle">Profitability &amp; Growth Intelligence · Quick Commerce (v1.1 Verified · Asia/Kolkata)</p>'
+        '</div>'
+        f'<p class="niq-subtitle">Window: {period_label}</p>'
+        '</div>',
         unsafe_allow_html=True,
     )
 

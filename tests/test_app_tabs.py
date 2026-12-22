@@ -64,3 +64,10 @@ def test_city_filter_updates_executive_view_without_exception() -> None:
     assert "**" not in callout_blocks[0], "Raw markdown ** found inside HTML callout!"
     assert "`" not in callout_blocks[0], "Raw markdown backticks found inside HTML callout!"
     assert "<strong>" in callout_blocks[0]
+
+    # Ensure KPI grid HTML has no blank lines or 4-space indented lines (CommonMark code-block bug)
+    kpi_blocks = [m.value for m in at.markdown if 'class="niq-kpi-grid"' in m.value]
+    assert len(kpi_blocks) == 1
+    assert "\n\n" not in kpi_blocks[0], "Blank line inside KPI HTML triggers CommonMark code block!"
+    assert "\n    <" not in kpi_blocks[0], "4-space indented HTML triggers CommonMark code block!"
+    assert kpi_blocks[0].count('class="niq-card"') == 6

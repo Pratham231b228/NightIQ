@@ -30,13 +30,14 @@ def _card_html(title: str, value: str, sub: str, tone: str = "neutral", tooltip:
     color_map = {"positive": "#10B981", "negative": "#EF4444", "neutral": "#E6EDF7"}
     accent = color_map.get(tone, "#E6EDF7")
     safe_tip = tooltip.replace('"', "&quot;")
-    return f"""
-    <div class="niq-card" title="{safe_tip}">
-        <div class="niq-label">{title}</div>
-        <div class="niq-value" style="color:{accent};">{value}</div>
-        <div class="niq-sub">{sub}</div>
-    </div>
-    """
+    # Single-line HTML with no blank lines or 4-space indents so CommonMark never parses it as a code block
+    return (
+        f'<div class="niq-card" title="{safe_tip}">'
+        f'<div class="niq-label">{title}</div>'
+        f'<div class="niq-value" style="color:{accent};">{value}</div>'
+        f'<div class="niq-sub">{sub}</div>'
+        f"</div>"
+    )
 
 
 def render_kpi_strip(kpis: dict[str, Any]) -> None:
