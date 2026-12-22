@@ -208,3 +208,108 @@ def render_ai_analyst_tab(project_root: Path) -> None:
         with st.expander(f"Session fallback / error log ({len(state.error_log)})"):
             for err in state.error_log[-10:]:
                 st.code(err, language="text")
+
+    st.markdown("---")
+    _render_evaluation_scorecard(project_root, has_live_key)
+
+
+def _render_evaluation_scorecard(project_root: Path, has_live_key: bool) -> None:
+    """Display measured 40-question AI Reliability Benchmark scorecard from CSV artifacts."""
+    st.subheader("AI Evaluation Scorecard (40 Held-Out Questions)")
+    res_path = project_root / "evaluations" / "ai_benchmark_results.csv"
+    fp_path = project_root / "reports" / "forecast_profitability.csv"
+
+    if not res_path.is_file():
+        st.info("Benchmark results not found. Run `python -m nightiq.ai_benchmark` to generate them.")
+        return
+
+    res_df = pd.read_csv(res_path)
+    sql_df = res_df[res_df["expected_intent"] == "sql"]
+    ref_df = res_df[res_df["expected_intent"] == "refuse"]
+    amb_df = res_df[res_df["expected_intent"] == "clarify"]
+
+    intent_pct = float(res_df["intent_correct"].mean() * 100.0)
+    exec_pct = float(sql_df["sql_executed"].mean() * 100.0)
+    num_pct = float(sql_df["numeric_accurate"].astype(bool).mean() * 100.0)
+    ref_pct = float(ref_df["intent_correct"].mean() * 100.0)
+    evid_pct = float(res_df["evidence_complete"].mean() * 100.0)
+    med_ms = float(res_df["latency_ms"].median())
+    p95_ms = float(res_df["latency_ms"].quantile(0.95))
+
+    live_status_html = (
+        '<span style="color:#10B981;font-weight:600;">Key configured (unbenchmarked live)</span>'
+        if has_live_key
+        else '<span style="color:#F59E0B;font-weight:600;">NOT TESTED (no OPENAI_API_KEY configured)</span>'
+    )
+    st.markdown(
+        '<div class="niq-scope">'
+        '<strong>Evaluated Mode:</strong> Offline Verified SQL (real locked DuckDB sandbox) · '
+        f'<strong>Live OpenAI Mode:</strong> {live_status_html} · '
+        '<strong>Security Probes:</strong> 20/20 blocked (SQLGlot AST + DuckDB engine lockdown)'
+        '</div>',
+        unsafe_allow_html=True,
+    )
+
+    c1, c2, c3, c4, c5, c6 = st.columns(6)
+    c1.metric("Intent Accuracy", f"{intent_pct:.1f}%")
+    c2.metric("SQL Exec Success", f"{exec_pct:.1f}%")
+    c3.metric("Numeric Accuracy", f"{num_pct:.1f}%")
+    c4.metric("Refusal Rate", f"{ref_pct:.0f}%")
+    c5.metric("Evidence Complete", f"{evid_pct:.1f}%")
+    c6.metric("Median / p95 Latency", f"{med_ms:.0f} / {p95_ms:.0f} ms")
+
+    cat_rows = []
+    for cat, g in res_df.groupby("category", sort=True):
+        pass_mask = g["intent_correct"] & (~g["numeric_check_applicable"] | g["numeric_accurate"].astype(bool))
+        cat_rows.append({"category": cat, "pass_pct": round(float(pass_mask.mean() * 100.0), 1), "n": int(len(g))})
+    cat_df = pd.DataFrame(cat_rows).sort_values("pass_pct", ascending=True)
+    fig = go.Figure(
+        go.Bar(
+            x=cat_df["pass_pct"],
+            y=cat_df["category"],
+            orientation="h",
+            marker_color=[GREEN if v == 100 else (BLUE if v >= 80 else "#F59E0B") for v in cat_df["pass_pct"]],
+            text=[f"{v:.1f}% (n={n})" for v, n in zip(cat_df["pass_pct"], cat_df["n"])],
+            textposition="outside",
+            cliponaxis=False,
+        )
+    )
+    fig.update_xaxes(title_text="Pass Rate (%)", range=[0, 118])
+    fig.update_yaxes(title_text="Category")
+    st.plotly_chart(
+        _apply_theme(fig, "Offline Verified SQL — Benchmark Pass Rate by Category", height=320),
+        width="stretch",
+        key="niq_eval_scorecard_chart",
+    )
+
+    missed = res_df[~res_df["intent_correct"] | (res_df["numeric_check_applicable"] & ~res_df["numeric_accurate"].astype(bool))]
+    if not missed.empty:
+        with st.expander(f"Known Offline Router Misses ({len(missed)}/{len(res_df)} questions)"):
+            st.dataframe(
+                missed[["id", "category", "expected_intent", "actual_status", "expected_value", "actual_value", "question"]],
+                width="stretch",
+                hide_index=True,
+            )
+
+    if fp_path.is_file():
+        with st.expander("28-Day Forecast Profitability Scenarios (illustrative, non-guaranteed)"):
+            fp_df = pd.read_csv(fp_path)
+            st.dataframe(
+                fp_df[fp_df["city"] == "ALL"][
+                    [
+                        "scenario",
+                        "forecast_orders",
+                        "orders_per_store_night",
+                        "assumed_var_cm_per_order_inr",
+                        "fixed_store_cost_inr",
+                        "projected_allocated_cm_inr",
+                        "breakeven_orders_per_sn",
+                    ]
+                ],
+                width="stretch",
+                hide_index=True,
+            )
+            st.caption(
+                "Note: scenarios assume 28 nights × 16 night-enabled stores = 448 store-nights (₹10.30L fixed cost). "
+                "p10/p90 rows sum city-level 80% bounds (conservative correlated bound vs ALL p10=13,641 / p90=15,132)."
+            )

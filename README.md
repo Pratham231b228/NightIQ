@@ -78,10 +78,11 @@ Copy `.env.example` to `.env` and add `OPENAI_API_KEY` (or configure `st.secrets
   1. Downloads the official `zippto_night_owl_v1.1.zip` release (override via `NIGHTIQ_DATASET_URL` env var if needed).
   2. Verifies exact **SHA-256 checksums** for the archive and all 7 underlying data/cost files.
   3. Runs the canonical cleaning pipeline (`data_cleaning.py`), DuckDB builder (`database.py`), validation (`22/22` checks), and financial SQL views (`financials.py`) inside a thread-safe cached initializer (`@st.cache_resource`).
+- **Existing Public Deployment:** https://nightiq-analytics.streamlit.app/ (do **not** create a second app).
 - **Deploy settings at https://share.streamlit.io/:**
   - Repository: `Pratham231b228/NightIQ`
   - Branch: `main`
   - Main file path: `app.py`
   - Python version: `3.12` (`.python-version`)
-  - No `OPENAI_API_KEY` or secrets required for the dashboard or CFO simulator.
+  - Optional secret for Live AI mode: `OPENAI_API_KEY = "YOUR_API_KEY"` (under App Settings → Secrets; never commit keys). All 9 tabs, CFO simulator, forecast, and Offline Verified SQL work without any API key.
 - Runtime dependencies are kept minimal and Linux-safe in `requirements.txt`; the full Windows development/notebook freeze is preserved in `requirements-dev.txt`.

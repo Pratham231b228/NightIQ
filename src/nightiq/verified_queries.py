@@ -331,7 +331,7 @@ def route_offline_query(question: str) -> OfflineRouteResult:
             template_name="q12_experiment",
         )
 
-    if re.search(r"\bforecast\b|\bpredict\b|\bnext\s+4\s+weeks\b|\b28[\s-]*day\b|\bnov\s*23\b|\bdec\s*20\b", low):
+    if re.search(r"\bforecast\w*|\bpredict\w*|\bnext\s+4\s+weeks\b|\b28[\s-]*day\b|\bnov\s*23\b|\bdec\s*20\b", low):
         if "backtest" in low or "wape" in low or "mae" in low or "rmse" in low or "model" in low:
             c_filt = city if city else "ALL"
             return OfflineRouteResult(
@@ -377,7 +377,7 @@ def route_offline_query(question: str) -> OfflineRouteResult:
             template_name="forecast_weekly",
         )
 
-    if re.search(r"\bstore", low):
+    if re.search(r"\bstore(?!\s*[\s-]*night)", low):
         where = f"WHERE city = '{city}'" if city else ""
         order = "DESC" if re.search(r"\bbest\b|\btop\b|\bprofit", low) else "ASC"
         return OfflineRouteResult(

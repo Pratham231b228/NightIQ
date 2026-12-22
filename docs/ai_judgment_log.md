@@ -240,3 +240,21 @@ Tracks actual AI assistance, human verification, decisions, and errors across th
 ### Errors and limitations
 - **Live OpenAI API was NOT tested** in this environment because `OPENAI_API_KEY` is not set and no `.env` file exists. Mocked unit tests verify graceful fallback and error logging for OpenAI exceptions and unsafe LLM-generated SQL.
 - External Streamlit Cloud deployment (`https://share.streamlit.io/`) still requires manual user GitHub OAuth sign-in to complete and verify the public URL.
+
+## Day 5 — Session 3: AI Reliability Benchmark & Final Analytical Audit
+
+### AI assistance
+- Created `src/nightiq/ai_benchmark.py`, `evaluations/ai_benchmark.csv` (40 paraphrased held-out questions with independently computed canonical ground truth), `evaluations/ai_benchmark_results.csv`, `reports/forecast_profitability.csv` (5 illustrative scenarios × 5 markets), `reports/ai_evaluation_report.md`, and `tests/test_ai_benchmark.py`.
+- Added an **AI Evaluation Scorecard** directly inside `app/components/ai_analyst_tab.py` backed by the measured CSV outputs and forecast profitability table.
+- Verified the dedicated nighttime-to-daytime customer habit bonus (`customer_intelligence.py`, `daytime_spillover_itt.csv`, `customer_landmark_cohort.csv`, `customer_repeat_profile.csv`) is complete and tested.
+
+### Human verification
+- Initial held-out benchmark run honestly exposed 2 real offline-router bugs (`B05`: `"store-night"` matched `r"\bstore"` before city break-even; `B25`: `"forecasted"` missed `r"\bforecast\b"` and fell through to historical `weekly_economics`) plus 1 benchmark-harness bug (`B20` single-column row filter). Fixed those bugs with regression tests while keeping the pre-fix vs post-fix table documented transparently in `reports/ai_evaluation_report.md`.
+- Left 2 genuine synonym misses (`B02`, `B03`) unpatched as honest examples of Offline Verified SQL limits (both safely returned `clarify`, zero hallucination).
+- Verified **20/20** beyond-keyword security probes blocked (`14` SQLGlot AST + `6` direct locked DuckDB engine probes).
+- Forecast profitability scenario reconciliation verified: `ALL = exact sum of 4 cities`, `448` store-nights (`16 × 28`), `₹10,30,400` fixed cost, `is_guarantee=False`.
+- Full test suite verified: **127/127 pytest tests passed** (`433.66s`; 8 pre-existing `statsmodels` `adfuller` FutureWarnings in `forecasting.py`).
+
+### Errors and limitations
+- **Live OpenAI mode remains `NOT_TESTED`** (no `OPENAI_API_KEY` configured; mocked OpenAI tests are never reported as real API benchmarks).
+- Automated browser inspection of the existing public deployment `https://nightiq-analytics.streamlit.app/` is unavailable in this environment (`chrome_devtools` MCP absent); manual confirmation of redeployed tabs and optional Secrets setup is noted in `README.md`.
