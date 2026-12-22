@@ -39,7 +39,7 @@ Includes a 9-tab Streamlit app, CFO simulator, 28d Ridge forecast (3.48% 7d WAPE
 
 ## 4. Manual Pre-Submit Checks (User Action)
 
-- [ ] Open https://nightiq-analytics.streamlit.app/ in an incognito browser to confirm all 9 tabs (`Demand Forecast`, `AI Analyst`, `AI Evaluation Scorecard`) render live without login.
+- [x] Open https://nightiq-analytics.streamlit.app/ in an incognito browser to confirm all 9 tabs (`Demand Forecast`, `AI Analyst`, `AI Evaluation Scorecard`) render live without login. *(Confirmed by user on 2026-12-22.)*
 - [ ] Optional: add `OPENAI_API_KEY` under Streamlit Cloud **App Settings → Secrets** if you want to enable and test Live AI mode (never commit the key).
 - [ ] Confirm public visibility of https://github.com/Pratham231b228/NightIQ.
 - [ ] Upload `reports/NightIQ_Final_Report.pdf` and `reports/CFO_Memo.pdf`, paste the exact links and 3-line description above, and submit manually.

@@ -305,3 +305,4 @@ Tracks actual AI assistance, human verification, decisions, and errors across th
 ### Human verification
 - Verified zero customer/order/rider IDs (`C0XXXXX`, `O0XXXXXX`, `RXXX###`) and zero secrets appear in either document.
 - Cross-checked all headline figures against `NightIQ_Final_Report.pdf`, `CFO_Memo.pdf`, and `final_independent_audit.csv`. No code, financial calculations, or submission portals were modified.
+- **Live Cloud Verification (2026-12-22):** Verified all 9/9 tabs locally via end-to-end `AppTest` (including CFO Simulator preset update `−₹6.32L → −₹3.56L` and live AI Analyst click returning 4 rows), and **user manually confirmed all 9 tabs work in incognito** at https://nightiq-analytics.streamlit.app/. `Live OpenAI API` remains **`NOT_TESTED`** (no API key configured).
