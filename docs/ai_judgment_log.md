@@ -295,3 +295,13 @@ Tracks actual AI assistance, human verification, decisions, and errors across th
   - **Additional Innovation (not bonus):** CFO Decision Simulator
 - Audited full Git history (`20` real commits, `2026-12-21` to `2026-12-22`): `0` OpenAI keys, `0` forbidden data/DB/parquet/`.env` files ever committed. Noted honestly that synthetic sample `C000000` existed in historical commit `3e9d7f5` (`raw_data_profile.csv`) and was redacted in `1bbd365`.
 - Prepared exact public links, checklist, and a verified `<600`-character 3-line submission description without auto-submitting or fabricating commit history.
+
+## Day 6 — Session 4: Final Interview & Walkthrough Preparation
+
+### AI assistance
+- Created `docs/WALKTHROUGH_GUIDE.md` (3-min demo, 10-min detailed walkthrough, real anonymized cleaning examples, manually worked CM examples reconciled to `cost_sheet.json`, plain-English SQL logic for Q1–Q12, official bonus classification + CFO Simulator, causal-inference critiques, real AI mistakes/limitations, and **40 challenging interview Q&As**).
+- Created `docs/QUICK_REVISION.md` (top 20 verified numbers, formulas, and decisions).
+
+### Human verification
+- Verified zero customer/order/rider IDs (`C0XXXXX`, `O0XXXXXX`, `RXXX###`) and zero secrets appear in either document.
+- Cross-checked all headline figures against `NightIQ_Final_Report.pdf`, `CFO_Memo.pdf`, and `final_independent_audit.csv`. No code, financial calculations, or submission portals were modified.
