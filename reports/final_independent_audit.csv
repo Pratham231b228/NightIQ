@@ -1,0 +1,27 @@
+requirement,independent_result,reported_result,discrepancy,status,evidence
+Boundary: exact 04:00:00 IST rows,0 rows,0 rows,0,PASS,Independent raw v1.1 timestamp parse
+Refunds: standalone order_ids (no DELIVERED match),"overlap=0, total=10005","standalone (0 overlap), 10,005",0,PASS,v1.1 raw orders.csv; wording mismatch disclosed
+Experiment denominator: unique assigned users,42000 / 42000,"42,000",0,PASS,experiment_assignment.csv
+Q1 Delivered orders (16 weeks),"316,981","316,981",0,PASS,Independent raw v1.1 clean
+Q2 Net GMV by city since launch (ranked),"Bengaluru: 32,119,888.75 | Mumbai: 29,161,024.59 | Gurugram: 17,013,914.02 | Hyderabad: 16,812,980.89",BLR 32.12M | MUM 29.16M | GUR 17.01M | HYD 16.81M,max_diff=₹0.0000,PASS,Incl. 2026-11-23 refund-only rows
+Q3 Night share of delivered orders (%),"16.8904% (29,343/173,726)","16.89% (29,343 / 173,726)",-0.0000 pp,PASS,order_date_ist >= 2026-09-28
+Q4 AOV (GMV before discount),Night ₹475.08 | Day ₹575.30,Night ₹475.08 | Day ₹575.30,"N:-0.0040, D:+0.0008",PASS,DELIVERED >= 2026-09-28
+Q5 On-time % (delivered <= promised),Night 80.3122% | Day 66.5840%,Night 80.31% | Day 66.58%,"N:+0.002, D:+0.004",PASS,15m night SLA vs 10m day SLA
+Store-night calendar & fixed cost,"stores=16, dates=56, sn=896, zero_sn=0, fixed=₹2,060,800.00","16×56=896 SN, zero_sn=0, ₹20,60,800.00",₹0.00,PASS,Full cross-join calendar
+Q6 CM/order (Night & Day),Night ₹-21.52 (var ₹48.71) | Day ₹97.17,Night -₹21.52 (var +₹48.71) | Day ₹97.17,"N:-0.0018, D:+0.0043",PASS,cost_sheet.json + cost_rider_by_hour.csv
+Q7 Worst city CM/night order,Hyderabad ₹-52.14,Hyderabad -₹52.14,₹-0.0031,PASS,Independent city fixed-cost allocation
+Q8 Night repeat rate (%),"85.7159% (7,687/8,968)","85.72% (7,687 / 8,968)",-0.0022 pp,PASS,Unique customers w/ >=2 night orders
+"Q9 Refund rate (GMV %, incl. Nov 23)",Night 3.7095% | Day 1.6600%,Night 3.71% | Day 1.66%,"N:-0.000, D:+0.000",PASS,ABS(refunded GMV)/delivered GMV
+Q10 Duplicate rows removed,"3,702","3,702",0,PASS,"Raw 340,249 -> unique 336,547"
+Q11 Raw UTC timestamp rows,"102,224","102,224",0,PASS,Raw orders.csv ending Z/+00:00/UTC
+Q12 Experiment lift (42k ITT),FD 0.746706 vs C 0.650129 (+14.8550%),0.746706 vs 0.650129 (+14.86%),-0.0000 pp,PASS,"LEFT JOIN from 42,000 assigned users"
+RCT primary combined_var_cm_per_user,"diff=₹-7.4650, p=0.02035","diff=₹-7.4650, p=0.02035","diff=+0.0000, p=-0.00000",PASS,Independent scipy Welch t-test
+Novelty W8 night orders lift (%),-0.0289%,-0.0289%,+0.0000 pp,PASS,"2026-11-16 to 2026-11-22, all 42k users"
+Execute all 12 official SQL queries verbatim,12/12 executed,12/12,0 failed,PASS,All 12 returned >=1 row in DuckDB
+Forecast bottom-up reconciliation (28d),"sum(cities)=14386.48, ALL=14386.48","14,386.48",-0.0000,PASS,forecast_daily_28d.csv
+AI Benchmark (Offline Verified SQL),"n=40, numeric=92.86% (26/28)","n=40, 92.86% (26/28)",0,PASS,evaluations/ai_benchmark_results.csv
+Live OpenAI API evaluation status,NOT_TESTED (no OPENAI_API_KEY),NOT_TESTED,0 (honest),NOT_TESTED,Mocked tests excluded from live evaluation
+All 3 official bonuses implemented & exported,"B1=True, B2=True, B3=True",3/3 complete,0,PASS,"Spillover/Cohort, CFO Simulator, Novelty/HTE"
+Full 1-page CFO Memo separate & embedded in Final PDF,"separate_pages=1, embedded=True, final_pages=14",separate=1p & embedded=True,0,PASS,CFO_Memo.pdf + NightIQ_Final_Report.pdf
+Dashboard night KPIs match independent v1.1,"orders=29343, aov=₹475.08, on_time=80.31%","orders=29343, aov=₹475.08, on_time=80.31%",0,PASS,v_delivered_orders post-launch night
+Repo secrets & row-level data safety audit,"tracked=150, issues=0","0 secrets, 0 row-level data",0,PASS,git ls-files scan across tracked repo

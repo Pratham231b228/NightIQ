@@ -627,7 +627,7 @@ pre.sql {{
 # 1-Page CFO Memo HTML
 # ---------------------------------------------------------------------------
 
-def _build_cfo_memo_html(d: dict[str, Any]) -> str:
+def _cfo_memo_inner_html(d: dict[str, Any]) -> str:
     q6n = d["q6"].loc["night"]
     q6d = d["q6"].loc["day"]
     q7 = d["q7"]
@@ -641,76 +641,63 @@ def _build_cfo_memo_html(d: dict[str, Any]) -> str:
     fc_base_mum = d["fc_prof"].query("scenario == 'revert_fee_constant_demand' and city == 'Mumbai'").iloc[0]
     hyd = q7.loc["Hyderabad"]
     gur = q7.loc["Gurugram"]
-    hyd_gur_share = (float(hyd["total_allocated_cm_inr"]) + float(gur["total_allocated_cm_inr"])) / float(q6n["total_allocated_cm_inr"] if "total_allocated_cm_inr" in q6n else (float(q7["total_allocated_cm_inr"].sum()))) * 100.0
+    hyd_gur_share = (float(hyd["total_allocated_cm_inr"]) + float(gur["total_allocated_cm_inr"])) / float(q7["total_allocated_cm_inr"].sum()) * 100.0
     tot_loss = float(q7["total_allocated_cm_inr"].sum())
 
-    return f"""<!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><title>NightIQ — CFO Decision Memo</title>
-<style>
-{BASE_CSS}
-@page {{ size: A4; margin: 9mm 11mm 9mm 11mm; @bottom-left {{ content: "NightIQ · 1-Page Executive CFO Memo · Zippto Night Owl v1.1"; font-size: 6.8pt; color: {MUTED}; }} @bottom-right {{ content: "Page 1 of 1"; font-size: 6.8pt; color: {MUTED}; }} }}
-@page :first {{ @bottom-left {{ content: "NightIQ · 1-Page Executive CFO Memo · Zippto Night Owl v1.1"; font-size: 6.8pt; color: {MUTED}; }} @bottom-right {{ content: "Page 1 of 1"; font-size: 6.8pt; color: {MUTED}; }} }}
-body {{ font-size: 8.0pt; line-height: 1.30; }}
-h2 {{ font-size: 9.6pt; margin: 7px 0 3px 0; }}
-li {{ margin: 1.2px 0; }}
-table {{ font-size: 7.4pt; margin: 4px 0 5px 0; }}
-th, td {{ padding: 3px 5px; }}
-.kpi-val {{ font-size: 11.8pt; }}
-.kpi {{ padding: 5px 7px; }}
-</style></head><body>
-
-<div style="border-bottom: 3px solid {NAVY}; padding-bottom: 7px; margin-bottom: 9px; display:flex; justify-content:space-between; align-items:flex-end;">
+    return f"""
+<div class="memo-embed" style="font-size:7.9pt; line-height:1.29;">
+<div style="border-bottom: 3px solid {NAVY}; padding-bottom: 6px; margin-bottom: 8px; display:flex; justify-content:space-between; align-items:flex-end;">
   <div>
-    <div style="font-size:7.6pt; color:{BLUE}; font-weight:700; letter-spacing:0.12em; text-transform:uppercase;">EXECUTIVE DECISION MEMORANDUM · NIGHTIQ</div>
-    <div style="font-size:18pt; font-weight:800; color:{NAVY}; margin-top:2px;">Night Delivery Pricing &amp; Footprint Decision</div>
+    <div style="font-size:7.4pt; color:{BLUE}; font-weight:700; letter-spacing:0.12em; text-transform:uppercase;">EXECUTIVE DECISION MEMORANDUM · NIGHTIQ</div>
+    <div style="font-size:17pt; font-weight:800; color:{NAVY}; margin-top:2px;">Night Delivery Pricing &amp; Footprint Decision</div>
   </div>
-  <div style="text-align:right; font-size:7.6pt; color:{SLATE};">
+  <div style="text-align:right; font-size:7.5pt; color:{SLATE};">
     <div><strong>To:</strong> Chief Financial Officer, Zippto</div>
     <div><strong>From:</strong> NightIQ Analytics (Data &amp; Causal Audit)</div>
     <div style="white-space:nowrap;"><strong>Date:</strong> 22 December 2026 &nbsp;|&nbsp; <strong>Data:</strong> v1.1 (Verified)</div>
   </div>
 </div>
 
-<div class="callout" style="border-left: 4.5px solid {RED}; background:{RED_BG}; margin-top:2px; padding:8px 11px;">
-  <div style="font-size:7.3pt; font-weight:700; color:{RED}; text-transform:uppercase; letter-spacing:0.06em;">DECISION RECOMMENDATION</div>
-  <div style="font-size:9.8pt; font-weight:700; color:{NAVY}; margin-top:2px;">
+<div class="callout" style="border-left: 4.5px solid {RED}; background:{RED_BG}; margin-top:2px; padding:7px 10px;">
+  <div style="font-size:7.2pt; font-weight:700; color:{RED}; text-transform:uppercase; letter-spacing:0.06em;">DECISION RECOMMENDATION</div>
+  <div style="font-size:9.5pt; font-weight:700; color:{NAVY}; margin-top:2px;">
     1) End blanket free night delivery immediately (restore ₹25 delivery fee network-wide).<br>
     2) Consolidate low-density night-enabled dark stores in Hyderabad and Gurugram (4→2 pilot or sunset), while retaining Bengaluru and Mumbai under ₹25 pricing.
   </div>
-  <div style="font-size:7.8pt; color:{SLATE}; margin-top:3px;">
+  <div style="font-size:7.6pt; color:{SLATE}; margin-top:3px;">
     <strong>Do NOT scale free-delivery night expansion</strong> using blended 8-week averages. Under the current policy, the 16-store night network projects <strong>{_fmt_inr_lakh(float(fc_all.loc['baseline_observed_policy','projected_allocated_cm_inr']))}</strong> in operating losses over the next 28 days (2026-11-23 to 2026-12-20).
   </div>
 </div>
 
 <div class="kpi-row">
-  <div class="kpi red"><div class="kpi-label">8-Week Night Operating Loss</div><div class="kpi-val">{_fmt_inr_lakh(tot_loss)}</div><div class="kpi-sub">{_fmt_inr(float(q6n['allocated_cm_per_order']))}/order · 29,343 delivered</div></div>
-  <div class="kpi red"><div class="kpi-label">RCT Primary Impact (Day+Night)</div><div class="kpi-val">{_fmt_inr(float(exp_comb['abs_diff']))}/user</div><div class="kpi-sub">95% CI [−₹14.01, −₹1.21] · p=0.0204</div></div>
-  <div class="kpi amber"><div class="kpi-label">Week 8 Fee-Waiver Lift</div><div class="kpi-val">{float(w8_nov['pct_lift']):+.2f}%</div><div class="kpi-sub">Down from +36.57% in W1 · p=0.994</div></div>
-  <div class="kpi green"><div class="kpi-label">28d Forecast (₹25 Fee Scenarios)</div><div class="kpi-val">BLR Profitable</div><div class="kpi-sub">+₹7.0k to +₹46.3k (BE: 37.11/SN)</div></div>
+  <div class="kpi red"><div class="kpi-label">8-Week Night Operating Loss</div><div class="kpi-val" style="font-size:11.6pt;">{_fmt_inr_lakh(tot_loss)}</div><div class="kpi-sub">{_fmt_inr(float(q6n['allocated_cm_per_order']))}/order · 29,343 delivered</div></div>
+  <div class="kpi red"><div class="kpi-label">RCT Primary Impact (Day+Night)</div><div class="kpi-val" style="font-size:11.6pt;">{_fmt_inr(float(exp_comb['abs_diff']))}/user</div><div class="kpi-sub">95% CI [−₹14.01, −₹1.21] · p=0.0204</div></div>
+  <div class="kpi amber"><div class="kpi-label">Week 8 Fee-Waiver Lift</div><div class="kpi-val" style="font-size:11.6pt;">{float(w8_nov['pct_lift']):+.2f}%</div><div class="kpi-sub">Down from +36.57% in W1 · p=0.994</div></div>
+  <div class="kpi green"><div class="kpi-label">28d Forecast (₹25 Fee Scenarios)</div><div class="kpi-val" style="font-size:11.6pt;">BLR Profitable</div><div class="kpi-sub">+₹7.0k to +₹46.3k (BE: 37.11/SN)</div></div>
 </div>
 
-<h2>Exactly Three Main Pieces of Evidence</h2>
+<h2 style="font-size:9.6pt; margin:7px 0 3px 0;">Exactly Three Main Pieces of Evidence</h2>
 
-<div style="margin-bottom:6px; padding:6px 9px; border:1px solid {BORDER}; border-left:3.5px solid {NAVY}; border-radius:3px;">
+<div style="margin-bottom:5px; padding:5.5px 8.5px; border:1px solid {BORDER}; border-left:3.5px solid {NAVY}; border-radius:3px;">
   <strong>Evidence 1 — Fixed Night-Store Costs &amp; Low Density Drive 83.81% of Losses in Two Cities.</strong><br>
   Night orders earn <strong>+{_fmt_inr(float(q6n['variable_cm_per_order']))}/order</strong> variable CM (vs {_fmt_inr(float(q6d['allocated_cm_per_order']))} daytime) but carry <strong>−₹70.23/order</strong> in incremental fixed store cost (16 stores × 56 nights × ₹2,300 = <strong>₹20,60,800</strong>; 0 zero-order store-nights), yielding <strong>{_fmt_inr(float(q6n['allocated_cm_per_order']))}/order</strong> ({_fmt_inr_lakh(tot_loss)} total).
   <strong>Hyderabad</strong> ({_fmt_inr(float(hyd['allocated_cm_per_order']))}/order, 22.59 orders/SN, {_fmt_inr_lakh(float(hyd['total_allocated_cm_inr']))}) and <strong>Gurugram</strong> ({_fmt_inr(float(gur['allocated_cm_per_order']))}/order, 23.39 orders/SN, {_fmt_inr_lakh(float(gur['total_allocated_cm_inr']))}) generate <strong>{hyd_gur_share:.2f}%</strong> of total losses because density sits ~50% below the <strong>47.22 orders/SN</strong> network break-even. Only <strong>1 of 16 stores</strong> (<code>SBEN01</code>, +₹636.62) breaks even.
 </div>
 
-<div style="margin-bottom:6px; padding:6px 9px; border:1px solid {BORDER}; border-left:3.5px solid {RED}; border-radius:3px;">
+<div style="margin-bottom:5px; padding:5.5px 8.5px; border:1px solid {BORDER}; border-left:3.5px solid {RED}; border-radius:3px;">
   <strong>Evidence 2 — Blanket Free Delivery Destroys Margin &amp; Its Demand Lift Decayed to Zero by Week 8.</strong><br>
   Across all <strong>42,000 randomized users</strong> (SRM p=0.3389; 0 fee violations), free delivery lifted 8-week night orders/user by <strong>+{float(exp_n_ord['pct_lift']):.2f}%</strong> (0.7467 vs 0.6501, p=1.66e-10) but cut night variable CM/user by <strong>{_fmt_inr(float(exp_n_cm['abs_diff']))}</strong> (−30.96%, p=5.50e-48) and reduced the <em>primary combined (day+night) variable CM/user</em> by <strong>{_fmt_inr(float(exp_comb['abs_diff']))}</strong> (95% CI [−₹14.01, −₹1.21], p=0.0204).
   Critically, lift exhibited steep <strong>novelty decay</strong>: +36.57% in W1 → <strong>−0.03% in W8</strong> (p=0.994; paired W7–8 vs W1–2 DiD −0.0222 orders/user, p&lt;0.0001). Zero of 16 pre-treatment segments are profitable on night variable CM, and 0/15 interaction tests survive BH-FDR (q&lt;0.05).
 </div>
 
-<div style="margin-bottom:6px; padding:6px 9px; border:1px solid {BORDER}; border-left:3.5px solid {BLUE}; border-radius:3px;">
+<div style="margin-bottom:5px; padding:5.5px 8.5px; border:1px solid {BORDER}; border-left:3.5px solid {BLUE}; border-radius:3px;">
   <strong>Evidence 3 — Even Forward Demand Scenarios Keep HYD/GUR Unprofitable; Fee Reversion Flips BLR Positive.</strong><br>
   Using <code>ridge_weekday_lag</code> (7d ALL WAPE 3.48%, 14d 3.07%, 28d 4.16% — 1 fold only), reconciled 28-day demand (2026-11-23 to 2026-12-20) is <strong>14,386.48 orders</strong> (513.8/day, 32.11/SN vs 47.22 BE). All 4 cities lose money under the current policy ({_fmt_inr_lakh(float(fc_all.loc['baseline_observed_policy','projected_allocated_cm_inr']))} network loss over 28d). Restoring the ₹25 fee lowers break-even from <strong>47.22 → 37.11 orders/SN</strong>: <strong>Bengaluru turns profitable under both demand bounds</strong> (+{_fmt_inr(float(fc_base_blr['projected_allocated_cm_inr']),0)} constant demand; +{_fmt_inr(float(fc_drop_blr['projected_allocated_cm_inr']),0)} full-lift drop), and <strong>Mumbai turns profitable (+{_fmt_inr(float(fc_base_mum['projected_allocated_cm_inr']),0)})</strong> if the W8 null holds. HYD and GUR still lose ~₹1.0L–₹1.2L each per 28 days.
 </div>
 
-<h2>28-Day Actionable Scenarios (Illustrative, NOT Guaranteed Outcomes)</h2>
-<table>
-  <thead><tr><th>Scenario (16 stores unless noted · 28 nights · ₹10.30L fixed)</th><th class="num">Orders</th><th class="num">Orders/SN</th><th class="num">BE / SN</th><th class="num">BLR (₹)</th><th class="num">MUM (₹)</th><th class="num">GUR+HYD (₹)</th><th class="num">Network (₹)</th></tr></thead>
+<h2 style="font-size:9.6pt; margin:7px 0 3px 0;">28-Day Actionable Scenarios (Illustrative, NOT Guaranteed Outcomes)</h2>
+<table style="font-size:7.3pt; margin:3px 0 4px 0;">
+  <thead><tr><th>Scenario (16 stores · 28 nights · ₹10.30L fixed)</th><th class="num">Orders</th><th class="num">Orders/SN</th><th class="num">BE / SN</th><th class="num">BLR (₹)</th><th class="num">MUM (₹)</th><th class="num">GUR+HYD (₹)</th><th class="num">Network (₹)</th></tr></thead>
   <tbody>
     {''.join(
         f'<tr><td>{_esc(label)}</td>'
@@ -734,22 +721,34 @@ th, td {{ padding: 3px 5px; }}
     )}
   </tbody>
 </table>
-<p class="small">Avoidable-cost lever (separate historical 56d simulator): consolidating HYD/GUR 4→2 stores saves ₹2.58L/city in avoidable store-night cost over 56 nights; reaching break-even requires ~50%+ demand transfer plus ₹25 fee or minimum basket guardrails (sub-₹300 night baskets earn −₹2.60/order variable CM).</p>
+<p class="small" style="font-size:7.1pt;">Avoidable-cost lever (separate historical 56d simulator): consolidating HYD/GUR 4→2 stores saves ₹2.58L/city in avoidable store-night cost over 56 nights; reaching break-even requires ~50%+ demand transfer plus ₹25 fee or minimum basket guardrails (sub-₹300 night baskets earn −₹2.60/order variable CM).</p>
 
-<h2>Key Risks, Analytical Caveats &amp; Mitigations</h2>
-<ul>
+<h2 style="font-size:9.6pt; margin:7px 0 3px 0;">Key Risks, Analytical Caveats &amp; Mitigations</h2>
+<ul style="font-size:7.8pt; line-height:1.30;">
   <li><strong>Daytime spillover uncertainty:</strong> Full 8-week daytime ITT is statistically null (<code>day_orders</code> +0.0326, p=0.2752; <code>day_var_cm</code> +₹5.01, p=0.1062). <em>Nonsignificance is not proof of zero effect</em> — 95% CIs span [−0.026, +0.091] orders/user and [−₹1.07, +₹11.09]/user. <em>Mitigation:</em> monitor daytime orders for 4 weeks post-reversion with a holdout cohort.</li>
   <li><strong>SUTVA &amp; store-consolidation transfer risk:</strong> Treatment and control shared dark stores and riders; intermediate demand-transfer assumptions (e.g., 50–60%) are scenario inputs, not RCT-estimated. <em>Mitigation:</em> pilot 4→2 consolidation in one city before rolling out.</li>
   <li><strong>Unlinked refunds &amp; SLA parity:</strong> Refund rows carry standalone <code>order_id</code>s (posting hour ≠ fulfillment hour; night refund rate 3.63% 56d / 3.71% incl. Nov 23 vs day 1.66%), and night uses a 15m SLA (80.31% on-time) vs 10m day (28.35% night at common 10m threshold). <em>Mitigation:</em> add original-order FK linking and evaluate rider capacity before tightening night SLAs.</li>
   <li><strong>Forecast &amp; AI limits:</strong> Only 56 days of post-launch history (1 fold for 28d backtest; 95% PI actual coverage 90.8%). Live OpenAI API is <strong>NOT TESTED</strong> (no key configured); AI Copilot runs on verified Offline SQL (92.9% numeric, 20/20 security probes blocked).</li>
 </ul>
 
-<div style="border-top: 1px solid {BORDER}; padding-top: 6px; margin-top: 8px; display:flex; justify-content:space-between; font-size:7.6pt; color:{SLATE};">
+<div style="border-top: 1px solid {BORDER}; padding-top: 5px; margin-top: 7px; display:flex; justify-content:space-between; font-size:7.4pt; color:{SLATE};">
   <div><strong>Immediate 30-Day Plan:</strong> (1) Revert ₹25 fee · (2) Pilot HYD 4→2 consolidation · (3) Test ₹300 min-basket/MOV fee rule · (4) Link refund FKs</div>
   <div style="text-align:right; white-space:nowrap;"><strong>Live App:</strong> <a href="{STREAMLIT_URL}">nightiq-analytics.streamlit.app</a> &nbsp;|&nbsp; <strong>GitHub:</strong> <a href="{GITHUB_URL}">Pratham231b228/NightIQ</a></div>
 </div>
+</div>"""
 
-</body></html>"""
+
+def _build_cfo_memo_html(d: dict[str, Any]) -> str:
+    return f"""<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>NightIQ — CFO Decision Memo</title>
+<style>
+{BASE_CSS}
+@page {{ size: A4; margin: 9mm 11mm 9mm 11mm; @bottom-left {{ content: "NightIQ · 1-Page Executive CFO Memo · Zippto Night Owl v1.1"; font-size: 6.8pt; color: {MUTED}; }} @bottom-right {{ content: "Page 1 of 1"; font-size: 6.8pt; color: {MUTED}; }} }}
+@page :first {{ @bottom-left {{ content: "NightIQ · 1-Page Executive CFO Memo · Zippto Night Owl v1.1"; font-size: 6.8pt; color: {MUTED}; }} @bottom-right {{ content: "Page 1 of 1"; font-size: 6.8pt; color: {MUTED}; }} }}
+body {{ font-size: 8.0pt; line-height: 1.30; }}
+th, td {{ padding: 3px 5px; }}
+.kpi {{ padding: 5px 7px; }}
+</style></head><body>{_cfo_memo_inner_html(d)}</body></html>"""
 
 
 # ---------------------------------------------------------------------------
@@ -919,6 +918,10 @@ def _build_full_report_html(d: dict[str, Any]) -> str:
     </div>
   </div>
 </div>
+
+<!-- EMBEDDED FULL 1-PAGE CFO DECISION MEMO -->
+<div class="pb"></div>
+{_cfo_memo_inner_html(d)}
 
 <!-- EXECUTIVE SUMMARY & RUBRIC COVERAGE -->
 <div class="pb"></div>
@@ -1286,6 +1289,7 @@ def _verify_and_write_csv(root: Path, d: dict[str, Any], report_pdf: Path, memo_
     checks = [
         ("pdf_final_report_opens", report_pdf.is_file() and rep_pages >= 6, f"pages={rep_pages}, bytes={report_pdf.stat().st_size}"),
         ("pdf_cfo_memo_one_page", memo_pdf.is_file() and memo_pages == 1, f"pages={memo_pages}, bytes={memo_pdf.stat().st_size}"),
+        ("pdf_cfo_memo_embedded", "EXECUTIVE DECISION MEMORANDUM" in rep_text and "Exactly Three Main Pieces of Evidence" in rep_text, "Full 1-page memo embedded as Page 2"),
         ("md_final_report_exists", report_md.is_file() and report_md.stat().st_size > 2000, f"bytes={report_md.stat().st_size}"),
         ("reconcile_q1_delivered", d["deliv_all"] == 316981 and "316,981" in rep_text, f"db={d['deliv_all']}"),
         ("reconcile_q6_night_cm", round(float(d["q6"].loc["night", "allocated_cm_per_order"]), 2) == -21.52 and "21.52" in rep_text, f"db={float(d['q6'].loc['night','allocated_cm_per_order']):.2f}"),

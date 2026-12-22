@@ -271,3 +271,15 @@ Tracks actual AI assistance, human verification, decisions, and errors across th
 
 ### Errors and limitations
 - **Live OpenAI API remains `NOT_TESTED`** (no key configured); automated browser check of `https://nightiq-analytics.streamlit.app/` remains unavailable in this environment (`chrome_devtools` MCP absent).
+
+## Day 6 — Session 2: Final Independent Raw `v1.1` Audit
+
+### AI assistance
+- Created `src/nightiq/final_audit.py` with **zero imports** from NightIQ calculation modules to independently clean raw `data/raw/zippto_night_owl_v1.1/`, recompute Q1–Q12, store-night calendar (`16×56=896`), RCT primary Welch t-test, W8 novelty lift, verbatim execution of all 12 official SQL queries, forecast reconciliation, AI benchmark parity, all 3 bonuses, CFO memo embedding, dashboard KPIs, and Git secret/PII safety.
+- Exported `reports/final_independent_audit.csv` and `reports/final_independent_audit.md`.
+
+### Human verification
+- Audit caught **2 real submission gaps**, both fixed and re-verified:
+  1. Full 1-page CFO Memo was standalone (`CFO_Memo.pdf`) but not yet embedded inside `NightIQ_Final_Report.pdf` → embedded verbatim as Page 2 (`14` pages total) and visually confirmed (`final_report_p02.png`, `final_report_p03.png`).
+  2. `reports/raw_data_profile.csv` contained synthetic sample IDs (`C000000`, `O0070731`, etc.) in `sample_values` → redacted to `[REDACTED_SAMPLE_IDS]`.
+- Re-ran audit: **25/25 `PASS`** (max financial discrepancy `₹0.0043` rounding, SQL verbatim `12/12`, store-night cost `₹0.00`, RCT `diff=+0.0000`, secrets/PII `0 issues`) + **1 honest `NOT_TESTED`** (`Live OpenAI API`).

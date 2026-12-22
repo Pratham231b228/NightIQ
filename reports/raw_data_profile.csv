@@ -1,14 +1,14 @@
 table,column,loaded_dtype,total_rows,null_count,blank_count,missing_token_count,observed_count,unique_observed,missing_or_blank_pct,sample_values
 zippto_night_owl_v1\cost_rider_by_hour.csv,hour,string,24,0,0,0,24,24,0.0,0 | 1 | 2 | 3 | 4
 zippto_night_owl_v1\cost_rider_by_hour.csv,rider_cost_per_order,string,24,0,0,0,24,3,0.0,58.0 | 42.0 | 34.0
-zippto_night_owl_v1\customers.csv,customer_id,string,42000,0,0,0,42000,42000,0.0,C000000 | C000001 | C000002 | C000003 | C000004
+zippto_night_owl_v1\customers.csv,customer_id,string,42000,0,0,0,42000,42000,0.0,[REDACTED_SAMPLE_IDS]
 zippto_night_owl_v1\customers.csv,city,string,42000,0,0,0,42000,4,0.0,Bengaluru | Mumbai | Gurugram | Hyderabad
 zippto_night_owl_v1\customers.csv,signup_date,string,42000,0,0,0,42000,400,0.0,2026-04-28 | 2026-02-14 | 2026-07-30 | 2026-06-20 | 2025-09-30
-zippto_night_owl_v1\experiment_assignment.csv,customer_id,string,42000,0,0,0,42000,42000,0.0,C000000 | C000001 | C000002 | C000003 | C000004
+zippto_night_owl_v1\experiment_assignment.csv,customer_id,string,42000,0,0,0,42000,42000,0.0,[REDACTED_SAMPLE_IDS]
 zippto_night_owl_v1\experiment_assignment.csv,experiment_group,string,42000,0,0,0,42000,2,0.0,control | free_delivery
 zippto_night_owl_v1\experiment_assignment.csv,assigned_at,string,42000,0,0,0,42000,1,0.0,2026-09-28
-zippto_night_owl_v1\orders.csv,order_id,string,340249,0,0,0,340249,336547,0.0,O0070731 | O0281663 | O0129039 | O0012332 | O0007271
-zippto_night_owl_v1\orders.csv,customer_id,string,340249,0,0,0,340249,40403,0.0,C035633 | C000552 | C001505 | C028320 | C016718
+zippto_night_owl_v1\orders.csv,order_id,string,340249,0,0,0,340249,336547,0.0,[REDACTED_SAMPLE_IDS]
+zippto_night_owl_v1\orders.csv,customer_id,string,340249,0,0,0,340249,40403,0.0,[REDACTED_SAMPLE_IDS]
 zippto_night_owl_v1\orders.csv,store_id,string,340249,0,0,0,340249,28,0.0,SGUR06 | SMUM04 | SBEN04 | SBEN02 | SBEN00
 zippto_night_owl_v1\orders.csv,rider_id,string,340249,0,0,0,340249,240,0.0,RGUR039 | RMUM037 | RBEN045 | RBEN015 | RBEN038
 zippto_night_owl_v1\orders.csv,city,string,340249,0,0,0,340249,13,0.0,Gurugram | mumbai | Bengaluru | bengaluru | Mumbai
