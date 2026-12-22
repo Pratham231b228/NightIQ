@@ -20,6 +20,7 @@ for p in (str(SRC_DIR), str(APP_DIR)):
     if p not in sys.path:
         sys.path.insert(0, p)
 
+from components.ai_analyst_tab import render_ai_analyst_tab
 from components.filters import render_sidebar_filters
 from components.forecast_tab import render_forecast_tab
 from components.metrics import fmt_inr, fmt_inr_compact
@@ -244,7 +245,7 @@ def main() -> None:
     store_df = load_stores(filters)
     be_df = load_breakeven(filters)
 
-    tab_exec, tab_prof, tab_sim, tab_exp, tab_cust, tab_fc, tab_dq, tab_bq = st.tabs(
+    tab_exec, tab_prof, tab_sim, tab_exp, tab_cust, tab_fc, tab_ai, tab_dq, tab_bq = st.tabs(
         [
             "Executive Overview",
             "Profitability Intelligence",
@@ -252,6 +253,7 @@ def main() -> None:
             "Experiment Lab",
             "Customer Intelligence",
             "Demand Forecast",
+            "AI Analyst",
             "Data Quality",
             "12 Business Questions",
         ]
@@ -276,6 +278,9 @@ def main() -> None:
 
     with tab_fc:
         render_forecast_tab(load_report_csv)
+
+    with tab_ai:
+        render_ai_analyst_tab(ROOT)
 
     with tab_dq:
         render_data_quality_tab(load_report_csv)

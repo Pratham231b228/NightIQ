@@ -216,3 +216,27 @@ Tracks actual AI assistance, human verification, decisions, and errors across th
 - Executed `06_demand_forecasting.ipynb` cleanly and passed **53/53 pytest tests** (`2m13s`).
 - Selected `ridge_weekday_lag` (7d ALL WAPE `3.48%`, 14d ALL WAPE `3.07%`, 28d ALL WAPE `4.16%`; 1 fold noted as limitation on 28d).
 - Forecasted 28-day reconciled total **`14,386.48` orders** (`2026-11-23` to `2026-12-20`, `32.11`/SN vs `47.22` BE). Documented honest empirical PI coverage (`79.6%` at nominal 80%, `90.8%` at nominal 95%).
+
+## Day 5 — Session 2: GenAI SQL Analyst Copilot (Live OpenAI + Offline Verified SQL)
+
+### AI assistance
+- Created `docs/semantic_metrics.md`, `docs/ai_copilot_methodology.md`, `src/nightiq/sql_validator.py`, `src/nightiq/verified_queries.py`, `src/nightiq/ai_copilot.py`, `app/components/ai_analyst_tab.py`, `tests/test_sql_validator.py`, and `tests/test_ai_copilot.py`.
+- Wired **AI Analyst** as Tab 7 in `app.py` (9 tabs total) and updated `tests/test_app_tabs.py` and `README.md`.
+- Implemented 3-layer defense-in-depth: input prompt-injection/PII guard (`<= 400` chars), SQLGlot DuckDB AST positive allowlist (`21` approved aggregate views, function allowlist, word-boundary keyword checks, `LIMIT <= 200`), and locked aggregate-only in-memory DuckDB sandbox (`enable_external_access=false`, `lock_configuration=true`, `memory_limit='256MB'`, `threads=2`, zero raw rows or PII).
+- Enforced public Live AI session limits (`15` requests, `600` max output tokens, cost tracker) with deterministic **Offline Verified SQL** fallback and honest mode labeling (`Live AI (OpenAI)` vs `Offline Verified SQL`).
+
+### Human verification
+- Caught and fixed two real issues during pre-suite validation:
+  1. `sql_validator.py` falsely blocked the aggregate count column `customers` in `v_agg_customer_repeat_profile` because raw table names and PII column names shared one set; split into `FORBIDDEN_TABLES` and `FORBIDDEN_COLUMNS`, and replaced substring keyword matches (e.g., `"set "`, `"create "`) with word-boundary regex patterns.
+  2. `verified_queries.py` routed `"weekly treatment effects novelty"` to the 6-row summary instead of the 8-week panel (`"weekly"` check added) and now prioritizes `night_orders_per_user` (+14.855% lift) when asked about Q12 / night orders per user.
+- Verified **123/123 pytest tests passed** (`134.93s`; 8 pre-existing `statsmodels` `adfuller` FutureWarnings in `forecasting.py`).
+- Verified local Streamlit `/_stcore/health` returned `ok`.
+- Confirmed `git ls-files data/` tracks only `.gitkeep` files.
+
+### Decisions
+- Grounded numerical answers strictly in returned DuckDB DataFrame rows (`_summarize_grounded_result`).
+- Kept `OPENAI_API_KEY` out of source, UI, logs, and Git; dashboard operates fully without an API key.
+
+### Errors and limitations
+- **Live OpenAI API was NOT tested** in this environment because `OPENAI_API_KEY` is not set and no `.env` file exists. Mocked unit tests verify graceful fallback and error logging for OpenAI exceptions and unsafe LLM-generated SQL.
+- External Streamlit Cloud deployment (`https://share.streamlit.io/`) still requires manual user GitHub OAuth sign-in to complete and verify the public URL.

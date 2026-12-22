@@ -1,4 +1,4 @@
-"""AppTest coverage for all 6 NightIQ dashboard tabs, filters, scope isolation & empty states."""
+"""AppTest coverage for all 9 NightIQ dashboard tabs, filters, scope isolation & empty states."""
 
 from __future__ import annotations
 
@@ -22,6 +22,7 @@ def test_all_six_tabs_render_without_exception() -> None:
         "Experiment Lab",
         "Customer Intelligence",
         "Demand Forecast",
+        "AI Analyst",
         "Data Quality",
         "12 Business Questions",
     ]
