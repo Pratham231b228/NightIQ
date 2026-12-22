@@ -204,3 +204,15 @@ Tracks actual AI assistance, human verification, decisions, and errors across th
 - Shortened `PERIOD_OPTIONS` and `HOUR_BAND_LABELS` in `src/nightiq/dashboard_queries.py`, widened sidebar (`min-width: 280px`), and enabled wrapping on multiselect tags to prevent label truncation.
 - Converted KPI strip in `app/components/metrics.py` from rigid `st.columns(6)` to a responsive CSS Grid (6 → 3 → 2 → 1 columns), added flex-wrapping header, and enabled horizontal scroll on the 7-tab bar.
 - Added explicit HTML-leak regression assertion to `tests/test_app_tabs.py`.
+
+## Day 5 — Session 1: Official 4-Week Night Demand Forecast
+
+### AI assistance
+- Implemented `src/nightiq/forecasting.py`, `notebooks/06_demand_forecasting.ipynb`, `app/components/forecast_tab.py` (Tab 6 — **Demand Forecast**), `tests/test_forecasting.py`, and `reports/forecast_report.md`.
+- Trained strictly on 56 complete post-launch days (`2026-09-28` to `2026-11-22`, `29,343` `DELIVERED` night orders, excluding refund postings).
+- Compared `seasonal_naive_7d`, `ets_simple_level`, `ets_additive_weekly`, and recursive zero-leakage `ridge_weekday_lag` across chronological rolling-origin splits (7d, 14d, 28d) using MAE, RMSE, and WAPE.
+
+### Human verification
+- Executed `06_demand_forecasting.ipynb` cleanly and passed **53/53 pytest tests** (`2m13s`).
+- Selected `ridge_weekday_lag` (7d ALL WAPE `3.48%`, 14d ALL WAPE `3.07%`, 28d ALL WAPE `4.16%`; 1 fold noted as limitation on 28d).
+- Forecasted 28-day reconciled total **`14,386.48` orders** (`2026-11-23` to `2026-12-20`, `32.11`/SN vs `47.22` BE). Documented honest empirical PI coverage (`79.6%` at nominal 80%, `90.8%` at nominal 95%).

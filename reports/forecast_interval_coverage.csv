@@ -1,0 +1,6 @@
+city,model,n_backtest_residuals,residual_sd_orders,empirical_cov_80_pct,empirical_cov_95_pct
+Bengaluru,ridge_weekday_lag,98,12.9,80.6,88.8
+Gurugram,ridge_weekday_lag,98,8.23,69.4,91.8
+Hyderabad,ridge_weekday_lag,98,8.7,70.4,95.9
+Mumbai,ridge_weekday_lag,98,14.68,83.7,90.8
+ALL,ridge_weekday_lag,98,20.76,79.6,90.8

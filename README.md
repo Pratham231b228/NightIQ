@@ -64,10 +64,11 @@ streamlit run app.py
 3. **CFO Simulator** — interactive presets, store consolidation (`avoidable` cost saved), delivery fee, demand transfer, AOV/variable CM, store cost & horizon sliders, CM waterfall bridge, 2D sensitivity heatmap, and CSV export.
 4. **Experiment Lab** — full 42,000-user RCT scope (unaffected by order-only filters), SRM, baseline SMD, forest plots/CIs, weekly novelty decay, exploratory HTE.
 5. **Customer Intelligence** — causal ITT daytime spillover (all 42,000 users) vs observational W1–2 fixed-landmark cohort retention & repeat cross-shop profile.
-6. **Data Quality** — raw-to-clean reconciliation funnel, cleaning audit, DQ01–DQ08, DuckDB validations (`22/22`), `v1` vs `v1.1` checksum parity.
-7. **12 Business Questions** — fixed official `v1.1` answers with expandable DuckDB SQL.
+6. **Demand Forecast** — official 28-day forecast (`2026-11-23` to `2026-12-20`) with 80%/95% prediction intervals, rolling-origin backtests (7/14/28d), coverage check, and break-even gaps.
+7. **Data Quality** — raw-to-clean reconciliation funnel, cleaning audit, DQ01–DQ08, DuckDB validations (`22/22`), `v1` vs `v1.1` checksum parity.
+8. **12 Business Questions** — fixed official `v1.1` answers with expandable DuckDB SQL.
 
-*(Forecasting & GenAI Copilot reserved for Day 5.)*
+*(GenAI SQL Analyst Copilot reserved for Day 5 Session 2.)*
 
 Copy `.env.example` to `.env` and add `OPENAI_API_KEY` before running GenAI copilot features.
 

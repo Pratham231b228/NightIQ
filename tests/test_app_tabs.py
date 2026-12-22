@@ -21,6 +21,7 @@ def test_all_six_tabs_render_without_exception() -> None:
         "CFO Simulator",
         "Experiment Lab",
         "Customer Intelligence",
+        "Demand Forecast",
         "Data Quality",
         "12 Business Questions",
     ]
