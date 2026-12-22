@@ -1,0 +1,17 @@
+check,passed,detail
+pdf_final_report_opens,True,"pages=13, bytes=773226"
+pdf_cfo_memo_one_page,True,"pages=1, bytes=138479"
+md_final_report_exists,True,bytes=18168
+reconcile_q1_delivered,True,db=316981
+reconcile_q6_night_cm,True,db=-21.52
+reconcile_q6_day_cm,True,db=97.17
+reconcile_q7_hyderabad,True,db=-52.14
+reconcile_store_nights,True,"sn=896, zero_sn=0, fixed=2060800.00"
+reconcile_q8_repeat,True,db=85.72%
+reconcile_q12_lift,True,exp=14.8550%
+reconcile_primary_rct,True,exp=-7.4650
+reconcile_forecast_total,True,ridge_weekday_lag 28d total
+reconcile_12_sql_appendix,True,Q1-Q12 headings + SQL in Appendix A
+honesty_live_openai_disclosed,True,No key configured; honestly disclosed
+honesty_spillover_caveat,True,Nonsignificant != zero effect
+links_github_and_streamlit,True,Public URLs present

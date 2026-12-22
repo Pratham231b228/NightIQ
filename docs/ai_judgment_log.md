@@ -258,3 +258,16 @@ Tracks actual AI assistance, human verification, decisions, and errors across th
 ### Errors and limitations
 - **Live OpenAI mode remains `NOT_TESTED`** (no `OPENAI_API_KEY` configured; mocked OpenAI tests are never reported as real API benchmarks).
 - Automated browser inspection of the existing public deployment `https://nightiq-analytics.streamlit.app/` is unavailable in this environment (`chrome_devtools` MCP absent); manual confirmation of redeployed tabs and optional Secrets setup is noted in `README.md`.
+
+## Day 6 — Session 1: Final Submission Report & 1-Page CFO Memo
+
+### AI assistance
+- Created `src/nightiq/final_report.py` generating `reports/NightIQ_Final_Report.pdf` (13 pages, cover + M1–M7 + all 3 bonuses + 6 inline vector SVG charts + Appendix A with all 12 SQL queries), `reports/CFO_Memo.pdf` (strictly 1 page, decision + exactly 3 pieces of evidence + 28d scenarios + risks), `reports/NightIQ_Final_Report.md`, and `reports/submission_verification.csv`.
+- Rendered PDFs via headless Microsoft Edge (`--print-to-pdf --no-pdf-header-footer`) and installed `pymupdf` (dev-only; runtime `requirements.txt` unchanged) to verify PDF integrity and render every single page to PNG for visual inspection.
+
+### Human verification
+- Visually inspected **all rendered pages** of both PDFs (`1` CFO Memo page + `13` Final Report pages). Caught and fixed: (1) initial `CFO_Memo.pdf` overflow to 2 pages, (2) City CM chart bottom note overlapping `₹0` tick, (3) Basket chart legend overlapping title, (4) Novelty chart bottom note crowding W7–W8 dates, (5) clipped right edge of AI Benchmark chart title, (6) orphan 1-line spillover onto page 8 and empty page 9, (7) unescaped backticks in Section 8 note. Re-rendered and confirmed spotless layout.
+- Passed **16/16** automated checks in `reports/submission_verification.csv` (PDF openability, 1-page memo check, exact DuckDB/CSV reconciliation for Q1/Q6/Q7/Q8/Q12/store-nights/forecast, Q1–Q12 Appendix A presence, honest `NOT_TESTED` Live OpenAI disclosure, nonsignificant-spillover caveat, and public GitHub/Streamlit links).
+
+### Errors and limitations
+- **Live OpenAI API remains `NOT_TESTED`** (no key configured); automated browser check of `https://nightiq-analytics.streamlit.app/` remains unavailable in this environment (`chrome_devtools` MCP absent).
