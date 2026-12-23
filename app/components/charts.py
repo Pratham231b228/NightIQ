@@ -73,7 +73,7 @@ def chart_city_profitability(df: pd.DataFrame, fixed_applicable: bool) -> go.Fig
             x=df["city"],
             y=df[metric_col],
             marker_color=colors,
-            text=[f"₹{v:,.2f}" for v in df[metric_col]],
+            text=[f"−₹{abs(v):,.2f}" if v < 0 else f"₹{v:,.2f}" for v in df[metric_col]],
             textposition="outside",
             cliponaxis=False,
             hovertemplate="%{x}<br>" + label + ": ₹%{y:,.2f}<extra></extra>",
@@ -134,7 +134,12 @@ def chart_day_night_waterfall(df: pd.DataFrame) -> go.Figure:
             measure=["absolute", "relative", "relative", "relative", "relative", "relative", "total"],
             x=steps_x,
             y=steps_y,
-            text=[f"₹{v:+.2f}" if 0 < i < 6 else f"₹{v:.2f}" for i, v in enumerate(steps_y)],
+            text=[
+                (f"−₹{abs(v):.2f}" if v < 0 else f"+₹{v:.2f}")
+                if 0 < i < 6
+                else (f"−₹{abs(v):.2f}" if v < 0 else f"₹{v:.2f}")
+                for i, v in enumerate(steps_y)
+            ],
             textposition="outside",
             cliponaxis=False,
             increasing=dict(marker=dict(color=GREEN)),

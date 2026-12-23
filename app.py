@@ -164,7 +164,13 @@ def load_breakeven(f: DashboardFilters) -> pd.DataFrame:
 
 @st.cache_data(ttl=300)
 def load_report_csv(name: str) -> pd.DataFrame:
-    path = ROOT / "reports" / name
+    path = ROOT / "reports" / Path(name).name
+    return pd.read_csv(path) if path.is_file() else pd.DataFrame()
+
+
+@st.cache_data(ttl=300)
+def load_eval_csv(name: str) -> pd.DataFrame:
+    path = ROOT / "evaluations" / Path(name).name
     return pd.read_csv(path) if path.is_file() else pd.DataFrame()
 
 
@@ -280,7 +286,7 @@ def main() -> None:
         render_forecast_tab(load_report_csv)
 
     with tab_ai:
-        render_ai_analyst_tab(ROOT)
+        render_ai_analyst_tab(ROOT, load_report_csv, load_eval_csv)
 
     with tab_dq:
         render_data_quality_tab(load_report_csv)

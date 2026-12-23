@@ -275,6 +275,13 @@ def render_cfo_simulator_tab(load_csv: Callable[[str], pd.DataFrame]) -> None:
         )
     )
 
+    if active_stores == 0:
+        st.info(
+            f"Full night shutdown selected (0 active stores in {scope}): 0 orders can be fulfilled, "
+            f"fixed night-store cost drops to ₹0, and {fmt_inr_compact(sim_res['avoidable_fixed_cost_saved_inr'])} "
+            f"is avoided versus the baseline."
+        )
+
     delta_vs_base = sim_res["total_allocated_cm_inr"] - baseline_res["total_allocated_cm_inr"]
     k1, k2, k3, k4, k5 = st.columns(5)
     k1.metric(

@@ -48,8 +48,14 @@ def simulate_night_profitability(params: SimulationParams) -> dict[str, Any]:
     active_fraction = params.active_stores / params.baseline_stores
     closed_stores = params.baseline_stores - params.active_stores
 
-    # Retained volume under store consolidation + demand multiplier
-    volume_retention = active_fraction + (1.0 - active_fraction) * params.retain_closed_store_demand_share
+    # Retained volume under store consolidation + demand multiplier.
+    # If all night stores are closed (active_stores == 0), zero orders can be fulfilled —
+    # closed-store demand cannot transfer to non-existent open stores.
+    volume_retention = (
+        0.0
+        if params.active_stores == 0
+        else active_fraction + (1.0 - active_fraction) * params.retain_closed_store_demand_share
+    )
     sim_orders = params.baseline_orders * volume_retention * params.demand_multiplier
 
     fee_delta = (

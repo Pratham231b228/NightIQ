@@ -54,7 +54,9 @@ class DashboardFilters:
 
     @property
     def includes_launch_dates(self) -> bool:
-        return self.date_end >= LAUNCH_START and self.date_start <= LAUNCH_END
+        start = self.date_start or "2026-08-03"
+        end = self.date_end or LAUNCH_END
+        return end >= LAUNCH_START and start <= LAUNCH_END
 
 
 def open_readonly_connection(project_root: Path | None = None) -> duckdb.DuckDBPyConnection:
@@ -109,7 +111,7 @@ def _in_clause(col: str, values: tuple[str, ...], params: list[Any]) -> str:
 
 def _build_order_where(f: DashboardFilters, alias: str = "o") -> tuple[str, list[Any]]:
     clauses: list[str] = [f"{alias}.order_date_ist BETWEEN ? AND ?"]
-    params: list[Any] = [f.date_start, f.date_end]
+    params: list[Any] = [f.date_start or "2026-08-03", f.date_end or LAUNCH_END]
     if f.cities:
         clauses.append(_in_clause(f"{alias}.city", f.cities, params))
     if f.hour_bands:
@@ -126,7 +128,7 @@ def _build_order_where(f: DashboardFilters, alias: str = "o") -> tuple[str, list
 def _build_ledger_where(f: DashboardFilters) -> tuple[str, list[Any]]:
     """Build filter SQL for store-night ledger (city, store, date, week only)."""
     clauses: list[str] = ["l.order_date_ist BETWEEN ? AND ?"]
-    params: list[Any] = [f.date_start, f.date_end]
+    params: list[Any] = [f.date_start or "2026-08-03", f.date_end or LAUNCH_END]
     if f.cities:
         clauses.append(_in_clause("l.city", f.cities, params))
     if f.stores:

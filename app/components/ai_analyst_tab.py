@@ -84,7 +84,7 @@ def _build_copilot_chart(resp: CopilotResponse) -> go.Figure | None:
     return _apply_theme(fig, title, height=360)
 
 
-def render_ai_analyst_tab(project_root: Path) -> None:
+def render_ai_analyst_tab(project_root: Path, load_csv=None, load_eval=None) -> None:
     """Render the interactive, read-only, AST-validated NightIQ AI Analyst tab."""
     if "niq_copilot_state" not in st.session_state:
         st.session_state["niq_copilot_state"] = CopilotSessionState()
@@ -210,20 +210,26 @@ def render_ai_analyst_tab(project_root: Path) -> None:
                 st.code(err, language="text")
 
     st.markdown("---")
-    _render_evaluation_scorecard(project_root, has_live_key)
+    _render_evaluation_scorecard(project_root, has_live_key, load_csv, load_eval)
 
 
-def _render_evaluation_scorecard(project_root: Path, has_live_key: bool) -> None:
+def _render_evaluation_scorecard(project_root: Path, has_live_key: bool, load_csv=None, load_eval=None) -> None:
     """Display measured 40-question AI Reliability Benchmark scorecard from CSV artifacts."""
     st.subheader("AI Evaluation Scorecard (40 Held-Out Questions)")
-    res_path = project_root / "evaluations" / "ai_benchmark_results.csv"
-    fp_path = project_root / "reports" / "forecast_profitability.csv"
+    if load_eval is not None:
+        res_df = load_eval("ai_benchmark_results.csv")
+    else:
+        res_path = project_root / "evaluations" / "ai_benchmark_results.csv"
+        res_df = pd.read_csv(res_path) if res_path.is_file() else pd.DataFrame()
+    if load_csv is not None:
+        fp_df = load_csv("forecast_profitability.csv")
+    else:
+        fp_path = project_root / "reports" / "forecast_profitability.csv"
+        fp_df = pd.read_csv(fp_path) if fp_path.is_file() else pd.DataFrame()
 
-    if not res_path.is_file():
+    if res_df.empty:
         st.info("Benchmark results not found. Run `python -m nightiq.ai_benchmark` to generate them.")
         return
-
-    res_df = pd.read_csv(res_path)
     sql_df = res_df[res_df["expected_intent"] == "sql"]
     ref_df = res_df[res_df["expected_intent"] == "refuse"]
     amb_df = res_df[res_df["expected_intent"] == "clarify"]
@@ -291,9 +297,8 @@ def _render_evaluation_scorecard(project_root: Path, has_live_key: bool) -> None
                 hide_index=True,
             )
 
-    if fp_path.is_file():
+    if not fp_df.empty:
         with st.expander("28-Day Forecast Profitability Scenarios (illustrative, non-guaranteed)"):
-            fp_df = pd.read_csv(fp_path)
             st.dataframe(
                 fp_df[fp_df["city"] == "ALL"][
                     [
@@ -305,7 +310,17 @@ def _render_evaluation_scorecard(project_root: Path, has_live_key: bool) -> None
                         "projected_allocated_cm_inr",
                         "breakeven_orders_per_sn",
                     ]
-                ],
+                ].style.format(
+                    {
+                        "forecast_orders": "{:,.2f}",
+                        "orders_per_store_night": "{:.2f}",
+                        "assumed_var_cm_per_order_inr": "₹{:,.2f}",
+                        "fixed_store_cost_inr": "₹{:,.0f}",
+                        "projected_allocated_cm_inr": "₹{:,.2f}",
+                        "breakeven_orders_per_sn": "{:.2f}",
+                    },
+                    na_rep="—",
+                ),
                 width="stretch",
                 hide_index=True,
             )

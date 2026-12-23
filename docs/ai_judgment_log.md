@@ -306,3 +306,12 @@ Tracks actual AI assistance, human verification, decisions, and errors across th
 - Verified zero customer/order/rider IDs (`C0XXXXX`, `O0XXXXXX`, `RXXX###`) and zero secrets appear in either document.
 - Cross-checked all headline figures against `NightIQ_Final_Report.pdf`, `CFO_Memo.pdf`, and `final_independent_audit.csv`. No code, financial calculations, or submission portals were modified.
 - **Live Cloud Verification (2026-12-22):** Verified all 9/9 tabs locally via end-to-end `AppTest` (including CFO Simulator preset update `−₹6.32L → −₹3.56L` and live AI Analyst click returning 4 rows), and **user manually confirmed all 9 tabs work in incognito** at https://nightiq-analytics.streamlit.app/. `Live OpenAI API` remains **`NOT_TESTED`** (no API key configured).
+
+## Post-Audit Production-Readiness & Usability QA (2026-12-23)
+
+### AI assistance
+- Executed full functional/filter/empty-state/boundary/performance QA audit and wrote `docs/DASHBOARD_QA_REPORT.md` + `tests/test_dashboard_qa_regressions.py`.
+
+### Human verification
+- Caught and fixed **4 genuine issues**: (1) `simulator.py` `active_stores=0` with `transfer>0` returned `14,671.5` phantom orders / `+₹9.12L` profit; (2) `dashboard_queries.py` raised `TypeError` when `date_start=None`; (3) `filters.py` lacked a **Reset Filters** button & stale-store pruning; (4) UI polish — moved **Executive Insight & Recommendation** above KPI strip, standardized `−₹` sign on bar/waterfall labels, formatted currency/% tables (`q7`, `sla`, `ref_sens`, `fp_df`), added explicit *"nonsignificance is not proof of zero effect"* caveat on Customer Intelligence tab, and cached Tab 7 CSV reads via path-safe `load_report_csv`/`load_eval_csv`.
+- Full `pytest -v` passed **131/131** (`176.38s`; canonical financial results unchanged). Committed without fabricating timings or auto-submitting.

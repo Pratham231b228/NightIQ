@@ -36,6 +36,10 @@ def render_executive_overview(
     be_df: pd.DataFrame,
     recommendation: str,
 ) -> None:
+    st.markdown(
+        f'<div class="niq-callout"><strong>Executive Insight &amp; Recommendation:</strong> {recommendation}</div>',
+        unsafe_allow_html=True,
+    )
     render_kpi_strip(kpis)
     if kpis["fixed_cost_applicable"]:
         st.caption(
@@ -46,11 +50,6 @@ def render_executive_overview(
         )
     else:
         st.info(kpis["fixed_cost_reason"])
-
-    st.markdown(
-        f'<div class="niq-callout"><strong>Executive Insight &amp; Recommendation:</strong> {recommendation}</div>',
-        unsafe_allow_html=True,
-    )
 
     c1, c2 = st.columns(2)
     with c1:
@@ -186,16 +185,72 @@ def render_profitability_tab(
     sc1, sc2 = st.columns(2)
     with sc1:
         if not q7.empty:
-            st.dataframe(q7, width="stretch", hide_index=True)
+            st.dataframe(
+                q7.style.format(
+                    {
+                        "night_delivered_orders": "{:,.0f}",
+                        "orders_per_store_night": "{:.2f}",
+                        "aov_gmv": "₹{:,.2f}",
+                        "avg_discount": "₹{:,.2f}",
+                        "avg_delivery_fee": "₹{:,.2f}",
+                        "total_variable_cm_inr": "₹{:,.2f}",
+                        "total_fixed_cost_inr": "₹{:,.2f}",
+                        "total_allocated_cm_inr": "₹{:,.2f}",
+                        "variable_cm_per_order": "₹{:,.2f}",
+                        "allocated_cm_per_order": "₹{:,.2f}",
+                        "breakeven_orders_per_store_night": "{:.2f}",
+                        "extra_orders_needed_per_store_night": "{:.2f}",
+                        "pct_positive_variable_cm_orders": "{:.2f}%",
+                    },
+                    na_rep="—",
+                ),
+                width="stretch",
+                hide_index=True,
+            )
     with sc2:
         if not sla.empty:
-            st.dataframe(sla, width="stretch", hide_index=True)
+            st.dataframe(
+                sla.style.format(
+                    {
+                        "delivered_orders": "{:,.0f}",
+                        "avg_promised_min": "{:.1f}m",
+                        "avg_delivered_min": "{:.2f}m",
+                        "p50_delivered_min": "{:.1f}m",
+                        "p90_delivered_min": "{:.1f}m",
+                        "p95_delivered_min": "{:.1f}m",
+                        "on_time_actual_sla_pct": "{:.2f}%",
+                        "on_time_10m_pct": "{:.2f}%",
+                        "on_time_12m_pct": "{:.2f}%",
+                        "on_time_15m_pct": "{:.2f}%",
+                    },
+                    na_rep="—",
+                ),
+                width="stretch",
+                hide_index=True,
+            )
             st.caption("Night uses a 15m promised SLA vs 10m day SLA. At a common 10m threshold, Night = 28.35% vs Day = 66.58%.")
 
     st.subheader("Refund-Posting Sensitivity (56-Day vs Trailing 2026-11-23)")
     ref_sens = load_csv("refund_sensitivity_56d_vs_trailing.csv")
     if not ref_sens.empty:
-        st.dataframe(ref_sens, width="stretch", hide_index=True)
+        st.dataframe(
+            ref_sens.style.format(
+                {
+                    "delivered_orders": "{:,.0f}",
+                    "delivered_gmv_inr": "₹{:,.2f}",
+                    "ref_count_56": "{:,.0f}",
+                    "ref_gmv_56_inr": "₹{:,.2f}",
+                    "ref_rate_56_pct": "{:.2f}%",
+                    "ref_count_incl_trail": "{:,.0f}",
+                    "ref_gmv_incl_trail_inr": "₹{:,.2f}",
+                    "ref_rate_incl_trail_pct": "{:.2f}%",
+                    "gm_impact_per_delivered_order_inr": "₹{:,.2f}",
+                },
+                na_rep="—",
+            ),
+            width="stretch",
+            hide_index=True,
+        )
         st.caption(
             "Note: Refund posting timestamps spill past midnight into closed hours and 2026-11-23; "
             "they do NOT identify original fulfillment hour."
@@ -359,7 +414,10 @@ def render_customer_intelligence(load_csv: Callable[[str], pd.DataFrame]) -> Non
 
     st.subheader("1. Randomized Daytime Spillover (Causal ITT — All 42,000 Users)")
     st.dataframe(spill_df, width="stretch", hide_index=True)
-    st.caption("No statistically significant daytime halo or cannibalization detected (all 95% CIs cross zero; full 8-week day orders p=0.2752, day CM p=0.1062).")
+    st.caption(
+        "No statistically significant daytime halo or cannibalization detected (all 95% CIs cross zero; full 8-week day orders p=0.2752, day CM p=0.1062). "
+        "Nonsignificance is not proof of zero effect — the 95% CIs still allow modest positive or slightly negative effects."
+    )
 
     st.subheader("2. Fixed-Landmark Habit Cohort (W1–2 Night Buyers Followed W3–W8 — Observational)")
     fig_ret = go.Figure()
