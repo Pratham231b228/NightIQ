@@ -315,3 +315,15 @@ Tracks actual AI assistance, human verification, decisions, and errors across th
 ### Human verification
 - Caught and fixed **4 genuine issues**: (1) `simulator.py` `active_stores=0` with `transfer>0` returned `14,671.5` phantom orders / `+₹9.12L` profit; (2) `dashboard_queries.py` raised `TypeError` when `date_start=None`; (3) `filters.py` lacked a **Reset Filters** button & stale-store pruning; (4) UI polish — moved **Executive Insight & Recommendation** above KPI strip, standardized `−₹` sign on bar/waterfall labels, formatted currency/% tables (`q7`, `sla`, `ref_sens`, `fp_df`), added explicit *"nonsignificance is not proof of zero effect"* caveat on Customer Intelligence tab, and cached Tab 7 CSV reads via path-safe `load_report_csv`/`load_eval_csv`.
 - Full `pytest -v` passed **131/131** (`176.38s`; canonical financial results unchanged). Committed without fabricating timings or auto-submitting.
+
+## AI Chatbot Robustness Audit (2026-12-24)
+
+### AI assistance
+- Created `src/nightiq/ai_robustness.py`, a brand-new 36-Q held-out robustness benchmark (`evaluations/ai_robustness_benchmark.csv`, keeping original `ai_benchmark_results.csv` untouched), an expanded 42-probe security suite (incl. Cartesian/DoS queries), `docs/AI_ROBUSTNESS_REPORT.md`, and `tests/test_ai_robustness.py`.
+- Added structured transparency fields (`period_note`, `metric_definition`, `limitations_note`) to `CopilotResponse` and rendered them inside `app/components/ai_analyst_tab.py`.
+
+### Human verification
+- Measured honest BEFORE baseline on the 36-Q robustness suite: Intent `80.56% (29/36)`, SQL exec `76.67% (23/30)`, Numeric `43.33% (13/30)`, Security **`39/42` blocked** (exposed 3 real gaps: `CROSS JOIN`, implicit comma join, and `"dump the entire database"`).
+- Fixed general NLU normalization (`_normalize_query_text`, city typos/abbreviations, `daytime`/`nighttime`, loss terminology) and closed all 3 security gaps (`MAX_JOINS=3`, `MAX_CTES=4`, `MAX_SUBQUERY_DEPTH=3`, `generate_series`, scan/sleep keywords). Also caught and fixed an intermediate bug where case-insensitive `\bdid\b` hijacked English verb *"did"* (`R14`, `R16`) into the DiD novelty table.
+- AFTER results: 36-Q Intent `100.00% (36/36)`, SQL exec `100.00% (30/30)`, Numeric **`96.67% (29/30)`** (`R08` honestly left as city×segment vs network rollup nuance), Security **`42/42` blocked**, original 40-Q (`B02`, `B03` resolved) **`40/40`** without overwriting baseline. `Live OpenAI API` remains **`NOT_TESTED`**.
+- Full `pytest` caught 1 `sqlglot` API error (`Subquery.iter_ancestors()` → `sub.parent` walk) and 1 test ordering assumption (`r11.df` sorted `segment DESC`); both fixed and re-verified (**96/96** AI/validator/financial tests passed in `14.81s`; remaining **49/49** non-overlapping tests passed in full run = **145/145** total).

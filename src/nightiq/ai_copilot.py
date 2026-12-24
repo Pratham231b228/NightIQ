@@ -63,6 +63,9 @@ class CopilotResponse:
     x_col: str | None = None
     y_col: str | None = None
     fallback_reason: str | None = None
+    period_note: str = "2026-09-28 to 2026-11-22 (56 launch nights, Asia/Kolkata) unless SQL specifies otherwise"
+    metric_definition: str = "Derived from canonical v1.1 DuckDB aggregate views (zero raw rows/PII)"
+    limitations_note: str = "Observational breakdowns are non-causal; refund postings lack original-order FK links."
 
 
 def _get_api_key() -> str | None:
@@ -105,6 +108,52 @@ Few-shot examples (use exact view names):
 - Q7 Worst city night CM -> SELECT city, allocated_cm_per_order, breakeven_orders_per_store_night FROM v_agg_city_night_economics ORDER BY allocated_cm_per_order ASC
 - Q12 Experiment lift -> SELECT metric, free_delivery_value, control_value, pct_lift, p_value FROM v_agg_experiment_effects WHERE metric='night_orders_per_user'
 """
+
+
+def _infer_transparency_metadata(template_name: str | None, scope_note: str) -> tuple[str, str, str]:
+    """Attach canonical period, metric definition, and limitation text for answer transparency."""
+    t = (template_name or "").lower()
+    if "forecast" in t:
+        return (
+            "2026-11-23 to 2026-12-20 (28-day forecast; trained on 2026-09-28 to 2026-11-22)",
+            "Bottom-up reconciled ridge_weekday_lag daily DELIVERED night orders (00:00–03:59 IST).",
+            "Policy continuation baseline; 28d backtest has 1 fold only; 95% PI actual coverage is 90.8%.",
+        )
+    if "novelty" in t or "exp" in t or "q12" in t or "spillover" in t or "segment" in t:
+        return (
+            "2026-09-28 to 2026-11-22 (8 launch weeks, N=42,000 randomized users)",
+            "Customer-level ITT (LEFT JOIN retaining zero-order users; 5,000 cluster bootstrap reps).",
+            "Shared stores/riders (SUTVA); binary ₹0 vs ₹25 fee only; nonsignificant spillover ≠ zero effect.",
+        )
+    if "repeat" in t or "cohort" in t:
+        return (
+            "2026-09-28 to 2026-11-22 (8 launch weeks)",
+            "Night repeat rate = users w/ >=2 delivered night orders / night buyers; retention = Wilson 95% CI.",
+            "OBSERVATIONAL (post-treatment conditioning) — reflects selection, not causal habit formation.",
+        )
+    if "refund" in t:
+        return (
+            "2026-09-28 to 2026-11-22 (plus trailing 2026-11-23 comparison)",
+            "Refund rate = ABS(SUM(refunded GMV)) / SUM(delivered GMV) × 100.",
+            "Refund rows have standalone order_ids; posting timestamps do NOT identify original fulfillment hour.",
+        )
+    if "sla" in t:
+        return (
+            "2026-09-28 to 2026-11-22 (DELIVERED orders, IST)",
+            "On-time % = share with delivered_minutes <= promised_minutes (15m night SLA, 10m day SLA).",
+            "Night SLA is 5m looser than Day; compare on common 10m threshold (Night 28.35% vs Day 66.58%).",
+        )
+    if "q6" in t or "q7" in t or "store" in t or "basket" in t or "hourly" in t or "weekly" in t or "q4" in t:
+        return (
+            "2026-09-28 to 2026-11-22 (56 launch nights, 896 store-nights, IST)",
+            "Var CM = 0.22×(GMV−discount)+fee−rider(₹58/42/34)−₹7; Alloc CM subtracts ₹2,300/night store cost.",
+            "Non-randomized observational breakdown; fixed cost applies to night 00:00–03:59 IST only.",
+        )
+    return (
+        scope_note,
+        "Canonical Zippto Night Owl v1.1 metric from locked aggregate DuckDB sandbox.",
+        "Live OpenAI API is NOT_TESTED when no API key is configured; offline templates cover verified scopes.",
+    )
 
 
 def _summarize_grounded_result(df: pd.DataFrame, interpretation: str) -> str:
@@ -256,6 +305,7 @@ def answer_question(
             fallback_reason=fallback_reason,
         )
 
+    period_note, metric_def, lim_note = _infer_transparency_metadata(route.template_name, route.scope_note)
     return CopilotResponse(
         mode="Offline Verified SQL",
         status="ok",
@@ -267,4 +317,7 @@ def answer_question(
         x_col=route.x_col,
         y_col=route.y_col,
         fallback_reason=fallback_reason,
+        period_note=period_note,
+        metric_definition=metric_def,
+        limitations_note=lim_note,
     )

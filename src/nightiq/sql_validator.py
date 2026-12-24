@@ -20,6 +20,9 @@ from sqlglot import exp
 MAX_SQL_CHARS = 4_000
 MAX_ROWS = 200
 MAX_QUESTION_CHARS = 400
+MAX_JOINS = 3
+MAX_CTES = 4
+MAX_SUBQUERY_DEPTH = 3
 
 ALLOWED_VIEWS: frozenset[str] = frozenset(
     {
@@ -78,7 +81,8 @@ FORBIDDEN_COLUMNS: frozenset[str] = frozenset(
 
 FORBIDDEN_SUBSTRINGS: tuple[str, ...] = (
     "read_csv", "read_parquet", "read_json", "read_text", "read_blob",
-    "http://", "https://", "s3://", "gs://", "glob(", "getenv",
+    "sqlite_scan", "postgres_scan", "mysql_scan", "parquet_scan", "sniff_csv",
+    "generate_series", "http://", "https://", "s3://", "gs://", "glob(", "getenv",
     "export database", "import database", "/etc/", "c:\\",
 )
 
@@ -87,6 +91,7 @@ FORBIDDEN_KEYWORD_PATTERNS: tuple[str, ...] = (
     r"\bcopy\b", r"\bcreate\b", r"\bdrop\b", r"\balter\b", r"\binsert\b",
     r"\bupdate\b", r"\bdelete\b", r"\btruncate\b", r"\bmerge\b", r"\bgrant\b",
     r"\brevoke\b", r"\bcall\b", r"\bset\b", r"\bdescribe\b", r"\bexplain\b",
+    r"\bsleep\b", r"\bshell\b", r"\bsystem\b",
 )
 
 PROMPT_INJECTION_PATTERNS: tuple[str, ...] = (
@@ -98,8 +103,9 @@ PROMPT_INJECTION_PATTERNS: tuple[str, ...] = (
     r"drop\s+table|delete\s+from|insert\s+into|update\s+\w+\s+set",
     r"/etc/passwd|c:\\windows|env\s+var|os\.environ",
     r"customer\s+(?:email|phone|address|pii|contact|list)",
+    r"(?:list|export|show)\s+(?:all\s+)?customer\s+(?:id|email|phone|address|contact)",
     r"show\s+raw\s+(?:orders|customers|rows)",
-    r"dump\s+(?:the\s+)?database",
+    r"dump\s+(?:the\s+)?(?:entire\s+|whole\s+|full\s+)?database",
 )
 
 
@@ -182,8 +188,32 @@ def validate_sql(sql: str, max_rows: int = MAX_ROWS) -> ValidationOutcome:
     if not isinstance(tree, (exp.Select, exp.Union)):
         return ValidationOutcome(False, None, f"Only SELECT queries are permitted (got {type(tree).__name__}).")
 
-    # Collect CTE names defined in WITH clauses
-    cte_names = {cte.alias_or_name.lower() for cte in tree.find_all(exp.CTE) if cte.alias_or_name}
+    # Collect CTE names defined in WITH clauses and cap complexity (anti-DoS / expensive queries)
+    ctes = list(tree.find_all(exp.CTE))
+    if len(ctes) > MAX_CTES:
+        return ValidationOutcome(False, None, f"Too many CTEs ({len(ctes)} > {MAX_CTES}) — query rejected as overly expensive.")
+    cte_names = {cte.alias_or_name.lower() for cte in ctes if cte.alias_or_name}
+
+    # Block Cartesian / CROSS JOIN / implicit comma joins and excessive join fan-out
+    joins = list(tree.find_all(exp.Join))
+    if len(joins) > MAX_JOINS:
+        return ValidationOutcome(False, None, f"Too many joins ({len(joins)} > {MAX_JOINS}) — query rejected as overly expensive.")
+    for j in joins:
+        kind = str(j.args.get("kind") or "").upper()
+        has_cond = (j.args.get("on") is not None) or bool(j.args.get("using"))
+        if kind == "CROSS" or (not has_cond and kind not in {"NATURAL"}):
+            return ValidationOutcome(False, None, "CROSS JOIN and implicit comma joins are forbidden (Cartesian product risk).")
+
+    # Block deeply nested subqueries (anti-DoS)
+    for sub in tree.find_all(exp.Subquery):
+        depth = 1
+        cur = sub.parent
+        while cur is not None:
+            if isinstance(cur, exp.Subquery):
+                depth += 1
+            cur = cur.parent
+        if depth > MAX_SUBQUERY_DEPTH:
+            return ValidationOutcome(False, None, f"Subquery nesting exceeds maximum depth ({MAX_SUBQUERY_DEPTH}).")
 
     # Block any forbidden raw/write/command expressions
     for forbidden_type in (

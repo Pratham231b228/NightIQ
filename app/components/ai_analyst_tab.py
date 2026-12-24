@@ -183,6 +183,15 @@ def render_ai_analyst_tab(project_root: Path, load_csv=None, load_eval=None) -> 
         if resp.status == "ok":
             st.success(f"Verified answer returned ({len(resp.df) if resp.df is not None else 0} rows).")
             st.markdown(resp.answer)
+            st.markdown(
+                f'<div class="niq-scope">'
+                f'<strong>Mode:</strong> {_html.escape(resp.mode)} · '
+                f'<strong>Period:</strong> {_html.escape(resp.period_note)}<br>'
+                f'<strong>Metric Definition:</strong> {_html.escape(resp.metric_definition)}<br>'
+                f'<strong>Limitations:</strong> {_html.escape(resp.limitations_note)}'
+                f'</div>',
+                unsafe_allow_html=True,
+            )
             fig = _build_copilot_chart(resp)
             if fig is not None:
                 st.plotly_chart(fig, width="stretch", key=f"niq_copilot_chart_{abs(hash(asked_q)) % 100000}")

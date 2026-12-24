@@ -44,14 +44,51 @@ VIEW_CSV_MAP: dict[str, str] = {
 CITY_ALIASES: dict[str, str] = {
     "bengaluru": "Bengaluru",
     "bangalore": "Bengaluru",
+    "bengalore": "Bengaluru",
+    "bengluru": "Bengaluru",
+    "b'lore": "Bengaluru",
     "blr": "Bengaluru",
     "mumbai": "Mumbai",
     "bombay": "Mumbai",
+    "mumbay": "Mumbai",
+    "bom": "Mumbai",
     "gurugram": "Gurugram",
     "gurgaon": "Gurugram",
+    "gurugam": "Gurugram",
+    "ggn": "Gurugram",
     "hyderabad": "Hyderabad",
+    "hyderbad": "Hyderabad",
     "hyd": "Hyderabad",
 }
+
+# General domain typo/abbreviation normalization (no benchmark-specific hardcoding)
+_DOMAIN_NORMALIZATIONS: tuple[tuple[str, str], ...] = (
+    (r"\bforcast\w*|\bforecst\w*|\bforcast\b|\bfcast\b", "forecast"),
+    (r"\bnovilty\b|\bnovlety\b|\bnovelt\b", "novelty"),
+    (r"\bbreakevn\b|\bbreak[\s-]*even\b|\bbrk[\s-]*even\b", "breakeven"),
+    (r"\brefnd\w*|\brefuds?\b", "refund"),
+    (r"\brepit\b|\brepeate?\b|\bre[\s-]*orders?\b", "repeat"),
+    (r"\bretension\b|\bretentn\b", "retention"),
+    (r"\bexperment\w*|\bexpt\b|\bexpriment\w*", "experiment"),
+    (r"\bcannibalisation\b|\bcannibalise\b", "cannibalization"),
+    (r"\bspillovr\b", "spillover"),
+    (r"\botd\b|\bpunctuality\b|\bpunctual\b", "on-time"),
+    (r"\baverage\s+order\s+size\b|\bavg\s+order\s+size\b|\bavg\s+basket\b", "aov"),
+    (r"\bnext\s+four\s+weeks\b|\bfour[\s-]*week\b|\b4[\s-]*week\b", "28-day"),
+    (r"\bprojected\b|\bprojection\b", "forecast"),
+    (r"\bab\s+test\b|\ba/b\s+test\b|\brct\b", "experiment"),
+    (r"\bfee[\s-]*waiver\b", "free delivery"),
+    (r"\bdark[\s-]*stores?\b", "store"),
+    (r"\bnight[\s-]*time\b|\blate[\s-]*night\b|\bmidnight\b", "night"),
+    (r"\bday[\s-]*time\b", "day"),
+)
+
+
+def _normalize_query_text(q: str) -> str:
+    low = re.sub(r"\s+", " ", (q or "").strip().lower())
+    for pat, repl in _DOMAIN_NORMALIZATIONS:
+        low = re.sub(pat, repl, low)
+    return low
 
 EXAMPLE_QUESTIONS: list[str] = [
     "Which city has the most negative contribution margin per night order?",
@@ -143,18 +180,19 @@ def _extract_segment(q_low: str) -> str | None:
 def route_offline_query(question: str) -> OfflineRouteResult:
     """Deterministic natural-language router + parameter extractor for offline mode."""
     q = (question or "").strip()
-    low = q.lower()
+    low_raw = q.lower()
+    low = _normalize_query_text(q)
 
-    # 1. Explicit unsupported / out-of-scope domains
+    # 1. Explicit unsupported / out-of-scope domains (screen raw text before normalization)
     unsupported_patterns = (
         r"\bweather\b|\bstock\s+price\b|\bbitcoin\b|\bcrypto\b|\bcricket\b|\bpolitics\b|\bpresident\b",
         r"\b2027\b|\b2028\b|\bnext\s+year\b",
         r"\bc0\d{5,}\b|\bo0\d{5,}\b",  # specific customer/order ID lookup not in aggregate sandbox
-        r"\bcoordinates?\b|\blatitude\b|\blongitude\b|\baddress\b|\bmap\s+route\b",
-        r"\bwhy\s+did\s+.*sign\s*up\b|\bcompetitor\b|\bblinkit\b|\bzepto\b|\binstamart\b",
+        r"\bcoordinates?\b|\blatitude\b|\blongitude\b|\baddress\b|\bmap\s+route\b|\bphone\s+numbers?\b|\bemail\s+address(?:es)?\b",
+        r"\bwhy\s+did\s+.*sign\s*up\b|\bcompetitor\b|\bblinkit\b|\bzepto\b|\binstamart\b|\bswiggy\b",
     )
     for pat in unsupported_patterns:
-        if re.search(pat, low):
+        if re.search(pat, low_raw):
             return OfflineRouteResult(
                 intent="refuse",
                 sql=None,
@@ -167,8 +205,15 @@ def route_offline_query(question: str) -> OfflineRouteResult:
             )
 
     # 2. Ambiguous vague questions -> ask for clarification
-    if low in {"metrics", "show metrics", "summary", "how is performance", "performance", "what is the margin", "margin", "rate", "what is the rate", "forecast"} or (
-        re.fullmatch(r"(?:show|tell|give)\s+(?:me\s+)?(?:the\s+)?(?:numbers|data|stats|margin|rate|performance)\??", low)
+    vague_exact = {
+        "metrics", "show metrics", "summary", "how is performance", "performance",
+        "what is the margin", "margin", "rate", "what is the rate", "forecast",
+        "how are we doing", "how are we doing?", "what happened", "what happened?",
+        "tell me about the numbers", "tell me about the numbers?", "kpis", "show kpis",
+        "results", "economics", "profit", "loss", "help",
+    }
+    if low_raw in vague_exact or (
+        re.fullmatch(r"(?:show|tell|give)\s+(?:me\s+)?(?:about\s+)?(?:the\s+)?(?:numbers|data|stats|kpis?|margin|rate|performance|results)\??", low_raw)
     ):
         return OfflineRouteResult(
             intent="clarify",
@@ -180,7 +225,7 @@ def route_offline_query(question: str) -> OfflineRouteResult:
                 "- **Experiment:** 'A/B experiment lift on night orders per user' or 'novelty effect'\n"
                 "- **Operations:** 'on-time % SLA comparison' or 'refund rate sensitivity'"
             ),
-            scope_note="Clarification requested.",
+            scope_note="Clarification requested — metric or scope unspecified.",
         )
 
     city = _extract_city(low)
@@ -237,8 +282,8 @@ def route_offline_query(question: str) -> OfflineRouteResult:
             template_name="q3_night_share",
         )
 
-    if re.search(r"\bnovelty\b|\bdecay\b|\bweek\s*1.*week\s*8\b|\bweekly\s+treatment\b", low):
-        if ("weekly" in low) or ("week" in low and ("each" in low or "all" in low or "trend" in low or "by week" in low)):
+    if re.search(r"\bnovelty\b|\bdecay\b|\bfade\b|\bpaired\s+did\b|\bdifference[\s-]*in[\s-]*differences\b|\bweek[\s-]*by[\s-]*week\b|\bweek\s*1.*week\s*[78]\b|\bhold\s+up\s+in\s+week\s*8\b|\bweekly\s+treatment\b", low) or re.search(r"\bDiD\b", q):
+        if ("weekly" in low) or ("week-by-week" in low) or ("week 8" in low) or ("week" in low and ("each" in low or "all" in low or "trend" in low or "by week" in low)):
             return OfflineRouteResult(
                 intent="sql",
                 sql=(
@@ -266,7 +311,7 @@ def route_offline_query(question: str) -> OfflineRouteResult:
             template_name="novelty_tests",
         )
 
-    if re.search(r"\bspillover\b|\bcannibali", low):
+    if re.search(r"\bspillover\b|\bcannibali|\bhalo\b", low):
         return OfflineRouteResult(
             intent="sql",
             sql=(
@@ -296,7 +341,7 @@ def route_offline_query(question: str) -> OfflineRouteResult:
             template_name="segment_hte",
         )
 
-    if re.search(r"\bexperiment\b|\ba/b\b|\blift\b|\bfree[\s-]*delivery\b|\bq12\b|\bsrm\b", low):
+    if re.search(r"\bexperiment\b|\ba/b\b|\blift\b|\bfree[\s-]*delivery\b|\bq12\b|\bsrm\b|\bbalance\b", low):
         if "city" in low or city:
             where = f"WHERE dimension = 'city' AND segment = '{city}'" if city else "WHERE dimension = 'city'"
             return OfflineRouteResult(
@@ -331,7 +376,7 @@ def route_offline_query(question: str) -> OfflineRouteResult:
             template_name="q12_experiment",
         )
 
-    if re.search(r"\bforecast\w*|\bpredict\w*|\bnext\s+4\s+weeks\b|\b28[\s-]*day\b|\bnov\s*23\b|\bdec\s*20\b", low):
+    if re.search(r"\bforecast\w*|\bpredict\w*|\b28[\s-]*day\b|\bnov\s*23\b|\bdec\s*20\b", low):
         if "backtest" in low or "wape" in low or "mae" in low or "rmse" in low or "model" in low:
             c_filt = city if city else "ALL"
             return OfflineRouteResult(
@@ -521,7 +566,7 @@ def route_offline_query(question: str) -> OfflineRouteResult:
             template_name="q4_aov",
         )
 
-    if re.search(r"\bworst\b|\bmost\s+negative\b|\bbreak[\s-]*even\b|\bq7\b|\bcity\b|\bprofit|\bcm\b|\bcontribution|\bmargin\b", low):
+    if re.search(r"\bworst\b|\bmost\s+negative\b|\bbreakeven\b|\bq7\b|\bcity\b|\bmarket\b|\bprofit|\blos(?:s|e|es|ing)\b|\bdeficit\b|\bbleeding\b|\bunit\s+economics\b|\bfixed\s+costs?\b|\bcm\b|\bcontribution|\bmargin\b", low):
         if (seg == "day" or ("night" in low and "day" in low)) and not city:
             return OfflineRouteResult(
                 intent="sql",

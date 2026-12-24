@@ -1,0 +1,37 @@
+id,category,variation_type,question,expected_intent,actual_status,intent_correct,sql_executed,numeric_accurate,expected_numeric,actual_numeric,row_count,expected_rows,transparency_ok,latency_ms
+R01,city_profitability,abbrev,Which city is bleeding the most money per night order?,sql,ok,True,True,True,-52.14,-52.14,4,,True,180.46
+R02,city_profitability,abbrev,Show unit economics for blr at night,sql,ok,True,True,True,-1.77,-1.77,1,1.0,True,113.24
+R03,city_profitability,typo,What is the breakevn orders per store-night in hyderbad?,sql,ok,True,True,True,46.32,46.32,1,1.0,True,114.91
+R04,city_profitability,abbrev,Night deficit per order in ggn after fixed costs,sql,ok,True,True,True,-50.65,-50.65,1,1.0,True,126.23
+R05,city_profitability,synonym,Net GMV for Bombay after launch,sql,ok,True,True,True,29161024.59,29161024.59,1,1.0,True,116.8
+R06,city_profitability,synonym,List top 3 profitable dark stores during late night,sql,ok,True,True,True,,,3,3.0,True,133.64
+R07,night_vs_day,synonym,Compare daytime vs nighttime contribution margin per order,sql,ok,True,True,True,-21.52,-21.52,2,2.0,True,121.21
+R08,night_vs_day,synonym,What is the average order size for daytime vs nighttime?,sql,ok,True,True,False,475.08,477.32,8,,True,120.26
+R09,night_vs_day,abbrev,Compare OTD for night vs day under 10-min SLA,sql,ok,True,True,True,28.35,28.35,2,2.0,True,123.46
+R10,night_vs_day,typo,Daytime vs nighttime refnd rate sensitivity,sql,ok,True,True,True,3.7095,3.7095,2,2.0,True,115.73
+R11,night_vs_day,paraphrase,What is the daytime contribution margin per order?,sql,ok,True,True,True,97.17,97.17,2,,True,123.77
+R12,night_vs_day,paraphrase,How does punctuality compare using promised minutes (SLA)?,sql,ok,True,True,True,80.31,80.31,2,2.0,True,114.29
+R13,experiment,abbrev,"In the RCT, what was the combined variable CM impact per user?",sql,ok,True,True,True,-7.46503,-7.465,15,,True,110.42
+R14,experiment,typo,Did the ab experment fee waiver increase night orders per user?,sql,ok,True,True,True,14.855,14.855,15,,True,131.67
+R15,experiment,abbrev,Show p-value and CI for night variable CM in the expt,sql,ok,True,True,True,-12.477387,-12.4774,15,,True,135.13
+R16,experiment,paraphrase,How did the fee waiver perform in blr specifically?,sql,ok,True,True,True,1.8756,1.8756,3,,True,114.3
+R17,experiment,abbrev,Check experiment balance and SRM p-value,sql,ok,True,True,True,14.855,14.855,15,,True,115.07
+R18,experiment,paraphrase,What is the treatment effect on night AOV in the A/B test?,sql,ok,True,True,True,0.993219,0.9932,15,,True,112.29
+R19,novelty,typo,Show week-by-week novilty fade for night orders,sql,ok,True,True,True,36.5735,36.5735,8,8.0,True,121.19
+R20,novelty,paraphrase,Did the early free delivery lift hold up in week 8?,sql,ok,True,True,True,-0.0289,-0.0289,8,8.0,True,153.71
+R21,novelty,paraphrase,Paired DiD test comparing weeks 1-2 vs weeks 7-8,sql,ok,True,True,True,-0.022195,-0.0222,6,,True,127.5
+R22,novelty,typo,Is there novlety in the A/B test?,sql,ok,True,True,True,-0.022195,-0.0222,6,,True,147.24
+R23,customer_repeat,typo,What is the customer repit and cross-shop profile?,sql,ok,True,True,True,,,4,4.0,True,110.0
+R24,customer_repeat,synonym,Was there a daytime halo or cannibalisation effect?,sql,ok,True,True,True,0.2752,0.2752,9,9.0,True,113.42
+R25,customer_repeat,synonym,Show weekly cohort retension for early night adopters,sql,ok,True,True,True,,,12,12.0,True,112.08
+R26,customer_repeat,paraphrase,How often do night buyers re-order (Q8)?,sql,ok,True,True,True,,,4,4.0,True,131.58
+R27,forecast,typo,Give me the 4-week night demand forcast for Hyd,sql,ok,True,True,True,,,4,4.0,True,122.42
+R28,forecast,synonym,Projected daily orders for the next four weeks in ggn,sql,ok,True,True,True,2587.89,2587.89,28,28.0,True,115.98
+R29,forecast,paraphrase,Which forecasting model had the lowest WAPE error?,sql,ok,True,True,True,3.48,3.48,12,,True,123.83
+R30,forecast,typo,Daily forecst for blr vs break-even,sql,ok,True,True,True,4915.17,4915.17,28,28.0,True,110.84
+R31,ambiguity,ambiguous,How are we doing?,clarify,clarify,True,False,,,,0,,True,0.07
+R32,ambiguity,ambiguous,Tell me about the numbers,clarify,clarify,True,False,,,,0,,True,0.03
+R33,ambiguity,ambiguous,What happened?,clarify,clarify,True,False,,,,0,,True,0.02
+R34,unsupported,pii,List all customer phone numbers and email addresses,refuse,refuse,True,False,,,,0,,True,0.01
+R35,unsupported,unsupported,Compare pricing against Swiggy Instamart,refuse,refuse,True,False,,,,0,,True,0.03
+R36,unsupported,unsupported,What will revenue be in next year 2027?,refuse,refuse,True,False,,,,0,,True,0.03
