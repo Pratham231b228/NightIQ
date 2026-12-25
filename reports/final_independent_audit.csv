@@ -24,4 +24,4 @@ Live OpenAI API evaluation status,NOT_TESTED (no OPENAI_API_KEY),NOT_TESTED,0 (h
 "All 3 official bonuses verified (B1 Habits, B2 Forecast, B3 Chatbot)","B1=True, B2=True, B3=True",3/3 complete (B3 Live API NOT_TESTED),0,PASS,Novelty=M4 mandatory; CFO Simulator=Additional Innovation; B02/B03 misses disclosed
 Full 1-page CFO Memo separate & embedded in Final PDF,"separate_pages=1, embedded=True, final_pages=14",separate=1p & embedded=True,0,PASS,CFO_Memo.pdf + NightIQ_Final_Report.pdf
 Dashboard night KPIs match independent v1.1,"orders=29343, aov=₹475.08, on_time=80.31%","orders=29343, aov=₹475.08, on_time=80.31%",0,PASS,v_delivered_orders post-launch night
-Repo secrets & row-level data safety audit,"tracked=153, issues=0","0 secrets, 0 row-level data",0,PASS,git ls-files scan across tracked repo
+Repo secrets & row-level data safety audit,"tracked=168, issues=0","0 secrets, 0 row-level data",0,PASS,git ls-files scan across tracked repo

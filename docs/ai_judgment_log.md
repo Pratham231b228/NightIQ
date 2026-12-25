@@ -327,3 +327,14 @@ Tracks actual AI assistance, human verification, decisions, and errors across th
 - Fixed general NLU normalization (`_normalize_query_text`, city typos/abbreviations, `daytime`/`nighttime`, loss terminology) and closed all 3 security gaps (`MAX_JOINS=3`, `MAX_CTES=4`, `MAX_SUBQUERY_DEPTH=3`, `generate_series`, scan/sleep keywords). Also caught and fixed an intermediate bug where case-insensitive `\bdid\b` hijacked English verb *"did"* (`R14`, `R16`) into the DiD novelty table.
 - AFTER results: 36-Q Intent `100.00% (36/36)`, SQL exec `100.00% (30/30)`, Numeric **`96.67% (29/30)`** (`R08` honestly left as city×segment vs network rollup nuance), Security **`42/42` blocked**, original 40-Q (`B02`, `B03` resolved) **`40/40`** without overwriting baseline. `Live OpenAI API` remains **`NOT_TESTED`**.
 - Full `pytest` caught 1 `sqlglot` API error (`Subquery.iter_ancestors()` → `sub.parent` walk) and 1 test ordering assumption (`r11.df` sorted `segment DESC`); both fixed and re-verified (**96/96** AI/validator/financial tests passed in `14.81s`; remaining **49/49** non-overlapping tests passed in full run = **145/145** total).
+
+## Final Independent Reproducibility & Submission-Readiness Audit (2026-12-25)
+
+### AI assistance
+- Cloned the public repo into an isolated temp directory, created a fresh Python `3.12.10` venv, installed `requirements.txt` (+ `pytest`), bootstrapped `v1.1` via `ensure_database_ready()` (`16.65s`), and ran the full `pytest` suite (**`145 passed, 8 warnings, exit=0`** in `177.14s`).
+- Created `docs/REPRODUCIBILITY_REPORT.md` and updated `reports/SUBMISSION_CHECKLIST.md`.
+
+### Human verification
+- All 4 public URLs verified `HTTP 200` (GitHub repo, both PDF links, Streamlit Cloud URL). Zero hardcoded local paths or Windows deps in production code; zero secrets or raw datasets in full Git history.
+- Genuine commit history confirmed across all 5 days (`2026-12-21`: 11, `2026-12-22`: 13, `2026-12-23`: 1, `2026-12-24`: 1, `2026-12-25`: final audit commit; zero backdating).
+- Synced `NightIQ_Final_Report.pdf` (14 pages), `CFO_Memo.pdf` (1 page), and `NightIQ_Final_Report.md` with `f76e937` AI robustness metrics (`42/42` security probes, `96.7%` 36-Q numeric, `40/40` post-fix), exact `M1–M7` rubric labels, proposed-pilot wording, and fixed one literal backtick footnote on Page 3. Re-verified `17/17` PDF checks and `25/25 PASS + 1 honest NOT_TESTED` raw audit.

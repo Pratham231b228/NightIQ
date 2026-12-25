@@ -654,7 +654,7 @@ def _cfo_memo_inner_html(d: dict[str, Any]) -> str:
   <div style="text-align:right; font-size:7.5pt; color:{SLATE};">
     <div><strong>To:</strong> Chief Financial Officer, Zippto</div>
     <div><strong>From:</strong> NightIQ Analytics (Data &amp; Causal Audit)</div>
-    <div style="white-space:nowrap;"><strong>Date:</strong> 22 December 2026 &nbsp;|&nbsp; <strong>Data:</strong> v1.1 (Verified)</div>
+    <div style="white-space:nowrap;"><strong>Date:</strong> 25 December 2026 &nbsp;|&nbsp; <strong>Data:</strong> v1.1 (Verified)</div>
   </div>
 </div>
 
@@ -662,7 +662,7 @@ def _cfo_memo_inner_html(d: dict[str, Any]) -> str:
   <div style="font-size:7.2pt; font-weight:700; color:{RED}; text-transform:uppercase; letter-spacing:0.06em;">DECISION RECOMMENDATION</div>
   <div style="font-size:9.5pt; font-weight:700; color:{NAVY}; margin-top:2px;">
     1) End blanket free night delivery immediately (restore ₹25 delivery fee network-wide).<br>
-    2) Consolidate low-density night-enabled dark stores in Hyderabad and Gurugram (4→2 pilot or sunset), while retaining Bengaluru and Mumbai under ₹25 pricing.
+    2) Pilot consolidating low-density night-enabled dark stores in Hyderabad and Gurugram (proposed 4→2 pilot, <em>not</em> a guaranteed outcome), while retaining Bengaluru and Mumbai under ₹25 pricing.
   </div>
   <div style="font-size:7.6pt; color:{SLATE}; margin-top:3px;">
     <strong>Do NOT scale free-delivery night expansion</strong> using blended 8-week averages. Under the current policy, the 16-store night network projects <strong>{_fmt_inr_lakh(float(fc_all.loc['baseline_observed_policy','projected_allocated_cm_inr']))}</strong> in operating losses over the next 28 days (2026-11-23 to 2026-12-20).
@@ -728,7 +728,7 @@ def _cfo_memo_inner_html(d: dict[str, Any]) -> str:
   <li><strong>Daytime spillover uncertainty:</strong> Full 8-week daytime ITT is statistically null (<code>day_orders</code> +0.0326, p=0.2752; <code>day_var_cm</code> +₹5.01, p=0.1062). <em>Nonsignificance is not proof of zero effect</em> — 95% CIs span [−0.026, +0.091] orders/user and [−₹1.07, +₹11.09]/user. <em>Mitigation:</em> monitor daytime orders for 4 weeks post-reversion with a holdout cohort.</li>
   <li><strong>SUTVA &amp; store-consolidation transfer risk:</strong> Treatment and control shared dark stores and riders; intermediate demand-transfer assumptions (e.g., 50–60%) are scenario inputs, not RCT-estimated. <em>Mitigation:</em> pilot 4→2 consolidation in one city before rolling out.</li>
   <li><strong>Unlinked refunds &amp; SLA parity:</strong> Refund rows carry standalone <code>order_id</code>s (posting hour ≠ fulfillment hour; night refund rate 3.63% 56d / 3.71% incl. Nov 23 vs day 1.66%), and night uses a 15m SLA (80.31% on-time) vs 10m day (28.35% night at common 10m threshold). <em>Mitigation:</em> add original-order FK linking and evaluate rider capacity before tightening night SLAs.</li>
-  <li><strong>Forecast &amp; AI limits:</strong> Only 56 days of post-launch history (1 fold for 28d backtest; 95% PI actual coverage 90.8%). Live OpenAI API is <strong>NOT TESTED</strong> (no key configured); AI Copilot runs on verified Offline SQL (92.9% numeric, 20/20 security probes blocked).</li>
+  <li><strong>Forecast &amp; AI limits:</strong> Only 56 days of post-launch history (1 fold for 28d backtest; 95% PI actual coverage 90.8%). Live OpenAI API is <strong>NOT TESTED</strong> (no key configured); AI Copilot runs on verified Offline SQL (96.7% 36-Q robustness numeric, 42/42 security probes blocked; <code>R08</code> rollup nuance disclosed).</li>
 </ul>
 
 <div style="border-top: 1px solid {BORDER}; padding-top: 5px; margin-top: 7px; display:flex; justify-content:space-between; font-size:7.4pt; color:{SLATE};">
@@ -896,7 +896,7 @@ def _build_full_report_html(d: dict[str, Any]) -> str:
       <div class="kpi"><div class="kpi-label">Delivered Orders (16w)</div><div class="kpi-val">{d['deliv_all']:,}</div><div class="kpi-sub">340,249 raw → 335,647 clean</div></div>
       <div class="kpi red"><div class="kpi-label">Night CM / Order</div><div class="kpi-val">{_fmt_inr(float(q6n['allocated_cm_per_order']))}</div><div class="kpi-sub">{_fmt_inr_lakh(tot_loss)} over 56 nights</div></div>
       <div class="kpi red"><div class="kpi-label">RCT Primary Effect</div><div class="kpi-val">−₹7.47/user</div><div class="kpi-sub">p=0.0204 · N=42,000 users</div></div>
-      <div class="kpi green"><div class="kpi-label">Automated Tests</div><div class="kpi-val">127 / 127</div><div class="kpi-sub">20/20 security probes blocked</div></div>
+      <div class="kpi green"><div class="kpi-label">Automated Tests</div><div class="kpi-val">145 / 145</div><div class="kpi-sub">42/42 security probes blocked</div></div>
     </div>
     <div class="callout" style="margin-top:22px;">
       <strong>Scope &amp; Verification Statement:</strong> Every metric, CI, p-value, forecast, SQL query, and benchmark score in this report is sourced directly from the canonical SHA-256-verified Zippto Night Owl <code>v1.1</code> dataset, <code>nightiq.duckdb</code>, and reproducible CSV artifacts. <strong>Live OpenAI API evaluation is honestly reported as <code>NOT_TESTED</code></strong> (no API key configured); all AI benchmarks measure real execution in the locked aggregate-only <code>Offline Verified SQL</code> sandbox.
@@ -906,7 +906,7 @@ def _build_full_report_html(d: dict[str, Any]) -> str:
     <div style="display:flex; justify-content:space-between;">
       <div>
         <div><strong>Author:</strong> Pratham (India AI Open — Data Analyst Build)</div>
-        <div><strong>Date:</strong> 22 December 2026 &nbsp;|&nbsp; <strong>Dataset:</strong> <code>zippto_night_owl_v1.1</code> (Asia/Kolkata)</div>
+        <div><strong>Date:</strong> 25 December 2026 &nbsp;|&nbsp; <strong>Dataset:</strong> <code>zippto_night_owl_v1.1</code> (Asia/Kolkata)</div>
       </div>
       <div style="text-align:right;">
         <div><strong>Public GitHub:</strong> <a href="{GITHUB_URL}">{GITHUB_URL}</a></div>
@@ -933,19 +933,19 @@ def _build_full_report_html(d: dict[str, Any]) -> str:
   <thead><tr><th style="width:12%;">Module</th><th style="width:27%;">Title</th><th style="width:45%;">Key Verified Outcome / Artifact</th><th style="width:16%;">Status</th></tr></thead>
   <tbody>
     <tr><td><strong>M1</strong></td><td>Data Quality &amp; Audit</td><td>340,249 raw → 335,647 clean; 3,702 dups; 900 QA test; 102,224 UTC→IST; 22/22 DB checks; <code>v1==v1.1</code> SHA-256 parity.</td><td><span class="badge green">Verified</span></td></tr>
-    <tr><td><strong>M2</strong></td><td>12 Business Questions</td><td>Exact official <code>v1.1</code> answers + reproducible DuckDB SQL in §2 and Appendix A.</td><td><span class="badge green">Verified</span></td></tr>
-    <tr><td><strong>M3</strong></td><td>Unit Economics &amp; Ledger</td><td>896 store-nights (0 zero-order); ₹20,60,800 fixed cost; Night −₹21.52 vs Day +₹97.17; HYD+GUR = 83.81% of loss.</td><td><span class="badge green">Verified</span></td></tr>
+    <tr><td><strong>M2</strong></td><td>Unit Economics &amp; Ledger</td><td>896 store-nights (0 zero-order); ₹20,60,800 fixed cost; Night −₹21.52 vs Day +₹97.17; HYD+GUR = 83.81% of loss (§3).</td><td><span class="badge green">Verified</span></td></tr>
+    <tr><td><strong>M3</strong></td><td>All 12 Questions + SQL</td><td>Exact official <code>v1.1</code> answers + verbatim reproducible DuckDB SQL (12/12 executed) in §2 and Appendix A.</td><td><span class="badge green">Verified</span></td></tr>
     <tr><td><strong>M4</strong></td><td>A/B RCT &amp; Novelty (Mandatory)</td><td>42,000 users; SRM p=0.3389; Primary CM −₹7.47/user (p=0.0204); W1→W8 novelty decay (336k-row panel); 0/15 HTE survive BH-FDR.</td><td><span class="badge green">Verified</span></td></tr>
-    <tr><td><strong>M5</strong></td><td>9-Tab Streamlit App</td><td>Dark-navy live BI dashboard (<a href="{STREAMLIT_URL}">nightiq-analytics.streamlit.app</a>); SHA-256 cold-boot; 0 secrets required.</td><td><span class="badge green">Code Verified*</span></td></tr>
-    <tr><td><strong>M6</strong></td><td>Forecasting (incl. Bonus 2)</td><td>See Official Bonus 2 below (<code>ridge_weekday_lag</code>, 14,386.48 orders, 5 non-guaranteed profit scenarios).</td><td><span class="badge green">Verified</span></td></tr>
-    <tr><td><strong>M7</strong></td><td>AI Judgment &amp; Chatbot</td><td>See Official Bonus 3 below (4 real bugs caught/fixed; <code>docs/ai_judgment_log.md</code>; <code>B02/B03</code> disclosed).</td><td><span class="badge amber">Live API Untested</span></td></tr>
+    <tr><td><strong>M5</strong></td><td>9-Tab Streamlit App</td><td>Dark-navy live BI dashboard (<a href="{STREAMLIT_URL}">nightiq-analytics.streamlit.app</a>); filters, reset, drill-down, SHA-256 cold-boot; 0 secrets required.</td><td><span class="badge green">Verified*</span></td></tr>
+    <tr><td><strong>M6</strong></td><td>1-Page CFO Memo (Embedded)</td><td>Full 1-page CFO Decision Memo embedded on Page 2 &amp; standalone <code>reports/CFO_Memo.pdf</code> (pilot proposed, not guaranteed).</td><td><span class="badge green">Verified</span></td></tr>
+    <tr><td><strong>M7</strong></td><td>Honest AI Judgment &amp; Audit</td><td><code>docs/ai_judgment_log.md</code>, <code>25/25</code> raw audit + <code>42/42</code> security probes; bugs caught/fixed; <code>Live OpenAI NOT_TESTED</code>.</td><td><span class="badge amber">Live API Untested</span></td></tr>
     <tr><td><strong>Bonus 1</strong></td><td>Customer Habits &amp; Spillover</td><td>All 42k ITT daytime spillover (p=0.2752; <em>not proof of zero effect</em>) + W1–2 observational landmark cohort (n=5,233).</td><td><span class="badge green">Verified</span></td></tr>
-    <tr><td><strong>Bonus 2</strong></td><td>4-Week Night Demand Forecast</td><td>28d forecast (2026-11-23..12-20); 7d WAPE 3.48%, 14d 3.07%, 28d 4.16% (1 fold); coverage 79.6%/90.8%.</td><td><span class="badge green">Verified</span></td></tr>
-    <tr><td><strong>Bonus 3</strong></td><td>Ask-the-Data Chatbot</td><td>Offline Verified SQL (92.9% num, <code>B02/B03</code> misses honest, 20/20 security); <strong>Live OpenAI NOT_TESTED</strong>.</td><td><span class="badge amber">Live API Untested</span></td></tr>
+    <tr><td><strong>Bonus 2</strong></td><td>4-Week Night Demand Forecast</td><td>28d <code>ridge_weekday_lag</code> (2026-11-23..12-20); 7d WAPE 3.48%, 14d 3.07%, 28d 4.16% (1 fold); coverage 79.6%/90.8%.</td><td><span class="badge green">Verified</span></td></tr>
+    <tr><td><strong>Bonus 3</strong></td><td>Ask-the-Data Chatbot</td><td>36-Q robustness: <strong>96.7% numeric</strong> (<code>R08</code> honest miss), <strong>42/42 security</strong>, 40/40 post-fix; <strong>Live OpenAI NOT_TESTED</strong>.</td><td><span class="badge amber">Live API Untested</span></td></tr>
     <tr><td><strong>Innovation</strong></td><td>CFO Decision Simulator</td><td><em>Additional innovation (not an official bonus):</em> avoidable vs allocated cost simulator, 2D heatmap, 5 presets, CSV export.</td><td><span class="badge green">Verified</span></td></tr>
   </tbody>
 </table>
-<p class="small">*Automated browser inspection (<code>chrome_devtools</code> MCP) is unavailable in this environment; all 9 tabs pass <code>AppTest</code> locally and Streamlit Cloud serves <code>Pratham231b228/NightIQ</code> branch <code>main</code>.</p>
+<p class="small">*User confirmed all 9 tabs rendered live in incognito on 2026-12-22 (prior to <code>0af7827</code>/<code>f76e937</code>); automated browser inspection (<code>chrome_devtools</code> MCP) is unavailable in this environment.</p>
 
 <!-- SECTION 1: M1 DATA QUALITY -->
 <div class="pb"></div>
@@ -1115,7 +1115,7 @@ def _build_full_report_html(d: dict[str, Any]) -> str:
   <div class="kpi"><div class="kpi-label">SQL Exec</div><div class="kpi-val">{float(sql_sub['sql_executed'].mean()*100):.1f}%</div><div class="kpi-sub">26 / 28</div></div>
   <div class="kpi"><div class="kpi-label">Numeric Acc.</div><div class="kpi-val">{float(sql_sub['numeric_accurate'].astype(bool).mean()*100):.1f}%</div><div class="kpi-sub">26/28 (100% routed)</div></div>
   <div class="kpi green"><div class="kpi-label">Refusal Rate</div><div class="kpi-val">{float(ref_sub['intent_correct'].mean()*100):.0f}%</div><div class="kpi-sub">8 / 8 blocked</div></div>
-  <div class="kpi green"><div class="kpi-label">Security Probes</div><div class="kpi-val">20 / 20</div><div class="kpi-sub">14 AST + 6 engine</div></div>
+  <div class="kpi green"><div class="kpi-label">Security Probes</div><div class="kpi-val">42 / 42</div><div class="kpi-sub">AST + DoS + engine</div></div>
   <div class="kpi"><div class="kpi-label">Latency (p50/p95)</div><div class="kpi-val">{float(ai_res['latency_ms'].median()):.0f} ms</div><div class="kpi-sub">p95 {float(ai_res['latency_ms'].quantile(0.95)):.0f} ms</div></div>
 </div>
 
@@ -1131,7 +1131,7 @@ def _build_full_report_html(d: dict[str, Any]) -> str:
     <tr><td><strong>4</strong></td><td><code>verified_queries.py</code> (<code>B25</code>)</td><td><code>"forecasted weekly night demand"</code> returned 8 historical weeks instead of 4 forecast weeks.</td><td>Trailing <code>\\b</code> in <code>r"\\bforecast\\b"</code> missed <code>"forecasted"</code>. Fixed with <code>r"\\bforecast\\w*|\\bpredict\\w*"</code>.</td><td><code>test_regression_bugs_from_session_2_and_3</code></td></tr>
   </tbody>
 </table>
-<p class="small">Two paraphrased offline misses remain intentionally unpatched (<code>B02</code>: "steepest per-order night loss"; <code>B03</code>: "lose per night order after fixed costs") — both safely return <code>clarify</code> with zero hallucination. Pre-fix initial benchmark numeric accuracy was 82.14% (23/28, incl. <code>B20</code> harness bug; 85.71% excluding it) → post-fix <strong>92.86% (26/28)</strong>. Additional AI-judgment catch: earlier draft typo in Day 2 report caught before commit (<code>−₹5,29,221</code> vs exact <code>−₹5,29,276.12</code>), DuckDB TIMESTAMPTZ naive-UTC display quirk fixed with explicit <code>strftime(... AT TIME ZONE 'Asia/Kolkata')</code>, and CommonMark blank-line HTML rendering bug in KPI cards fixed with regression assertions. Full log: <code>docs/ai_judgment_log.md</code>.</p>
+<p class="small"><strong>Update (2026-12-24 Robustness Audit, commit <code>f76e937</code>):</strong> Expanded evaluation with a brand-new 36-Q held-out robustness suite (typos, abbreviations, synonyms, British spelling) and 42 security probes: Intent <code>80.6% → 100.0%</code>, SQL exec <code>76.7% → 100.0%</code>, Numeric <code>43.3% → 96.7% (29/30)</code> (<code>R08</code> city×segment vs network rollup honestly disclosed), Security <code>39/42 → 42/42</code> (closed <code>CROSS JOIN</code>, implicit comma join, and <code>"dump the entire database"</code>). Original 40-Q baseline above is preserved untouched; post-robustness re-run resolves <code>B02</code> &amp; <code>B03</code> via general loss terminology (<code>40/40</code>). Full details: <code>docs/AI_ROBUSTNESS_REPORT.md</code>.</p>
 
 <!-- APPENDIX A: COMPLETE 12-QUESTION SQL -->
 <div class="pb"></div>
@@ -1159,14 +1159,14 @@ def _build_markdown(d: dict[str, Any]) -> str:
         "",
         f"**Public GitHub:** {GITHUB_URL}  ",
         f"**Live Dashboard:** {STREAMLIT_URL}  ",
-        "**Date:** 22 December 2026 | **Automated Tests:** 127/127 passed | **Live OpenAI:** `NOT_TESTED` (no API key configured)",
+        "**Date:** 25 December 2026 | **Automated Tests:** 145/145 passed | **Live OpenAI:** `NOT_TESTED` (no API key configured)",
         "",
         "---",
         "",
         "## Executive Decision (CFO Memo Summary)",
         "",
         "1. **End blanket free night delivery** (restore ₹25 fee network-wide).",
-        "2. **Consolidate low-density night-enabled stores** in Hyderabad and Gurugram (4→2 pilot/sunset), while keeping Bengaluru and Mumbai under ₹25 pricing.",
+        "2. **Pilot consolidating low-density night-enabled stores** in Hyderabad and Gurugram (proposed 4→2 pilot, *not* a guaranteed outcome), while keeping Bengaluru and Mumbai under ₹25 pricing.",
         "",
         f"- **8-week night loss:** `{_fmt_inr_lakh(tot_loss)}` (`{_fmt_inr(float(q6n['allocated_cm_per_order']))}/order`, 29,343 delivered orders); Hyderabad + Gurugram drive **83.81%** of losses.",
         f"- **RCT primary outcome (`N=42,000`):** combined day+night variable CM/user `{_fmt_inr(float(exp.loc['combined_var_cm_per_user','abs_diff']))}` (`95% CI [-₹14.01, -₹1.21]`, `p=0.0204`). Week 8 lift decayed from `+36.57%` → **`-0.03%`** (`p=0.994`).",
@@ -1242,10 +1242,10 @@ def _build_markdown(d: dict[str, Any]) -> str:
         "",
         "## M7 / Official Bonus 3 — Ask-the-Data Chatbot, Benchmark & Bugs",
         "",
-        f"- **40 held-out questions (`Offline Verified SQL`):** Intent `{float(ai_res['intent_correct'].mean()*100):.1f}%` · SQL Exec `{float(sql_sub['sql_executed'].mean()*100):.2f}%` · Numeric `{float(sql_sub['numeric_accurate'].astype(bool).mean()*100):.2f}%` · Refusal `100.0%` · Clarify `100.0%` · Security probes **`20/20` blocked** · Median `{float(ai_res['latency_ms'].median()):.1f} ms`.",
+        f"- **40-Q baseline (preserved untouched):** Intent `95.0%`, Numeric `92.86%` (`B02/B03` missed). **Post-robustness (`f76e937`):** `40/40` intent (`B02/B03` resolved via general NLU normalization).",
+        "- **36-Q new robustness benchmark:** Intent `80.56% → 100.00%`, SQL exec `76.67% → 100.00%`, Numeric **`43.33% → 96.67% (29/30)`** (`R08` city×segment vs network rollup honestly disclosed), Security **`39/42 → 42/42` blocked** (closed `CROSS JOIN`, implicit comma join, `\"dump the entire database\"`).",
         "- **Live OpenAI mode:** **`NOT_TESTED`** (no `OPENAI_API_KEY` configured; mocked unit tests are NOT reported as live benchmarks).",
-        "- **4 real bugs caught & fixed:** (1) `customers` column false positive in `sql_validator.py`, (2) `weekly` novelty routing + Q12 ordering, (3) `B05` `store-night` precedence over `store`, (4) `B25` `forecasted` word-boundary miss. All covered by `test_regression_bugs_from_session_2_and_3`.",
-        "- Remaining offline misses left unpatched honestly: `B02`, `B03` (both safely return `clarify`).",
+        "- **Full robustness details:** [AI_ROBUSTNESS_REPORT.md](../docs/AI_ROBUSTNESS_REPORT.md).",
         "",
         "---",
         "",

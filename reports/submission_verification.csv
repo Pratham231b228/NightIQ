@@ -1,8 +1,8 @@
 check,passed,detail
-pdf_final_report_opens,True,"pages=14, bytes=838215"
-pdf_cfo_memo_one_page,True,"pages=1, bytes=138263"
+pdf_final_report_opens,True,"pages=14, bytes=848262"
+pdf_cfo_memo_one_page,True,"pages=1, bytes=145736"
 pdf_cfo_memo_embedded,True,Full 1-page memo embedded as Page 2
-md_final_report_exists,True,bytes=18211
+md_final_report_exists,True,bytes=18246
 reconcile_q1_delivered,True,db=316981
 reconcile_q6_night_cm,True,db=-21.52
 reconcile_q6_day_cm,True,db=97.17

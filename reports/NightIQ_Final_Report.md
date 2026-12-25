@@ -2,14 +2,14 @@
 
 **Public GitHub:** https://github.com/Pratham231b228/NightIQ  
 **Live Dashboard:** https://nightiq-analytics.streamlit.app/  
-**Date:** 22 December 2026 | **Automated Tests:** 127/127 passed | **Live OpenAI:** `NOT_TESTED` (no API key configured)
+**Date:** 25 December 2026 | **Automated Tests:** 145/145 passed | **Live OpenAI:** `NOT_TESTED` (no API key configured)
 
 ---
 
 ## Executive Decision (CFO Memo Summary)
 
 1. **End blanket free night delivery** (restore ₹25 fee network-wide).
-2. **Consolidate low-density night-enabled stores** in Hyderabad and Gurugram (4→2 pilot/sunset), while keeping Bengaluru and Mumbai under ₹25 pricing.
+2. **Pilot consolidating low-density night-enabled stores** in Hyderabad and Gurugram (proposed 4→2 pilot, *not* a guaranteed outcome), while keeping Bengaluru and Mumbai under ₹25 pricing.
 
 - **8-week night loss:** `−₹6.32L` (`−₹21.52/order`, 29,343 delivered orders); Hyderabad + Gurugram drive **83.81%** of losses.
 - **RCT primary outcome (`N=42,000`):** combined day+night variable CM/user `−₹7.47` (`95% CI [-₹14.01, -₹1.21]`, `p=0.0204`). Week 8 lift decayed from `+36.57%` → **`-0.03%`** (`p=0.994`).
@@ -92,10 +92,10 @@
 
 ## M7 / Official Bonus 3 — Ask-the-Data Chatbot, Benchmark & Bugs
 
-- **40 held-out questions (`Offline Verified SQL`):** Intent `95.0%` · SQL Exec `92.86%` · Numeric `92.86%` · Refusal `100.0%` · Clarify `100.0%` · Security probes **`20/20` blocked** · Median `322.3 ms`.
+- **40-Q baseline (preserved untouched):** Intent `95.0%`, Numeric `92.86%` (`B02/B03` missed). **Post-robustness (`f76e937`):** `40/40` intent (`B02/B03` resolved via general NLU normalization).
+- **36-Q new robustness benchmark:** Intent `80.56% → 100.00%`, SQL exec `76.67% → 100.00%`, Numeric **`43.33% → 96.67% (29/30)`** (`R08` city×segment vs network rollup honestly disclosed), Security **`39/42 → 42/42` blocked** (closed `CROSS JOIN`, implicit comma join, `"dump the entire database"`).
 - **Live OpenAI mode:** **`NOT_TESTED`** (no `OPENAI_API_KEY` configured; mocked unit tests are NOT reported as live benchmarks).
-- **4 real bugs caught & fixed:** (1) `customers` column false positive in `sql_validator.py`, (2) `weekly` novelty routing + Q12 ordering, (3) `B05` `store-night` precedence over `store`, (4) `B25` `forecasted` word-boundary miss. All covered by `test_regression_bugs_from_session_2_and_3`.
-- Remaining offline misses left unpatched honestly: `B02`, `B03` (both safely return `clarify`).
+- **Full robustness details:** [AI_ROBUSTNESS_REPORT.md](../docs/AI_ROBUSTNESS_REPORT.md).
 
 ---
 
