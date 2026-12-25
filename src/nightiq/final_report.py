@@ -1261,6 +1261,23 @@ def _build_markdown(d: dict[str, Any]) -> str:
 # PDF Renderer + Verification CSV
 # ---------------------------------------------------------------------------
 
+def _compact_pdf(pdf_path: Path) -> None:
+    """Strip bloated Edge /StructTreeRoot tags and garbage-collect for web PDF viewers."""
+    import pymupdf
+
+    tmp_path = pdf_path.with_suffix(".compact.tmp.pdf")
+    doc = pymupdf.open(str(pdf_path))
+    cat = doc.pdf_catalog()
+    doc.xref_set_key(cat, "StructTreeRoot", "null")
+    doc.xref_set_key(cat, "MarkInfo", "null")
+    for page in doc:
+        doc.xref_set_key(page.xref, "StructParents", "null")
+        doc.xref_set_key(page.xref, "Tabs", "null")
+    doc.save(str(tmp_path), garbage=4, deflate=True, clean=True)
+    doc.close()
+    tmp_path.replace(pdf_path)
+
+
 def _render_pdf(edge_path: Path, html_path: Path, pdf_path: Path) -> None:
     cmd = [
         str(edge_path),
@@ -1273,6 +1290,7 @@ def _render_pdf(edge_path: Path, html_path: Path, pdf_path: Path) -> None:
     res = subprocess.run(cmd, capture_output=True, text=True, timeout=60)
     if res.returncode != 0 or not pdf_path.is_file() or pdf_path.stat().st_size < 5000:
         raise RuntimeError(f"Edge PDF render failed ({res.returncode}): {res.stderr}")
+    _compact_pdf(pdf_path)
 
 
 def _verify_and_write_csv(root: Path, d: dict[str, Any], report_pdf: Path, memo_pdf: Path, report_md: Path) -> pd.DataFrame:
