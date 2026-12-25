@@ -16,7 +16,7 @@
 | **Independent Raw `v1.1` Audit (`25/25 PASS` + `1 NOT_TESTED`)** | `reports/final_independent_audit.csv` · `reports/final_independent_audit.md` |
 | **AI Judgment Log (M7)** | `docs/ai_judgment_log.md` |
 
-## 2. Final Project Description (561 characters — under 600 limit)
+## 2. Final Project Description (543 characters — under 600 limit)
 
 NightIQ audits Zippto Night Owl v1.1 (316,981 delivered orders; 12/12 SQL-verified Qs) and proposes restoring the ₹25 night fee plus a HYD/GUR 4→2 store pilot.
 Fixed night-store costs (₹20.61L) drive −₹21.52/order losses (83.81% in HYD+GUR), while a 42,000-user RCT shows free delivery cuts combined variable CM by −₹7.47/user (p=0.0204) with lift decaying to −0.03% by W8 (p=0.994).
