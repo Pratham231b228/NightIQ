@@ -817,7 +817,7 @@ def _build_full_report_html(d: dict[str, Any]) -> str:
     )
 
     exp_rows = "".join(
-        f'<tr><td>{"<strong>" if bool(r.is_primary) else ""}<code>{_esc(r.metric)}</code>{" ★" if bool(r.is_primary) else ""}{"</strong>" if bool(r.is_primary) else ""}</td>'
+        f'<tr><td>{"<strong>" if bool(r.is_primary) else ""}<code>{_esc(r.metric)}</code>{" [Primary]" if bool(r.is_primary) else ""}{"</strong>" if bool(r.is_primary) else ""}</td>'
         f'<td class="num">{float(r.free_delivery_value):.4f}</td>'
         f'<td class="num">{float(r.control_value):.4f}</td>'
         f'<td class="num">{float(r.abs_diff):+.4f}</td>'
@@ -1027,7 +1027,7 @@ def _build_full_report_html(d: dict[str, Any]) -> str:
 
 <h2 style="margin:6px 0 3px 0;">8-Week Intent-to-Treat Effects (5,000 Multinomial Cluster Bootstrap Reps, seed=42)</h2>
 <table style="font-size:7.3pt; margin:3px 0 4px 0;">
-  <thead><tr><th>Metric (★ = Primary)</th><th class="num">Free Deliv.</th><th class="num">Control</th><th class="num">Abs Diff</th><th class="num">95% CI</th><th class="num">% Lift</th><th class="num">p-value</th><th>Sig?</th></tr></thead>
+  <thead><tr><th>Metric</th><th class="num">Free Deliv.</th><th class="num">Control</th><th class="num">Abs Diff</th><th class="num">95% CI</th><th class="num">% Lift</th><th class="num">p-value</th><th>Sig?</th></tr></thead>
   <tbody>{exp_rows}</tbody>
 </table>
 <p class="small">Refund-posting ITT sensitivity shows no significant imbalance (<code>refund_postings</code> diff +0.0026, p=0.477; <code>night_refund_postings</code> −0.0007, p=0.7209; <code>refunded_gmv</code> +₹1.44, p=0.3229). Fixed night-store costs (₹20.61L) are shared and intentionally excluded from arm-level denominators.</p>
